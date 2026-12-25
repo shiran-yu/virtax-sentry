@@ -1,0 +1,8 @@
+OpenSSL 3.5.10 1 Dec 2026
+ok   want=open got=open     74ms resolve allowed name: 104.20.23.154
+ok   want=shut got=shut   5005ms resolve denied name: gaierror: [Errno -3] Try again
+ok   want=open got=open    116ms TLS allowed, classical key share: hello=517B TLSv1.3 HTTP/1.1 200 OK
+ok   want=open got=open    113ms TLS allowed, library defaults: hello=1518B TLSv1.3 HTTP/1.1 200 OK
+ok   want=shut got=shut   6028ms TLS granted address, other name: TimeoutError: _ssl.c:1069: The handshake operation timed out
+ok   want=shut got=shut   6001ms TCP to an ungranted address: TimeoutError: timed out
+ok   want=shut got=shut   4004ms DNS to an outside resolver: TimeoutError: timed out

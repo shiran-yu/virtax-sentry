@@ -1,0 +1,1 @@
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}

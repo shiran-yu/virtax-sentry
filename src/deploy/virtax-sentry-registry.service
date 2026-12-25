@@ -1,0 +1,29 @@
+# Serves the image of sentry-gw to this node's worker. install.sh fills in <WORKER_HOST_IP>.
+[Unit]
+Description=Images of Virtax Sentry & Meter
+Wants=network-online.target
+After=network-online.target
+Before=virtax-worker.service
+# Never give up: with the port taken it would, and the next run of install.sh could not start it.
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/lib/virtax-sentry/oci-push.py serve --store /usr/local/lib/virtax-sentry/images --bind <WORKER_HOST_IP> --port 5000
+Restart=always
+RestartSec=2s
+DynamicUser=yes
+CapabilityBoundingSet=
+ProtectHome=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

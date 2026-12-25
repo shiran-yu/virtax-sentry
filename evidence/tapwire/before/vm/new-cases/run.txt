@@ -1,0 +1,31 @@
+2e880a08ea260d9ccdd144dcbc78229b1425c969af3d43f3b24757e8e5721919  sentry-tapwire
+aef12164aef2621db21bef4601332440fdb55e05c94d4e5c61c3c359ad5be3fc  sentry-ebpf
+object sentry-ebpf
+kernel 7.0.0-48-generic
+seed 1  step 1  1 rigs  2 s
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+retry-large             96      64         0        0      96       0       0     1320       0           0       0
+far-acks               384     192         0        0       4       0       0    54684       0           0       0
+same-ports             128      64         0        0      48       0       9     9734       0           0       0
+all                    608     320         0        0     148       0       9    65738       0           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame.
+oracle: cases where rustls read a name the oracle did not.
+
+object none (control without sentry)
+kernel 7.0.0-48-generic
+seed 1  step 1  1 rigs  2 s
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+retry-large             96      96         0        0      96       0       0     1320       0           0       0
+far-acks               384     384         0        0       4       0       0    54684       0           0       0
+same-ports             128     128         0        0      48       0       0     9680       0           0       0
+all                    608     608         0        0     148       0       0    65684       0           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame (not measured in this run).
+oracle: cases where rustls read a name the oracle did not.
+
+exit 0

@@ -1,0 +1,8 @@
+Virtax gateway: 10.64.0.1  |  sentry-gw: 10.64.255.253
+VM_IP          MACHINE                   POL         TX         RX  D_POL  D_QTA  D_DNS  D_SNI  TCX_INGRESS
+10.64.0.2      mch_20dc3103a6350cd31dcd    1  13.61 MiB  304.9 KiB      8      0      0      0  sentry_ingress#251 -> at_the_machine#195
+10.64.0.3      mch_584f71403f12b3c17263    0   5.74 MiB  135.4 KiB      0      0      0      0  sentry_ingress#251 -> at_the_machine#195
+10.64.0.4      mch_532ddf34c01abc80e7f0    0   2.72 MiB   65.7 KiB      0      0      0      0  sentry_ingress#251 -> at_the_machine#195
+10.64.0.6      mch_591a64c0bc7e5a42542f    0   2.72 MiB   60.6 KiB      0      0      0      0  sentry_ingress#251 -> at_the_machine#195
+10.64.0.5      mch_1accd333e101e23b7325    0   2.72 MiB   63.1 KiB      0      0      0      0  sentry_ingress#251 -> at_the_machine#195
+10.64.0.7      mch_5e778ae28de73d9a885b    0   2.62 MiB   64.0 KiB      0      0      0      0  sentry_ingress#251 -> at_the_machine#195

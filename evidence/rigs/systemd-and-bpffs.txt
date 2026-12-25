@@ -1,0 +1,9 @@
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 2.316s
+
+OK
+after 3 SIGKILLs: 3
+after a restart by hand: 0
+the user does not see the directory
+root sees it

@@ -1,0 +1,16 @@
+{
+  "commit": "4314ccee32e4ab23bced7e94ecf21d611ebfbc5f",
+  "take": "B",
+  "b3_root_at_loop": "11117092",
+  "tree_bytes": "19767375",
+  "b3_seconds": "29.007749319076538",
+  "late_bytes": "0",
+  "tree_bytes_end": "19767375",
+  "b6_seconds": "27.61719536781311",
+  "caged_drops_before": "{}",
+  "caged_drops_after": "{\"fqdn_not_granted\":5052,\"non_ipv4_blocked\":9}",
+  "caged_sent": "5394",
+  "new_sent": "3838",
+  "open_probes": "5248",
+  "board_errors": "0"
+}

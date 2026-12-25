@@ -1,0 +1,169 @@
+{
+  "status": "status",
+  "gateway_ip": "10.64.0.1",
+  "sentry_gw_ip": "10.64.255.253",
+  "vms": [
+    {
+      "ifindex": 9,
+      "vm_ip": "10.64.0.2",
+      "machine_id": "mch_20dc3103a6350cd31dcd",
+      "policy_id": 1,
+      "flags": 31,
+      "applied_policy_id": 1,
+      "applied_flags": 31,
+      "tx_packets": 3266,
+      "tx_bytes": 20032262,
+      "rx_packets": 3783,
+      "rx_bytes": 435782,
+      "drops_policy": 8,
+      "drops_quota": 14,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 197,
+      "sni_checked": 197,
+      "sni_allowed": 197,
+      "ingress_chain": [
+        "sentry_ingress#251",
+        "at_the_machine#195"
+      ],
+      "egress_chain": [
+        "sentry_egress#252"
+      ]
+    },
+    {
+      "ifindex": 10,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_584f71403f12b3c17263",
+      "policy_id": 0,
+      "flags": 0,
+      "applied_policy_id": null,
+      "applied_flags": null,
+      "tx_packets": 1258,
+      "tx_bytes": 7443680,
+      "rx_packets": 1500,
+      "rx_bytes": 169904,
+      "drops_policy": 0,
+      "drops_quota": 0,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 0,
+      "sni_checked": 0,
+      "sni_allowed": 0,
+      "ingress_chain": [
+        "sentry_ingress#251",
+        "at_the_machine#195"
+      ],
+      "egress_chain": [
+        "sentry_egress#252"
+      ]
+    },
+    {
+      "ifindex": 11,
+      "vm_ip": "10.64.0.4",
+      "machine_id": "mch_532ddf34c01abc80e7f0",
+      "policy_id": 0,
+      "flags": 0,
+      "applied_policy_id": null,
+      "applied_flags": null,
+      "tx_packets": 515,
+      "tx_bytes": 2957671,
+      "rx_packets": 638,
+      "rx_bytes": 69549,
+      "drops_policy": 0,
+      "drops_quota": 0,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 0,
+      "sni_checked": 0,
+      "sni_allowed": 0,
+      "ingress_chain": [
+        "sentry_ingress#251",
+        "at_the_machine#195"
+      ],
+      "egress_chain": [
+        "sentry_egress#252"
+      ]
+    },
+    {
+      "ifindex": 12,
+      "vm_ip": "10.64.0.6",
+      "machine_id": "mch_591a64c0bc7e5a42542f",
+      "policy_id": 0,
+      "flags": 0,
+      "applied_policy_id": null,
+      "applied_flags": null,
+      "tx_packets": 495,
+      "tx_bytes": 2956246,
+      "rx_packets": 559,
+      "rx_bytes": 64320,
+      "drops_policy": 0,
+      "drops_quota": 0,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 0,
+      "sni_checked": 0,
+      "sni_allowed": 0,
+      "ingress_chain": [
+        "sentry_ingress#251",
+        "at_the_machine#195"
+      ],
+      "egress_chain": [
+        "sentry_egress#252"
+      ]
+    },
+    {
+      "ifindex": 13,
+      "vm_ip": "10.64.0.5",
+      "machine_id": "mch_1accd333e101e23b7325",
+      "policy_id": 0,
+      "flags": 0,
+      "applied_policy_id": null,
+      "applied_flags": null,
+      "tx_packets": 496,
+      "tx_bytes": 2956341,
+      "rx_packets": 599,
+      "rx_bytes": 66922,
+      "drops_policy": 0,
+      "drops_quota": 0,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 0,
+      "sni_checked": 0,
+      "sni_allowed": 0,
+      "ingress_chain": [
+        "sentry_ingress#251",
+        "at_the_machine#195"
+      ],
+      "egress_chain": [
+        "sentry_egress#252"
+      ]
+    },
+    {
+      "ifindex": 14,
+      "vm_ip": "10.64.0.7",
+      "machine_id": "mch_5e778ae28de73d9a885b",
+      "policy_id": 0,
+      "flags": 0,
+      "applied_policy_id": null,
+      "applied_flags": null,
+      "tx_packets": 493,
+      "tx_bytes": 2956143,
+      "rx_packets": 646,
+      "rx_bytes": 70014,
+      "drops_policy": 0,
+      "drops_quota": 0,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 0,
+      "sni_checked": 0,
+      "sni_allowed": 0,
+      "ingress_chain": [
+        "sentry_ingress#251",
+        "at_the_machine#195"
+      ],
+      "egress_chain": [
+        "sentry_egress#252"
+      ]
+    }
+  ]
+}

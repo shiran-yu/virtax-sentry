@@ -1,0 +1,1 @@
+The build before the hotfixes (run 50906871973, build 50895354418, source `190bb19`), same script as the new build. The comparison and the meaning of each file are in `../hotfix-new/README.md`. `third-run-50927767911/` is the old build under the extended script; its run is marked failed because the old build fails the checks.

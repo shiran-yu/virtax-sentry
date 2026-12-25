@@ -1,0 +1,12 @@
+# For the machine proofs; machines ask for one with the label sentry.policy, ctl.py arm by name.
+[policy.strict]
+allow = ["example.com"]
+
+# 198.51.100.0/24 is where the rigs' own servers stand: not a public range, so it has to be named.
+[policy."example.com"]
+allow = ["example.com"]
+cidrs = ["198.51.100.0/24"]
+
+[policy."example.org"]
+allow = ["example.org"]
+cidrs = ["198.51.100.0/24"]

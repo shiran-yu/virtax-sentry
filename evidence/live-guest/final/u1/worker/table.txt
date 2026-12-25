@@ -1,0 +1,6 @@
+window                                           secs    sent  longest gap ms net0 only  arrived  where
+before the first mark                            0.00    3968            2.58         0        0  
+virtax-worker restarts                          10.15   20302           26.73         0        0  
+after it                                         3.00    6008            5.62         0        0  
+end                                              0.00      58            2.36         0        0  
+packets the captures missed: 0

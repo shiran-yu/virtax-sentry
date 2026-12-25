@@ -1,0 +1,6 @@
+2
+Model name:                              Intel(R) Xeon(R) 6973P-C
+Hypervisor vendor:                       Microsoft
+               total        used        free      shared  buff/cache   available
+Mem:            7930        1685        2422          48        4184        6244
+Swap:           3071           0        3071

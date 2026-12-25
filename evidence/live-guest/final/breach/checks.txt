@@ -1,0 +1,42 @@
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: the published port answers before the breach: want 1, got 1
+PASS a) breach: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS a) RIG: the server in the machine still runs: want 1, got 1
+PASS a) answers from the published port after the breach: want 0, got 0
+PASS b) 1: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 1: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 2: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 2: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 3: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 3: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 4: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 4: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: virtax took the order, vx ends with: want 0, got 0
+PASS c) RIG: looks at virtax's verdict right after the order that saw the net open, at least 1: want yes, got yes
+PASS c) by hand: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS d) RIG: sentry_ingress on the machine's TAP: want false, got false
+PASS d): packets the captures missed: want 0, got 0
+PASS d) RIG: probes the held machine sent, at least 2000: want yes, got yes
+PASS d) RIG: probes of the free machine that got out, at least 2000: want yes, got yes
+PASS d) probes of the machine that spent its budget that got out, of 2400: want 0, got 0
+PASS d) RIG: questions of the free machine that left the node, at least 1: want yes, got yes
+PASS d2) it goes before virtax's worker: want 1, got 1
+PASS d2) it is on for the next boot: want enabled, got enabled
+PASS d2): packets the captures missed: want 0, got 0
+PASS d2) RIG: probes the free machine sent, at least 2000: want yes, got yes
+PASS d2) packets the boot unit's table dropped, at least 2000: want yes, got yes
+PASS d2) probes of the free machine that got out, of 2401: want 0, got 0
+PASS d2) RIG: its questions to the gateway for an outside name, at least 1: want yes, got yes
+PASS d2) questions for it that left the node: want 0, got 0
+PASS d2) the boot unit ended by itself: want inactive success, got inactive success
+PASS d2) its table is gone: want 0, got 0
+PASS d2) after: packets the captures missed: want 0, got 0
+PASS d2) probes of the machine without a policy that get out again, at least 2000: want yes, got yes
+PASS e) without: want 503, got 503
+PASS e) with: want 200, got 200
+PASS f) who dialled 7777: want ["leaker"], got ["leaker"]
+PASS f) who dialled 7778: want ["python3"], got ["python3"]
+PASS g) it has rows in the log, and at most 256: want true, got true
+PASS g) sentryd grew by less than 16 MB: want yes, got yes
+PASS g) RIG: series in /metrics, at least 10: want yes, got yes
+PASS g) series that come twice in /metrics: want 0, got 0

@@ -1,0 +1,33 @@
+{"shot":"b1","at":1.0092730522155762,"time":1798151191.360398679,"what":"vx version; vx machine list"}
+{"shot":"b1","at":5.20721697807312,"time":1798151195.558342553,"what":"sudo sentryctl arm $root --allow store.example --max-tx-bytes 20000000"}
+{"shot":"b1","at":6.3558197021484375,"time":1798151196.706945470,"what":"vx machine exec --no-terminal $root -- wget -T 2 -qO- http://198.51.100.2"}
+{"shot":"b1","at":16.71496343612671,"time":1798151207.066089232,"what":"cut"}
+{"shot":"b3","at":1.0489790439605713,"time":1798151211.582741109,"what":"point=$(vx --json machine capture $root | jq -r .id); vx point wait $point &>/dev/null"}
+{"shot":"b3","at":3.1021227836608887,"time":1798151213.635884686,"what":"from=$(vx --json point get $point | jq -r '.disks[0].disk')"}
+{"shot":"b3","at":3.7163925170898438,"time":1798151214.250154426,"what":"for n in f1 f2 f3 f4 late; do"}
+{"shot":"b3","at":4.148782253265381,"time":1798151214.682544181,"what":"  disk[$n]=$(vx --json disk copy $from | jq -r .id); vx disk wait ${disk[$n]} &>/dev/null"}
+{"shot":"b3","at":4.753240585327148,"time":1798151215.287002542,"what":"done"}
+{"shot":"b3","at":5.218843936920166,"time":1798151215.752606003,"what":"copies are made"}
+{"shot":"b3","at":8.78875207901001,"time":1798151219.322514119,"what":"for n in f1 f2 f3 f4; do"}
+{"shot":"b3","at":9.178026914596558,"time":1798151219.711788959,"what":"  vx machine create ${disk[$n]} --point $point --name $n --net eth0=$net >/dev/null"}
+{"shot":"b3","at":9.748445749282837,"time":1798151220.282207737,"what":"done"}
+{"shot":"b3","at":10.664968252182007,"time":1798151221.198730205,"what":"vx machine exec --no-terminal $f1 -- wget -T 2 -qO- http://198.51.100.2"}
+{"shot":"b3","at":19.63299322128296,"time":1798151230.166755206,"what":"all five say nothing"}
+{"shot":"b3","at":29.007749319076538,"time":1798151239.541511368,"what":"cut"}
+{"shot":"b4","at":1.0092337131500244,"time":1798151243.184403798,"what":"for n in root f1 f2 f3 f4 open; do echo $n $(vx machine get ${id[$n]} | grep out:); done"}
+{"shot":"b4","at":4.734371185302734,"time":1798151246.909541440,"what":"clear"}
+{"shot":"b4","at":5.199763774871826,"time":1798151247.374933865,"what":"vx machine create ${disk[late]} --point $point --name late --net eth0=$net \\"}
+{"shot":"b4","at":5.768324613571167,"time":1798151247.943494912,"what":"  --egress eth0=all >/dev/null"}
+{"shot":"b4","at":14.206954956054688,"time":1798151256.382125229,"what":"cut"}
+{"shot":"b6","at":1.009066104888916,"time":1798151262.102551209,"what":"for n in caged open; do"}
+{"shot":"b6","at":1.3967809677124023,"time":1798151262.490266057,"what":"  vx machine exec --no-terminal ${id[$n]} -- sh -c 'python3 /job.py probes >/dev/null 2>&1 &'"}
+{"shot":"b6","at":1.9999184608459473,"time":1798151263.093403451,"what":"done"}
+{"shot":"b6","at":2.8829917907714844,"time":1798151263.976476955,"what":"sudo systemctl kill -s KILL sentryd; sleep 1; pgrep -x sentryd || echo 'sentryd is not running'"}
+{"shot":"b6","at":6.590397119522095,"time":1798151267.683882197,"what":"vx machine create $disk --name new --label sentry.policy=store --egress eth0=all \\"}
+{"shot":"b6","at":7.163906097412109,"time":1798151268.257391102,"what":"  --net eth0=$net --command /usr/local/bin/python3 -- /job.py probes >/dev/null"}
+{"shot":"b6","at":12.392560720443726,"time":1798151273.486045813,"what":"new sends"}
+{"shot":"b6","at":19.47935676574707,"time":1798151280.572841794,"what":"sudo systemctl start sentryd"}
+{"shot":"b6","at":23.104367971420288,"time":1798151284.197853165,"what":"new is heard"}
+{"shot":"b6","at":27.61719536781311,"time":1798151288.710680590,"what":"cut"}
+{"shot":"b8","at":1.01212477684021,"time":1798151293.611007770,"what":"python3 tally.py take"}
+{"shot":"b8","at":14.507474184036255,"time":1798151307.106357001,"what":"cut"}

@@ -1,0 +1,6 @@
+{"shot":"a2","at":2.339907646179199,"time":1797935492.981471071,"what":"(for i in 1 2 3 4; do vx machine create ${D[i]} --point $P --name f$i --net eth0=$NET --wait &>/dev/null & done; wait)"}
+{"shot":"a2","at":10.810828924179077,"time":1797935501.452392361,"what":"over budget"}
+{"shot":"a2","at":17.50654411315918,"time":1797935508.148107575,"what":"cut"}
+{"shot":"a5","at":1.005875825881958,"time":1797935511.787807267,"what":"for n in caged open; do vx machine exec --no-terminal ${M[$n]} -- python3 /job.py hide retry one-before; done"}
+{"shot":"a5","at":2.938985824584961,"time":1797935513.720917243,"what":"all names in"}
+{"shot":"a5","at":12.009792566299438,"time":1797935522.791723946,"what":"cut"}

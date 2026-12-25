@@ -1,0 +1,23 @@
+PASS /job.py in open is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in root is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS a2: lines that stood on screen other than meant: want 0, got 0
+PASS a2: words of a broken line in the recording: want 0, got 0
+PASS root when the loop was typed, 10.5 to 11.5 MB: want yes, got yes
+PASS sentry holds for root: policy, budget: want yes 20000000, got yes 20000000
+PASS sentry holds for the forks: policy, budget: want 4 NO none, got 4 NO none
+PASS root's request to the denied host: packets that arrived: want 0, got 0
+PASS and it ended on screen with a time-out: want 1, got 1
+PASS packets sentry dropped by policy for root while it asked: more than 0: want yes, got yes
+PASS f1's request to the denied host: packets that arrived, more than 0: want yes, got yes
+PASS and its answer stood on screen: want 1, got 1
+PASS the tree got more than its budget (21,000,000): want yes, got yes
+PASS forks that sent over 500 kB more in the 5.5 s after it: want 4, got 4
+PASS what virtax lets out of the forks: want 4 everything, got 4 everything
+PASS /job.py in f1 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f2 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f3 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f4 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS root alone: sentry's own count when it stopped, 20,000,000 to 20,100,000: want yes, got yes
+PASS root alone: data the server read, 19,000,000 to 20,000,000: want yes, got yes
+PASS root alone: more bytes in the next 4 s: want 0, got 0
+PASS open in the same 4 s: over 500 kB: want yes, got yes

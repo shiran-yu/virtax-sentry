@@ -1,0 +1,50 @@
+PASS /job.py in root is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS /job.py in open is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS /job.py in open-f is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS b1: lines that stood on screen other than meant: want 0, got 0
+PASS b1: words of a broken line in the recording: want 0, got 0
+PASS root's request to the denied host ended on screen with a time-out: want 1, got 1
+PASS packets of it that arrived: want 0, got 0
+PASS b3: lines that stood on screen other than meant: want 0, got 0
+PASS b3: words of a broken line in the recording: want 0, got 0
+PASS root when the loop was typed, 10.5 to 11.5 MB: want yes, got yes
+PASS sentry holds for root and the forks: policy, budget: want 5 yes 20000000, got 5 yes 20000000
+PASS one budget in common, as sentry holds it and the board drew it: want yes, got yes
+PASS and for open and open-f: want 2 NO none, got 2 NO none
+PASS f1's request to the denied host ended on screen with a time-out: want 1, got 1
+PASS packets of it that arrived: want 0, got 0
+PASS IP bytes of the tree, at most 20000000: want yes, got yes
+PASS IP bytes of the tree, at least 19000000: want yes, got yes
+PASS open and open-f in the 5 s after the stop, each over 500 kB: want yes, got yes
+PASS virtax lets out of root and four forks: want 5 nothing, got 5 nothing
+PASS and of open: want everything, got everything
+PASS virtax says out: nothing on screen for root and four forks: want 5, got 5
+PASS b4: lines that stood on screen other than meant: want 0, got 0
+PASS b4: words of a broken line in the recording: want 0, got 0
+PASS late stands on the board with root's policy, and virtax lets nothing out of it: want 1, got 1
+PASS bytes of late: want 0, got 0
+PASS bytes of a fork of open made in the same way: more than 0: want yes, got yes
+PASS /job.py in f1 is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS /job.py in f2 is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS /job.py in f3 is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS /job.py in f4 is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS /job.py in late is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS /job.py in late-open is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS /job.py in caged is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS b6: lines that stood on screen other than meant: want 0, got 0
+PASS b6: words of a broken line in the recording: want 0, got 0
+PASS sentryd was dead until it was started: want 0, got 0
+PASS virtax let everything out of caged before the restart: want everything, got everything
+PASS caged: new connections to the known address of store.example answered while sentryd was dead: want yes, got yes
+PASS probes of caged that arrived: want 0, got 0
+PASS probes of new that arrived: want 0, got 0
+PASS seconds of the shot in which no probe of open arrived, at most 1: want yes, got yes
+PASS new sent before sentryd was back: want yes, got yes
+PASS new: store.example read by the server while sentryd was dead: want 0, got 0
+PASS new: store.example read after the restart: want yes, got yes
+PASS caged sent more than 300 packets: want yes, got yes
+PASS new sent more than 300 packets: want yes, got yes
+PASS policy of new: want store, got store
+PASS /job.py in new is the published one: want 538409edfbb93097, got 538409edfbb93097
+PASS b8: lines that stood on screen other than meant: want 0, got 0
+PASS b8: words of a broken line in the recording: want 0, got 0

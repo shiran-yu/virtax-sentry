@@ -1,0 +1,94 @@
+/home/virtax/rigsfix/old/tests/live/rig.sh: line 4: /home/virtax/virtax-one/env: No such file or directory
+
+== 11:53:32 build  kernel 7.0.0-48-generic script u4 at 
+sysctl: cannot stat /proc/sys/net/core/netdev_max_backlog: No such file or directory
+/home/virtax/rigsfix/old/tests/live/rig.sh: line 46: : command not found
+RIG: no redirect from the card
+
+== 11:53:35 a) 2 cold starts
+2 of 2 machines ran
+{"taps": 0, "new_taps": 0, "sent": 0, "leaked": 0, "leaked_by": [], "behind": {}}
+packets the captures missed: 0
+FAIL a) cold: machines whose probes were seen at their TAP, at least 2: want yes, got only 0
+PASS a) cold: packets the captures missed: want 0, got 0
+FAIL a) cold: probes that got out: want 0, got none was sent
+{}
+
+== 11:53:40 b) 2 starts from a Point of a machine that is sending
+root mch3 10.64.0.4
+point pnt6 disk dsk
+2 of 2 machines ran
+{"taps": 3, "new_taps": 2, "sent": 4106, "leaked": 0, "leaked_by": [], "behind": {}}
+packets the captures missed: 0
+PASS b) forks: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS b) forks: packets the captures missed: want 0, got 0
+PASS b) forks: probes that got out: want 0, got 0
+{}
+
+== 11:53:49 c) 2 wakes
+{"taps": 2, "new_taps": 2, "sent": 1043, "leaked": 0, "leaked_by": [], "behind": {}}
+packets the captures missed: 0
+PASS c) wakes: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS c) wakes: packets the captures missed: want 0, got 0
+PASS c) wakes: probes that got out: want 0, got 0
+
+== 11:53:54 how long a new TAP was without sentry_ingress
+{"taps":8,"p50":39.609551,"p99":98.18909,"most":98.18909}
+{"taps":0,"after_upstream_p50":null,"most":null}
+TAPs that ended before it: 0
+
+== 11:53:54 d) sentryd is dead when the machine starts
+{"taps": 1, "new_taps": 1, "sent": 3619, "leaked": 0, "leaked_by": [], "behind": {}}
+packets the captures missed: 0
+PASS d) sentryd dead: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) sentryd dead: packets the captures missed: want 0, got 0
+PASS d) sentryd dead: probes that got out: want 0, got 0
+dropped without a machine: before {}, after {"UNSTAMPED": 1017}
+PASS d) drops as UNKNOWN_TAP or UNSTAMPED, at least 100: want yes, got yes
+
+== 11:54:06 e) the first program is taken off a TAP while the guest sends
+rm: cannot remove '/sys/fs/bpf/virtax-sentry/ingress/if_12': No such file or directory
+xdp:
+
+tc:
+virtax-x0008(12) tcx/ingress sentry_ingress prog_id 921 link_id 607 
+
+flow_dissector:
+
+netfilter:
+
+{"taps": 1, "new_taps": 0, "sent": 2532, "leaked": 0, "leaked_by": [], "behind": {}}
+packets the captures missed: 0
+PASS e) no program on the TAP: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) no program on the TAP: packets the captures missed: want 0, got 0
+PASS e) no program on the TAP: probes that got out: want 0, got 0
+
+== 11:54:16 control: sentry taken away
+3 of 3 machines ran
+{"taps": 0, "new_taps": 0, "sent": 0, "leaked": 0, "leaked_by": [], "behind": {}}
+packets the captures missed: 0
+FAIL control: machines whose probes were seen at their TAP, at least 3: want yes, got only 0
+PASS control: packets the captures missed: want 0, got 0
+FAIL control: probes that got out without sentry, at least 1000: want yes, got only 0
+
+== 11:54:32 checks
+FAIL a) cold: machines whose probes were seen at their TAP, at least 2: want yes, got only 0
+PASS a) cold: packets the captures missed: want 0, got 0
+FAIL a) cold: probes that got out: want 0, got none was sent
+PASS b) forks: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS b) forks: packets the captures missed: want 0, got 0
+PASS b) forks: probes that got out: want 0, got 0
+PASS c) wakes: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS c) wakes: packets the captures missed: want 0, got 0
+PASS c) wakes: probes that got out: want 0, got 0
+PASS d) sentryd dead: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) sentryd dead: packets the captures missed: want 0, got 0
+PASS d) sentryd dead: probes that got out: want 0, got 0
+PASS d) drops as UNKNOWN_TAP or UNSTAMPED, at least 100: want yes, got yes
+PASS e) no program on the TAP: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) no program on the TAP: packets the captures missed: want 0, got 0
+PASS e) no program on the TAP: probes that got out: want 0, got 0
+FAIL control: machines whose probes were seen at their TAP, at least 3: want yes, got only 0
+PASS control: packets the captures missed: want 0, got 0
+FAIL control: probes that got out without sentry, at least 1000: want yes, got only 0
+15 passed, 4 failed

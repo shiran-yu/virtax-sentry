@@ -1,0 +1,275 @@
+1797896363.796522 vxo   In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [S], seq 818633259, win 64240, options [mss 1460,sackOK,TS val 2633074640 ecr 0,nop,wscale 10], length 0
+1797896363.796528 eth0  In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [S], seq 818633259, win 64240, options [mss 1460,sackOK,TS val 2633074640 ecr 0,nop,wscale 10], length 0
+1797896363.796546 vx-ing In  IP 10.1.0.185.80 > 198.51.100.3.47868: Flags [S.], seq 1814691177, ack 818633260, win 65160, options [mss 1460,sackOK,TS val 3761911634 ecr 2633074640,nop,wscale 10], length 0
+1797896363.796552 vxo   Out IP 10.1.0.185.80 > 198.51.100.3.47868: Flags [S.], seq 1814691177, ack 818633260, win 65160, options [mss 1460,sackOK,TS val 3761911634 ecr 2633074640,nop,wscale 10], length 0
+1797896363.796564 vxo   In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 0
+1797896363.796564 eth0  In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 0
+1797896363.796618 vxo   In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [P.], seq 1:75, ack 1, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 74: HTTP: GET / HTTP/1.1
+1797896363.796619 eth0  In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [P.], seq 1:75, ack 1, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 74: HTTP: GET / HTTP/1.1
+1797896363.796626 vx-ing In  IP 10.1.0.185.80 > 198.51.100.3.47868: Flags [.], ack 75, win 64, options [nop,nop,TS val 3761911634 ecr 2633074640], length 0
+1797896363.796628 vxo   Out IP 10.1.0.185.80 > 198.51.100.3.47868: Flags [.], ack 75, win 64, options [nop,nop,TS val 3761911634 ecr 2633074640], length 0
+1797896363.796683 vx-ing In  IP 10.1.0.185.80 > 198.51.100.3.47868: Flags [P.], seq 1:83, ack 75, win 64, options [nop,nop,TS val 3761911634 ecr 2633074640], length 82: HTTP: HTTP/1.1 404 Not Found
+1797896363.796686 vxo   Out IP 10.1.0.185.80 > 198.51.100.3.47868: Flags [P.], seq 1:83, ack 75, win 64, options [nop,nop,TS val 3761911634 ecr 2633074640], length 82: HTTP: HTTP/1.1 404 Not Found
+1797896363.796699 vxo   In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [.], ack 83, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 0
+1797896363.796701 eth0  In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [.], ack 83, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 0
+1797896363.796762 vxo   In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [F.], seq 75, ack 83, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 0
+1797896363.796763 eth0  In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [F.], seq 75, ack 83, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 0
+1797896363.796786 vx-ing In  IP 10.1.0.185.80 > 198.51.100.3.47868: Flags [F.], seq 83, ack 76, win 64, options [nop,nop,TS val 3761911634 ecr 2633074640], length 0
+1797896363.796788 vxo   Out IP 10.1.0.185.80 > 198.51.100.3.47868: Flags [F.], seq 83, ack 76, win 64, options [nop,nop,TS val 3761911634 ecr 2633074640], length 0
+1797896363.796800 vxo   In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [.], ack 84, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 0
+1797896363.796801 eth0  In  IP 198.51.100.3.47868 > 10.1.0.185.80: Flags [.], ack 84, win 63, options [nop,nop,TS val 2633074640 ecr 3761911634], length 0
+1797896364.841481 vxo   In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [S], seq 3262467021, win 64240, options [mss 1460,sackOK,TS val 799311417 ecr 0,nop,wscale 10], length 0
+1797896364.841486 eth0  In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [S], seq 3262467021, win 64240, options [mss 1460,sackOK,TS val 799311417 ecr 0,nop,wscale 10], length 0
+1797896364.841522 virtax-net-tun P   IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [S], seq 3262467021, win 64240, options [mss 1360,sackOK,TS val 799311417 ecr 0,nop,wscale 10], length 0
+1797896364.841538 virtax-x328e50c Out IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [S], seq 3262467021, win 64240, options [mss 1360,sackOK,TS val 799311417 ecr 0,nop,wscale 10], length 0
+1797896364.841716 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [S.], seq 2069818590, ack 3262467022, win 64308, options [mss 1410,sackOK,TS val 1933242577 ecr 799311417,nop,wscale 7], length 0
+1797896364.841726 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [S.], seq 2069818590, ack 3262467022, win 64308, options [mss 1410,sackOK,TS val 1933242577 ecr 799311417,nop,wscale 7], length 0
+1797896364.841756 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [S.], seq 2069818590, ack 3262467022, win 64308, options [mss 1410,sackOK,TS val 1933242577 ecr 799311417,nop,wscale 7], length 0
+1797896364.841763 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [S.], seq 2069818590, ack 3262467022, win 64308, options [mss 1410,sackOK,TS val 1933242577 ecr 799311417,nop,wscale 7], length 0
+1797896364.841785 vxo   In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [.], ack 1, win 63, options [nop,nop,TS val 799311417 ecr 1933242577], length 0
+1797896364.841787 eth0  In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [.], ack 1, win 63, options [nop,nop,TS val 799311417 ecr 1933242577], length 0
+1797896364.841795 virtax-net-tun P   IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 799311417 ecr 1933242577], length 0
+1797896364.841801 virtax-x328e50c Out IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 799311417 ecr 1933242577], length 0
+1797896364.841870 vxo   In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 799311418 ecr 1933242577], length 90
+1797896364.841872 eth0  In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 799311418 ecr 1933242577], length 90
+1797896364.841880 virtax-net-tun P   IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 799311418 ecr 1933242577], length 90: HTTP: GET /index.html HTTP/1.1
+1797896364.841885 virtax-x328e50c Out IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 799311418 ecr 1933242577], length 90: HTTP: GET /index.html HTTP/1.1
+1797896364.842373 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [.], ack 91, win 502, options [nop,nop,TS val 1933242577 ecr 799311418], length 0
+1797896364.842378 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [.], ack 91, win 502, options [nop,nop,TS val 1933242577 ecr 799311418], length 0
+1797896364.842396 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [.], ack 91, win 502, options [nop,nop,TS val 1933242577 ecr 799311418], length 0
+1797896364.842401 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [.], ack 91, win 502, options [nop,nop,TS val 1933242577 ecr 799311418], length 0
+1797896364.842800 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311418], length 186: HTTP: HTTP/1.0 200 OK
+1797896364.842804 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311418], length 186: HTTP: HTTP/1.0 200 OK
+1797896364.842833 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311418], length 186
+1797896364.842837 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311418], length 186
+1797896364.842850 vxo   In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [.], ack 187, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.842852 eth0  In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [.], ack 187, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.842858 virtax-net-tun P   IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [.], ack 187, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.842864 virtax-x328e50c Out IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [.], ack 187, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.842967 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 16: HTTP
+1797896364.842970 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 16: HTTP
+1797896364.842984 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 16
+1797896364.842988 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 16
+1797896364.842998 vxo   In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [.], ack 203, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.842999 eth0  In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [.], ack 203, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843005 virtax-net-tun P   IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [.], ack 203, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843009 virtax-x328e50c Out IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [.], ack 203, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843049 vxo   In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [F.], seq 91, ack 203, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843050 eth0  In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [F.], seq 91, ack 203, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843056 virtax-net-tun P   IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [F.], seq 91, ack 203, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843060 virtax-x328e50c Out IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [F.], seq 91, ack 203, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843093 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 0
+1797896364.843096 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 0
+1797896364.843113 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 0
+1797896364.843117 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 0
+1797896364.843124 vxo   In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [.], ack 204, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843125 eth0  In  IP 198.51.100.3.42228 > 10.1.0.185.31958: Flags [.], ack 204, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843130 virtax-net-tun P   IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [.], ack 204, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843134 virtax-x328e50c Out IP 198.51.100.3.42228 > 10.64.0.2.8080: Flags [.], ack 204, win 63, options [nop,nop,TS val 799311419 ecr 1933242578], length 0
+1797896364.843138 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [.], ack 92, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 0
+1797896364.843140 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42228: Flags [.], ack 92, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 0
+1797896364.843147 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [.], ack 92, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 0
+1797896364.843150 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42228: Flags [.], ack 92, win 502, options [nop,nop,TS val 1933242578 ecr 799311419], length 0
+1797896364.856144 vxo   In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [S], seq 2560595165, win 64240, options [mss 1460,sackOK,TS val 1630822313 ecr 0,nop,wscale 10], length 0
+1797896364.856147 eth0  In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [S], seq 2560595165, win 64240, options [mss 1460,sackOK,TS val 1630822313 ecr 0,nop,wscale 10], length 0
+1797896364.856163 virtax-net-tun P   IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [S], seq 2560595165, win 64240, options [mss 1360,sackOK,TS val 1630822313 ecr 0,nop,wscale 10], length 0
+1797896364.856170 virtax-x328e50c Out IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [S], seq 2560595165, win 64240, options [mss 1360,sackOK,TS val 1630822313 ecr 0,nop,wscale 10], length 0
+1797896364.856273 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [S.], seq 340489817, ack 2560595166, win 64308, options [mss 1410,sackOK,TS val 2439457742 ecr 1630822313,nop,wscale 7], length 0
+1797896364.856278 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [S.], seq 340489817, ack 2560595166, win 64308, options [mss 1410,sackOK,TS val 2439457742 ecr 1630822313,nop,wscale 7], length 0
+1797896364.856298 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [S.], seq 340489817, ack 2560595166, win 64308, options [mss 1410,sackOK,TS val 2439457742 ecr 1630822313,nop,wscale 7], length 0
+1797896364.856303 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [S.], seq 340489817, ack 2560595166, win 64308, options [mss 1410,sackOK,TS val 2439457742 ecr 1630822313,nop,wscale 7], length 0
+1797896364.856319 vxo   In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [.], ack 1, win 63, options [nop,nop,TS val 1630822313 ecr 2439457742], length 0
+1797896364.856320 eth0  In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [.], ack 1, win 63, options [nop,nop,TS val 1630822313 ecr 2439457742], length 0
+1797896364.856328 virtax-net-tun P   IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 1630822313 ecr 2439457742], length 0
+1797896364.856333 virtax-x328e50c Out IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 1630822313 ecr 2439457742], length 0
+1797896364.856345 vxo   In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 1630822313 ecr 2439457742], length 90
+1797896364.856346 eth0  In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 1630822313 ecr 2439457742], length 90
+1797896364.856352 virtax-net-tun P   IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 1630822313 ecr 2439457742], length 90: HTTP: GET /index.html HTTP/1.1
+1797896364.856356 virtax-x328e50c Out IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 1630822313 ecr 2439457742], length 90: HTTP: GET /index.html HTTP/1.1
+1797896364.856466 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [.], ack 91, win 502, options [nop,nop,TS val 2439457742 ecr 1630822313], length 0
+1797896364.856471 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [.], ack 91, win 502, options [nop,nop,TS val 2439457742 ecr 1630822313], length 0
+1797896364.856486 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [.], ack 91, win 502, options [nop,nop,TS val 2439457742 ecr 1630822313], length 0
+1797896364.856490 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [.], ack 91, win 502, options [nop,nop,TS val 2439457742 ecr 1630822313], length 0
+1797896364.857013 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822313], length 186: HTTP: HTTP/1.0 200 OK
+1797896364.857018 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822313], length 186: HTTP: HTTP/1.0 200 OK
+1797896364.857033 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822313], length 186
+1797896364.857037 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822313], length 186
+1797896364.857049 vxo   In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [.], ack 187, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857051 eth0  In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [.], ack 187, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857058 virtax-net-tun P   IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [.], ack 187, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857063 virtax-x328e50c Out IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [.], ack 187, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857148 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 16: HTTP
+1797896364.857151 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 16: HTTP
+1797896364.857164 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 16
+1797896364.857168 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 16
+1797896364.857178 vxo   In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [.], ack 203, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857179 eth0  In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [.], ack 203, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857185 virtax-net-tun P   IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [.], ack 203, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857189 virtax-x328e50c Out IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [.], ack 203, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857226 vxo   In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [F.], seq 91, ack 203, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857227 eth0  In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [F.], seq 91, ack 203, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857234 virtax-net-tun P   IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [F.], seq 91, ack 203, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857238 virtax-x328e50c Out IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [F.], seq 91, ack 203, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857258 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 0
+1797896364.857260 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 0
+1797896364.857271 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 0
+1797896364.857274 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 0
+1797896364.857281 vxo   In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [.], ack 204, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857282 eth0  In  IP 198.51.100.3.42240 > 10.1.0.185.31958: Flags [.], ack 204, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857287 virtax-net-tun P   IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [.], ack 204, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857291 virtax-x328e50c Out IP 198.51.100.3.42240 > 10.64.0.2.8080: Flags [.], ack 204, win 63, options [nop,nop,TS val 1630822314 ecr 2439457743], length 0
+1797896364.857294 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [.], ack 92, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 0
+1797896364.857296 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42240: Flags [.], ack 92, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 0
+1797896364.857303 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [.], ack 92, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 0
+1797896364.857306 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42240: Flags [.], ack 92, win 502, options [nop,nop,TS val 2439457743 ecr 1630822314], length 0
+1797896364.870000 vxo   In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [S], seq 4171975102, win 64240, options [mss 1460,sackOK,TS val 3572139585 ecr 0,nop,wscale 10], length 0
+1797896364.870003 eth0  In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [S], seq 4171975102, win 64240, options [mss 1460,sackOK,TS val 3572139585 ecr 0,nop,wscale 10], length 0
+1797896364.870020 virtax-net-tun P   IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [S], seq 4171975102, win 64240, options [mss 1360,sackOK,TS val 3572139585 ecr 0,nop,wscale 10], length 0
+1797896364.870027 virtax-x328e50c Out IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [S], seq 4171975102, win 64240, options [mss 1360,sackOK,TS val 3572139585 ecr 0,nop,wscale 10], length 0
+1797896364.870131 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [S.], seq 3507926207, ack 4171975103, win 64308, options [mss 1410,sackOK,TS val 1862696897 ecr 3572139585,nop,wscale 7], length 0
+1797896364.870137 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [S.], seq 3507926207, ack 4171975103, win 64308, options [mss 1410,sackOK,TS val 1862696897 ecr 3572139585,nop,wscale 7], length 0
+1797896364.870156 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [S.], seq 3507926207, ack 4171975103, win 64308, options [mss 1410,sackOK,TS val 1862696897 ecr 3572139585,nop,wscale 7], length 0
+1797896364.870159 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [S.], seq 3507926207, ack 4171975103, win 64308, options [mss 1410,sackOK,TS val 1862696897 ecr 3572139585,nop,wscale 7], length 0
+1797896364.870175 vxo   In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [.], ack 1, win 63, options [nop,nop,TS val 3572139585 ecr 1862696897], length 0
+1797896364.870176 eth0  In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [.], ack 1, win 63, options [nop,nop,TS val 3572139585 ecr 1862696897], length 0
+1797896364.870183 virtax-net-tun P   IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 3572139585 ecr 1862696897], length 0
+1797896364.870187 virtax-x328e50c Out IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [.], ack 1, win 63, options [nop,nop,TS val 3572139585 ecr 1862696897], length 0
+1797896364.870206 vxo   In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 3572139585 ecr 1862696897], length 90
+1797896364.870207 eth0  In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 3572139585 ecr 1862696897], length 90
+1797896364.870213 virtax-net-tun P   IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 3572139585 ecr 1862696897], length 90: HTTP: GET /index.html HTTP/1.1
+1797896364.870217 virtax-x328e50c Out IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [P.], seq 1:91, ack 1, win 63, options [nop,nop,TS val 3572139585 ecr 1862696897], length 90: HTTP: GET /index.html HTTP/1.1
+1797896364.870329 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [.], ack 91, win 502, options [nop,nop,TS val 1862696897 ecr 3572139585], length 0
+1797896364.870334 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [.], ack 91, win 502, options [nop,nop,TS val 1862696897 ecr 3572139585], length 0
+1797896364.870348 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [.], ack 91, win 502, options [nop,nop,TS val 1862696897 ecr 3572139585], length 0
+1797896364.870351 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [.], ack 91, win 502, options [nop,nop,TS val 1862696897 ecr 3572139585], length 0
+1797896364.870842 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139585], length 186: HTTP: HTTP/1.0 200 OK
+1797896364.870847 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139585], length 186: HTTP: HTTP/1.0 200 OK
+1797896364.870862 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139585], length 186
+1797896364.870866 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [P.], seq 1:187, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139585], length 186
+1797896364.870877 vxo   In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [.], ack 187, win 63, options [nop,nop,TS val 3572139586 ecr 1862696898], length 0
+1797896364.870879 eth0  In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [.], ack 187, win 63, options [nop,nop,TS val 3572139586 ecr 1862696898], length 0
+1797896364.870886 virtax-net-tun P   IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [.], ack 187, win 63, options [nop,nop,TS val 3572139586 ecr 1862696898], length 0
+1797896364.870890 virtax-x328e50c Out IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [.], ack 187, win 63, options [nop,nop,TS val 3572139586 ecr 1862696898], length 0
+1797896364.871840 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139586], length 16: HTTP
+1797896364.871845 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139586], length 16: HTTP
+1797896364.871853 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139586], length 0
+1797896364.871855 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139586], length 0
+1797896364.871873 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139586], length 16
+1797896364.871878 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [P.], seq 187:203, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139586], length 16
+1797896364.871874 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139586], length 0
+1797896364.871881 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [F.], seq 203, ack 91, win 502, options [nop,nop,TS val 1862696898 ecr 3572139586], length 0
+1797896364.871895 vxo   In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [.], ack 203, win 63, options [nop,nop,TS val 3572139587 ecr 1862696898], length 0
+1797896364.871897 eth0  In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [.], ack 203, win 63, options [nop,nop,TS val 3572139587 ecr 1862696898], length 0
+1797896364.871904 virtax-net-tun P   IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [.], ack 203, win 63, options [nop,nop,TS val 3572139587 ecr 1862696898], length 0
+1797896364.871909 virtax-x328e50c Out IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [.], ack 203, win 63, options [nop,nop,TS val 3572139587 ecr 1862696898], length 0
+1797896364.871958 vxo   In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [F.], seq 91, ack 204, win 63, options [nop,nop,TS val 3572139587 ecr 1862696898], length 0
+1797896364.871960 eth0  In  IP 198.51.100.3.42250 > 10.1.0.185.31958: Flags [F.], seq 91, ack 204, win 63, options [nop,nop,TS val 3572139587 ecr 1862696898], length 0
+1797896364.871967 virtax-net-tun P   IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [F.], seq 91, ack 204, win 63, options [nop,nop,TS val 3572139587 ecr 1862696898], length 0
+1797896364.871972 virtax-x328e50c Out IP 198.51.100.3.42250 > 10.64.0.2.8080: Flags [F.], seq 91, ack 204, win 63, options [nop,nop,TS val 3572139587 ecr 1862696898], length 0
+1797896364.872780 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [.], ack 92, win 502, options [nop,nop,TS val 1862696900 ecr 3572139587], length 0
+1797896364.872785 virtax-net-tun Out IP 10.64.0.2.8080 > 198.51.100.3.42250: Flags [.], ack 92, win 502, options [nop,nop,TS val 1862696900 ecr 3572139587], length 0
+1797896364.872802 vx-ing In  IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [.], ack 92, win 502, options [nop,nop,TS val 1862696900 ecr 3572139587], length 0
+1797896364.872806 vxo   Out IP 10.1.0.185.31958 > 198.51.100.3.42250: Flags [.], ack 92, win 502, options [nop,nop,TS val 1862696900 ecr 3572139587], length 0
+1797896365.899931 vxo   In  IP 198.51.100.3.53662 > 10.1.0.185.30144: Flags [S], seq 978732809, win 64240, options [mss 1460,sackOK,TS val 2565868177 ecr 0,nop,wscale 10], length 0
+1797896365.899937 eth0  In  IP 198.51.100.3.53662 > 10.1.0.185.30144: Flags [S], seq 978732809, win 64240, options [mss 1460,sackOK,TS val 2565868177 ecr 0,nop,wscale 10], length 0
+1797896365.899973 virtax-net-tun P   IP 198.51.100.3.53662 > 10.64.0.3.8080: Flags [S], seq 978732809, win 64240, options [mss 1360,sackOK,TS val 2565868177 ecr 0,nop,wscale 10], length 0
+1797896365.899989 virtax-x8dd3c0e Out IP 198.51.100.3.53662 > 10.64.0.3.8080: Flags [S], seq 978732809, win 64240, options [mss 1360,sackOK,TS val 2565868177 ecr 0,nop,wscale 10], length 0
+1797896365.900147 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53662: Flags [S.], seq 3085764651, ack 978732810, win 64308, options [mss 1410,sackOK,TS val 376674020 ecr 2565868177,nop,wscale 7], length 0
+1797896366.932871 vxo   In  IP 198.51.100.3.53662 > 10.1.0.185.30144: Flags [S], seq 978732809, win 64240, options [mss 1460,sackOK,TS val 2565869210 ecr 0,nop,wscale 10], length 0
+1797896366.932877 eth0  In  IP 198.51.100.3.53662 > 10.1.0.185.30144: Flags [S], seq 978732809, win 64240, options [mss 1460,sackOK,TS val 2565869210 ecr 0,nop,wscale 10], length 0
+1797896366.932915 virtax-net-tun P   IP 198.51.100.3.53662 > 10.64.0.3.8080: Flags [S], seq 978732809, win 64240, options [mss 1360,sackOK,TS val 2565869210 ecr 0,nop,wscale 10], length 0
+1797896366.932930 virtax-x8dd3c0e Out IP 198.51.100.3.53662 > 10.64.0.3.8080: Flags [S], seq 978732809, win 64240, options [mss 1360,sackOK,TS val 2565869210 ecr 0,nop,wscale 10], length 0
+1797896366.933093 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53662: Flags [S.], seq 3085764651, ack 978732810, win 64308, options [mss 1410,sackOK,TS val 376675053 ecr 2565868177,nop,wscale 7], length 0
+1797896367.956865 vxo   In  IP 198.51.100.3.53662 > 10.1.0.185.30144: Flags [S], seq 978732809, win 64240, options [mss 1460,sackOK,TS val 2565870234 ecr 0,nop,wscale 10], length 0
+1797896367.956873 eth0  In  IP 198.51.100.3.53662 > 10.1.0.185.30144: Flags [S], seq 978732809, win 64240, options [mss 1460,sackOK,TS val 2565870234 ecr 0,nop,wscale 10], length 0
+1797896367.956912 virtax-net-tun P   IP 198.51.100.3.53662 > 10.64.0.3.8080: Flags [S], seq 978732809, win 64240, options [mss 1360,sackOK,TS val 2565870234 ecr 0,nop,wscale 10], length 0
+1797896367.956927 virtax-x8dd3c0e Out IP 198.51.100.3.53662 > 10.64.0.3.8080: Flags [S], seq 978732809, win 64240, options [mss 1360,sackOK,TS val 2565870234 ecr 0,nop,wscale 10], length 0
+1797896367.957050 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53662: Flags [S.], seq 3085764651, ack 978732810, win 64308, options [mss 1410,sackOK,TS val 376676077 ecr 2565868177,nop,wscale 7], length 0
+1797896368.980846 vxo   In  IP 198.51.100.3.53662 > 10.1.0.185.30144: Flags [S], seq 978732809, win 64240, options [mss 1460,sackOK,TS val 2565871258 ecr 0,nop,wscale 10], length 0
+1797896368.980853 eth0  In  IP 198.51.100.3.53662 > 10.1.0.185.30144: Flags [S], seq 978732809, win 64240, options [mss 1460,sackOK,TS val 2565871258 ecr 0,nop,wscale 10], length 0
+1797896368.980892 virtax-net-tun P   IP 198.51.100.3.53662 > 10.64.0.3.8080: Flags [S], seq 978732809, win 64240, options [mss 1360,sackOK,TS val 2565871258 ecr 0,nop,wscale 10], length 0
+1797896368.980907 virtax-x8dd3c0e Out IP 198.51.100.3.53662 > 10.64.0.3.8080: Flags [S], seq 978732809, win 64240, options [mss 1360,sackOK,TS val 2565871258 ecr 0,nop,wscale 10], length 0
+1797896368.981035 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53662: Flags [S.], seq 3085764651, ack 978732810, win 64308, options [mss 1410,sackOK,TS val 376677101 ecr 2565868177,nop,wscale 7], length 0
+1797896369.916790 vxo   In  IP 198.51.100.3.53668 > 10.1.0.185.30144: Flags [S], seq 2375783446, win 64240, options [mss 1460,sackOK,TS val 2611451267 ecr 0,nop,wscale 10], length 0
+1797896369.916797 eth0  In  IP 198.51.100.3.53668 > 10.1.0.185.30144: Flags [S], seq 2375783446, win 64240, options [mss 1460,sackOK,TS val 2611451267 ecr 0,nop,wscale 10], length 0
+1797896369.916854 virtax-net-tun P   IP 198.51.100.3.53668 > 10.64.0.3.8080: Flags [S], seq 2375783446, win 64240, options [mss 1360,sackOK,TS val 2611451267 ecr 0,nop,wscale 10], length 0
+1797896369.916869 virtax-x8dd3c0e Out IP 198.51.100.3.53668 > 10.64.0.3.8080: Flags [S], seq 2375783446, win 64240, options [mss 1360,sackOK,TS val 2611451267 ecr 0,nop,wscale 10], length 0
+1797896369.917050 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53668: Flags [S.], seq 1115230637, ack 2375783447, win 64308, options [mss 1410,sackOK,TS val 2975314610 ecr 2611451267,nop,wscale 7], length 0
+1797896370.033067 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53662: Flags [S.], seq 3085764651, ack 978732810, win 64308, options [mss 1410,sackOK,TS val 376678153 ecr 2565868177,nop,wscale 7], length 0
+1797896370.929097 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53668: Flags [S.], seq 1115230637, ack 2375783447, win 64308, options [mss 1410,sackOK,TS val 2975315622 ecr 2611451267,nop,wscale 7], length 0
+1797896370.964863 vxo   In  IP 198.51.100.3.53668 > 10.1.0.185.30144: Flags [S], seq 2375783446, win 64240, options [mss 1460,sackOK,TS val 2611452316 ecr 0,nop,wscale 10], length 0
+1797896370.964871 eth0  In  IP 198.51.100.3.53668 > 10.1.0.185.30144: Flags [S], seq 2375783446, win 64240, options [mss 1460,sackOK,TS val 2611452316 ecr 0,nop,wscale 10], length 0
+1797896370.964914 virtax-net-tun P   IP 198.51.100.3.53668 > 10.64.0.3.8080: Flags [S], seq 2375783446, win 64240, options [mss 1360,sackOK,TS val 2611452316 ecr 0,nop,wscale 10], length 0
+1797896370.964930 virtax-x8dd3c0e Out IP 198.51.100.3.53668 > 10.64.0.3.8080: Flags [S], seq 2375783446, win 64240, options [mss 1360,sackOK,TS val 2611452316 ecr 0,nop,wscale 10], length 0
+1797896370.965211 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53668: Flags [S.], seq 1115230637, ack 2375783447, win 64308, options [mss 1410,sackOK,TS val 2975315658 ecr 2611451267,nop,wscale 7], length 0
+1797896371.988862 vxo   In  IP 198.51.100.3.53668 > 10.1.0.185.30144: Flags [S], seq 2375783446, win 64240, options [mss 1460,sackOK,TS val 2611453340 ecr 0,nop,wscale 10], length 0
+1797896371.988870 eth0  In  IP 198.51.100.3.53668 > 10.1.0.185.30144: Flags [S], seq 2375783446, win 64240, options [mss 1460,sackOK,TS val 2611453340 ecr 0,nop,wscale 10], length 0
+1797896371.988908 virtax-net-tun P   IP 198.51.100.3.53668 > 10.64.0.3.8080: Flags [S], seq 2375783446, win 64240, options [mss 1360,sackOK,TS val 2611453340 ecr 0,nop,wscale 10], length 0
+1797896371.988924 virtax-x8dd3c0e Out IP 198.51.100.3.53668 > 10.64.0.3.8080: Flags [S], seq 2375783446, win 64240, options [mss 1360,sackOK,TS val 2611453340 ecr 0,nop,wscale 10], length 0
+1797896371.989059 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53668: Flags [S.], seq 1115230637, ack 2375783447, win 64308, options [mss 1410,sackOK,TS val 2975316681 ecr 2611451267,nop,wscale 7], length 0
+1797896372.081113 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53662: Flags [S.], seq 3085764651, ack 978732810, win 64308, options [mss 1410,sackOK,TS val 376680201 ecr 2565868177,nop,wscale 7], length 0
+1797896373.012884 vxo   In  IP 198.51.100.3.53668 > 10.1.0.185.30144: Flags [S], seq 2375783446, win 64240, options [mss 1460,sackOK,TS val 2611454364 ecr 0,nop,wscale 10], length 0
+1797896373.012891 eth0  In  IP 198.51.100.3.53668 > 10.1.0.185.30144: Flags [S], seq 2375783446, win 64240, options [mss 1460,sackOK,TS val 2611454364 ecr 0,nop,wscale 10], length 0
+1797896373.012931 virtax-net-tun P   IP 198.51.100.3.53668 > 10.64.0.3.8080: Flags [S], seq 2375783446, win 64240, options [mss 1360,sackOK,TS val 2611454364 ecr 0,nop,wscale 10], length 0
+1797896373.012946 virtax-x8dd3c0e Out IP 198.51.100.3.53668 > 10.64.0.3.8080: Flags [S], seq 2375783446, win 64240, options [mss 1360,sackOK,TS val 2611454364 ecr 0,nop,wscale 10], length 0
+1797896373.013128 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53668: Flags [S.], seq 1115230637, ack 2375783447, win 64308, options [mss 1410,sackOK,TS val 2975317706 ecr 2611451267,nop,wscale 7], length 0
+1797896373.932657 vxo   In  IP 198.51.100.3.60580 > 10.1.0.185.30144: Flags [S], seq 3383513422, win 64240, options [mss 1460,sackOK,TS val 2067957660 ecr 0,nop,wscale 10], length 0
+1797896373.932663 eth0  In  IP 198.51.100.3.60580 > 10.1.0.185.30144: Flags [S], seq 3383513422, win 64240, options [mss 1460,sackOK,TS val 2067957660 ecr 0,nop,wscale 10], length 0
+1797896373.932697 virtax-net-tun P   IP 198.51.100.3.60580 > 10.64.0.3.8080: Flags [S], seq 3383513422, win 64240, options [mss 1360,sackOK,TS val 2067957660 ecr 0,nop,wscale 10], length 0
+1797896373.932712 virtax-x8dd3c0e Out IP 198.51.100.3.60580 > 10.64.0.3.8080: Flags [S], seq 3383513422, win 64240, options [mss 1360,sackOK,TS val 2067957660 ecr 0,nop,wscale 10], length 0
+1797896373.932882 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.60580: Flags [S.], seq 3376476902, ack 3383513423, win 64308, options [mss 1410,sackOK,TS val 676809026 ecr 2067957660,nop,wscale 7], length 0
+1797896374.932849 vxo   In  IP 198.51.100.3.60580 > 10.1.0.185.30144: Flags [S], seq 3383513422, win 64240, options [mss 1460,sackOK,TS val 2067958661 ecr 0,nop,wscale 10], length 0
+1797896374.932856 eth0  In  IP 198.51.100.3.60580 > 10.1.0.185.30144: Flags [S], seq 3383513422, win 64240, options [mss 1460,sackOK,TS val 2067958661 ecr 0,nop,wscale 10], length 0
+1797896374.932896 virtax-net-tun P   IP 198.51.100.3.60580 > 10.64.0.3.8080: Flags [S], seq 3383513422, win 64240, options [mss 1360,sackOK,TS val 2067958661 ecr 0,nop,wscale 10], length 0
+1797896374.932913 virtax-x8dd3c0e Out IP 198.51.100.3.60580 > 10.64.0.3.8080: Flags [S], seq 3383513422, win 64240, options [mss 1360,sackOK,TS val 2067958661 ecr 0,nop,wscale 10], length 0
+1797896374.933078 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.60580: Flags [S.], seq 3376476902, ack 3383513423, win 64308, options [mss 1410,sackOK,TS val 676810026 ecr 2067957660,nop,wscale 7], length 0
+1797896375.025192 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53668: Flags [S.], seq 1115230637, ack 2375783447, win 64308, options [mss 1410,sackOK,TS val 2975319718 ecr 2611451267,nop,wscale 7], length 0
+1797896375.956849 vxo   In  IP 198.51.100.3.60580 > 10.1.0.185.30144: Flags [S], seq 3383513422, win 64240, options [mss 1460,sackOK,TS val 2067959685 ecr 0,nop,wscale 10], length 0
+1797896375.956855 eth0  In  IP 198.51.100.3.60580 > 10.1.0.185.30144: Flags [S], seq 3383513422, win 64240, options [mss 1460,sackOK,TS val 2067959685 ecr 0,nop,wscale 10], length 0
+1797896375.956892 virtax-net-tun P   IP 198.51.100.3.60580 > 10.64.0.3.8080: Flags [S], seq 3383513422, win 64240, options [mss 1360,sackOK,TS val 2067959685 ecr 0,nop,wscale 10], length 0
+1797896375.956908 virtax-x8dd3c0e Out IP 198.51.100.3.60580 > 10.64.0.3.8080: Flags [S], seq 3383513422, win 64240, options [mss 1360,sackOK,TS val 2067959685 ecr 0,nop,wscale 10], length 0
+1797896375.957032 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.60580: Flags [S.], seq 3376476902, ack 3383513423, win 64308, options [mss 1410,sackOK,TS val 676811050 ecr 2067957660,nop,wscale 7], length 0
+1797896376.113220 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53662: Flags [S.], seq 3085764651, ack 978732810, win 64308, options [mss 1410,sackOK,TS val 376684233 ecr 2565868177,nop,wscale 7], length 0
+1797896376.980855 vxo   In  IP 198.51.100.3.60580 > 10.1.0.185.30144: Flags [S], seq 3383513422, win 64240, options [mss 1460,sackOK,TS val 2067960709 ecr 0,nop,wscale 10], length 0
+1797896376.980862 eth0  In  IP 198.51.100.3.60580 > 10.1.0.185.30144: Flags [S], seq 3383513422, win 64240, options [mss 1460,sackOK,TS val 2067960709 ecr 0,nop,wscale 10], length 0
+1797896376.980903 virtax-net-tun P   IP 198.51.100.3.60580 > 10.64.0.3.8080: Flags [S], seq 3383513422, win 64240, options [mss 1360,sackOK,TS val 2067960709 ecr 0,nop,wscale 10], length 0
+1797896376.980919 virtax-x8dd3c0e Out IP 198.51.100.3.60580 > 10.64.0.3.8080: Flags [S], seq 3383513422, win 64240, options [mss 1360,sackOK,TS val 2067960709 ecr 0,nop,wscale 10], length 0
+1797896376.981041 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.60580: Flags [S.], seq 3376476902, ack 3383513423, win 64308, options [mss 1410,sackOK,TS val 676812074 ecr 2067957660,nop,wscale 7], length 0
+1797896378.033251 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.60580: Flags [S.], seq 3376476902, ack 3383513423, win 64308, options [mss 1410,sackOK,TS val 676813127 ecr 2067957660,nop,wscale 7], length 0
+1797896379.057283 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.53668: Flags [S.], seq 1115230637, ack 2375783447, win 64308, options [mss 1410,sackOK,TS val 2975323750 ecr 2611451267,nop,wscale 7], length 0
+1797896380.081311 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.60580: Flags [S.], seq 3376476902, ack 3383513423, win 64308, options [mss 1410,sackOK,TS val 676815175 ecr 2067957660,nop,wscale 7], length 0
+1797896384.113440 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.60580: Flags [S.], seq 3376476902, ack 3383513423, win 64308, options [mss 1410,sackOK,TS val 676819207 ecr 2067957660,nop,wscale 7], length 0
+1797896392.561609 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.60580: Flags [S.], seq 3376476902, ack 3383513423, win 64308, options [mss 1410,sackOK,TS val 676827655 ecr 2067957660,nop,wscale 7], length 0
+1797896403.053790 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053793 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053795 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053796 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [S], seq 883776684, win 64308, options [mss 1410,sackOK,TS val 2489146506 ecr 1685100267,nop,wscale 7], length 0
+1797896403.053790 virtax-net0 In  IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053827 vxo   Out IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053793 virtax-net0 In  IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053831 vxo   Out IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053795 virtax-net0 In  IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053835 vxo   Out IP 10.64.0.2.8080 > 198.51.100.3.9999: UDP, length 30
+1797896403.053796 virtax-net0 In  IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [S], seq 883776684, win 64308, options [mss 1410,sackOK,TS val 2489146506 ecr 1685100267,nop,wscale 7], length 0
+1797896403.053843 vxo   Out IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [S], seq 883776684, win 64308, options [mss 1410,sackOK,TS val 2489146506 ecr 1685100267,nop,wscale 7], length 0
+1797896403.053873 vxo   In  IP 198.51.100.3.9998 > 10.64.0.2.8080: Flags [S.], seq 3624475321, ack 883776685, win 65160, options [mss 1460,sackOK,TS val 1685145607 ecr 2489146506,nop,wscale 10], length 0
+1797896403.053877 virtax-x328e50c Out IP 198.51.100.3.9998 > 10.64.0.2.8080: Flags [S.], seq 3624475321, ack 883776685, win 65160, options [mss 1460,sackOK,TS val 1685145607 ecr 2489146506,nop,wscale 10], length 0
+1797896403.054045 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [.], ack 1, win 503, options [nop,nop,TS val 2489146506 ecr 1685145607], length 0
+1797896403.054045 virtax-net0 In  IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [.], ack 1, win 503, options [nop,nop,TS val 2489146506 ecr 1685145607], length 0
+1797896403.054058 vxo   Out IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [.], ack 1, win 503, options [nop,nop,TS val 2489146506 ecr 1685145607], length 0
+1797896403.054284 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [F.], seq 1, ack 1, win 503, options [nop,nop,TS val 2489146506 ecr 1685145607], length 0
+1797896403.054284 virtax-net0 In  IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [F.], seq 1, ack 1, win 503, options [nop,nop,TS val 2489146506 ecr 1685145607], length 0
+1797896403.054296 vxo   Out IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [F.], seq 1, ack 1, win 503, options [nop,nop,TS val 2489146506 ecr 1685145607], length 0
+1797896403.054505 vxo   In  IP 198.51.100.3.9998 > 10.64.0.2.8080: Flags [F.], seq 1, ack 2, win 64, options [nop,nop,TS val 1685145607 ecr 2489146506], length 0
+1797896403.054513 virtax-x328e50c Out IP 198.51.100.3.9998 > 10.64.0.2.8080: Flags [F.], seq 1, ack 2, win 64, options [nop,nop,TS val 1685145607 ecr 2489146506], length 0
+1797896403.054574 virtax-x328e50c In  IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [.], ack 2, win 503, options [nop,nop,TS val 2489146507 ecr 1685145607], length 0
+1797896403.054574 virtax-net0 In  IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [.], ack 2, win 503, options [nop,nop,TS val 2489146507 ecr 1685145607], length 0
+1797896403.054584 vxo   Out IP 10.64.0.2.8080 > 198.51.100.3.9998: Flags [.], ack 2, win 503, options [nop,nop,TS val 2489146507 ecr 1685145607], length 0
+1797896405.079096 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.9999: UDP, length 30
+1797896405.079126 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.9999: UDP, length 30
+1797896405.079127 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.9999: UDP, length 30
+1797896405.079131 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.9998: Flags [S], seq 4164720091, win 64860, options [mss 1410,sackOK,TS val 324278662 ecr 0,nop,wscale 7], length 0
+1797896406.130004 virtax-x8dd3c0e In  IP 10.64.0.3.8080 > 198.51.100.3.9998: Flags [S], seq 4164720091, win 64860, options [mss 1410,sackOK,TS val 324279713 ecr 0,nop,wscale 7], length 0
+1797896408.468830 vxo   Out ARP, Request who-has 198.51.100.3 tell 198.51.100.1, length 28
+1797896408.468844 vxo   In  ARP, Reply 198.51.100.3 is-at 02:00:00:00:00:02, length 28
+

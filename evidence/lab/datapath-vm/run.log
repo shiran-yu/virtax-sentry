@@ -1,0 +1,106 @@
+# sentry-ebpf sha256 178965e13812a25bb6e8c0d24be67313b9471d1918d3ffce86f039df08aeb60d, src/sentry-ebpf/check/datapath.py at eea6db9, in a local VM
+Thu Dec 24 18:52:39 UTC 2026
+7.0.0-48-generic
+7.0.0-48-generic
+3
+LOADED sentry_gate_nic id=96 tag=73668e2a5c355ce0 xlated=Some(1976) jited=1049 verified_insns=Some(427) load_ms=0
+LOADED sentry_gate_in id=97 tag=a4f685cab972fe52 xlated=Some(776) jited=457 verified_insns=Some(117) load_ms=0
+LOADED sentry_gate_tun id=98 tag=be5c91105585e26e xlated=Some(592) jited=320 verified_insns=Some(81) load_ms=0
+LOADED sentry_gate_out id=99 tag=2478d362478dbd98 xlated=Some(912) jited=542 verified_insns=Some(142) load_ms=0
+LOADED sentry_egress id=100 tag=bb79a4580b3ab44d xlated=Some(18624) jited=11118 verified_insns=Some(207600) load_ms=366
+LOADED sentry_hello id=101 tag=da6b2bff485a3c3c xlated=Some(28104) jited=16753 verified_insns=Some(697408) load_ms=1524
+LOADED sentry_ingress id=102 tag=272342e27e7bf298 xlated=Some(40760) jited=25140 verified_insns=Some(506411) load_ms=909
+ok    unknown_tap_drops_both_ways
+ok    unresolved_drops_both_ways
+ok    parents_address_is_dropped_before_everything
+ok    arp_and_dhcp_pass_from_any_address_and_cost_nothing
+ok    malformed_frames_drop
+ok    observing_counts_and_passes
+ok    observing_goes_on_with_the_rest_after_a_refusal
+ok    observing_dns_works_past_the_limit
+ok    a_frame_longer_than_the_mtu_is_dropped
+ok    what_leaves_is_stamped_and_nothing_else
+ok    questions_go_to_sentry_gw_and_answers_come_from_the_gateway
+ok    other_resolvers_and_service_ports_are_shut
+ok    a_guest_may_ask_sentry_gw_itself
+ok    the_last_question_says_whose_the_answer_is
+ok    a_tripped_budget_stops_dns_and_answers_of_published_ports
+ok    a_hundred_questions_a_second_lose_nothing
+ok    a_flood_of_questions_gets_the_burst_and_the_rate
+ok    a_neighbour_asks_on_during_a_flood
+ok    lookups_over_tcp_pass_and_count_by_the_segment
+ok    a_gso_frame_of_questions_counts_each
+ok    observing_a_flood_of_questions_all_are_redirected
+ok    answers_to_a_published_port_pass_and_nothing_else_from_it
+ok    a_ping_from_outside_is_answered_but_none_goes_out
+ok    what_a_peer_sends_by_another_protocol_opens_nothing
+ok    machines_of_the_same_network_and_services
+ok    expiry_stops_new_flows_only
+ok    tcp_without_a_syn_opens_nothing
+ok    udp_needs_a_grant_and_a_listed_port
+ok    a_new_epoch_asks_again_and_expiry_does_not_count
+ok    neither_side_takes_over_a_live_flow
+ok    a_dead_flow_is_left_alone_until_sentryd_removes_it
+ok    what_the_guest_opens_ends_the_peers_call
+ok    a_fin_with_a_syn_ends_nothing
+ok    a_syn_from_both_sides_at_once_leaves_the_flow_the_guests
+ok    a_flow_is_counted_once_and_capped
+ok    without_a_policy_no_flow_takes_room
+ok    closed_connections_do_not_shut_a_published_port
+ok    a_flood_at_a_published_port_replaces_only_its_own
+ok    a_flood_with_sentryd_stopped_shuts_neither_the_port_nor_the_guest
+      180000 SYNs on 3 processors: 3072 calls, 0 without a place, 162 SYNs did not get the lock
+ok    a_flood_on_four_processors_leaves_no_call_without_a_place
+ok    a_caller_that_comes_back_leaves_no_place_behind
+ok    connections_that_live_are_never_replaced
+ok    the_fuller_the_table_the_less_for_each
+ok    a_flow_that_cannot_be_counted_is_refused
+ok    a_flow_without_an_answer_has_to_open_again
+ok    only_a_granted_name_opens_the_flow
+ok    a_hello_in_two_segments_is_judged_as_one
+ok    without_the_offsets_of_sk_buff_nothing_passes
+ok    a_port_taken_out_of_the_policy_ends_its_connections
+ok    a_syn_that_the_gate_refuses_leaves_the_old_flow_as_it_was
+ok    segments_that_the_gate_refuses_neither_end_nor_renew_a_flow
+ok    a_syn_that_the_gate_refuses_makes_no_flow
+ok    what_the_rate_or_the_budget_stops_writes_no_flow
+ok    a_hello_that_the_rate_or_the_budget_stops_is_a_lost_segment
+ok    observing_a_refused_frame_goes_on_and_writes_no_flow
+ok    a_question_that_does_not_leave_keeps_the_direct_ones_flow
+ok    two_segments_at_once_never_lead_the_gate_back
+ok    two_answers_at_once_are_both_noted
+ok    what_does_not_get_the_lock_is_dropped_and_noted_nowhere
+ok    a_flow_without_names_needs_no_lock
+ok    of_two_first_syns_at_once_only_the_one_that_is_noted_leaves
+ok    a_new_connection_is_not_cut_for_what_the_old_one_said
+ok    a_new_connection_waits_until_the_old_one_is_silent_for_61_s
+ok    a_checked_connection_waits_where_no_gate_has_watched
+ok    after_a_reset_the_same_syn_waits_too
+ok    a_guest_may_ask_for_a_reset_again
+ok    the_older_way_to_hide_a_name_is_refused_too
+ok    a_hello_has_30_seconds_and_its_slot_goes_to_sentryd_then
+ok    a_flow_never_frees_the_slot_of_another
+ok    eight_hellos_find_a_slot_wherever_they_begin
+ok    gso_frames_cost_what_leaves_the_card
+ok    four_cpus_never_pass_more_than_the_budget
+ok    forks_spend_the_budget_of_their_root
+ok    a_limit_without_its_count_lets_nothing_out
+ok    without_an_entry_for_the_budget_nothing_passes
+ok    a_limit_set_below_what_is_spent_is_a_breach
+ok    a_breach_the_ring_had_no_room_for_is_reported_later
+ok    a_breach_of_the_receive_budget_ends_sending
+ok    what_does_not_arrive_opens_nothing
+ok    received_bytes_have_their_own_limit
+ok    the_rate_holds_for_frames_larger_than_the_burst
+ok    a_long_pause_fills_a_bucket_far_below_zero
+ok    what_the_rules_on_flows_refuse_has_cost_its_bytes
+ok    fragments_and_options_from_outside_arrive_and_open_nothing
+ok    a_flood_of_drops_makes_few_events
+time  open flow, 1,400 B out: 390 ns, test run without a guest
+time  open flow, 1,400 B in: 300 ns, test run without a guest
+time  refused SYN: 429 ns, test run without a guest
+time  question within the burst: 460 ns, test run without a guest
+0 failed on 7.0.0-48-generic
+cases rc 0
+rc 0
+Thu Dec 24 18:54:46 UTC 2026

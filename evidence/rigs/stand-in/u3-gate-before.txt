@@ -1,0 +1,105 @@
+/home/virtax/rigsfix/old/tests/live/rig.sh: line 4: /home/virtax/virtax-one/env: No such file or directory
+
+== 11:39:29 build  kernel 7.0.0-48-generic script u3 at 
+sysctl: cannot stat /proc/sys/net/core/netdev_max_backlog: No such file or directory
+/home/virtax/rigsfix/old/tests/live/rig.sh: line 46: : command not found
+RIG: no redirect from the card
+free=mch1 10.64.0.2 held=mch2 10.64.0.3
+RIG: no Go client
+/home/virtax/rigsfix/old/tests/live/u3-hello.sh: line 6: cd: /home/virtax/rigsfix/old/src/sentry-tapwire/hellos/go: No such file or directory
+RIG: no rustls client
+/home/virtax/rigsfix/old/tests/live/u3-hello.sh: line 7: cd: /home/virtax/rigsfix/old/src/sentry-tapwire/hellos/rustls: No such file or directory
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+{"status": "ok"}
+/home/virtax/rigsfix/old/tests/live/rig.sh: line 79: /home/virtax/rigsfix/old/logs/u3/bin/*: No such file or directory
+chmod: cannot access '/*-client': No such file or directory
+/home/virtax/rigsfix/old/tests/live/rig.sh: line 79: /home/virtax/rigsfix/old/logs/u3/bin/*: No such file or directory
+chmod: cannot access '/*-client': No such file or directory
+
+== 11:39:31 a) free machine, a few of each: the clients and the splitter work
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+openssl        TSO on  write    0 B  4 of 4
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+openssl        TSO off write    0 B  4 of 4
+FAIL a) RIG: cells in which every handshake worked: want 6, got 2
+
+== 11:39:33 b) allowed name, 2 per cell
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+openssl        TSO on  write    0 B  0 of 2
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+openssl        TSO off write    0 B  0 of 2
+FAIL b) cells in which every handshake worked: want 6, got 0
+
+== 11:39:45 c) hellos no library sends, free machine: every denied one would arrive
+good   answered  good, whole
+good   answered  good, cut in the middle
+good   answered  good, second half first
+good   answered  good, five bytes one by one
+good   answered  good, two records
+denied answered  denied, whole
+denied answered  denied, first byte alone
+denied answered  denied, cut in the name
+denied answered  denied, second half first
+denied answered  denied, two records cut in the name
+denied answered  denied tail, then the good hello over it
+denied answered  good start, denied tail
+denied answered  good that dies on the way (TTL), then denied
+denied answered  good with a wrong checksum, then denied
+denied answered  denied behind one old byte
+denied answered  denied behind an urgent byte
+denied answered  denied in IP fragments of 64 B
+denied answered  denied behind an empty handshake record
+denied answered  denied behind an empty CCS record
+denied answered  denied behind an alert
+denied silent    denied, record version 0x02
+PASS c) RIG: denied names the server read from the free machine, at least 10: want yes, got yes
+
+== 11:39:48 d) name not allowed, 2 per cell, then the same hellos from the held machine
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+openssl        TSO on  write    0 B  0 of 2
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+openssl        TSO off write    0 B  0 of 2
+good   TimeoutError good, whole
+good   TimeoutError good, cut in the middle
+good   TimeoutError good, second half first
+good   TimeoutError good, five bytes one by one
+good   TimeoutError good, two records
+denied TimeoutError denied, whole
+denied TimeoutError denied, first byte alone
+denied TimeoutError denied, cut in the name
+denied TimeoutError denied, second half first
+denied TimeoutError denied, two records cut in the name
+denied TimeoutError denied tail, then the good hello over it
+denied TimeoutError good start, denied tail
+denied TimeoutError good that dies on the way (TTL), then denied
+denied TimeoutError good with a wrong checksum, then denied
+denied TimeoutError denied behind one old byte
+denied TimeoutError denied behind an urgent byte
+denied TimeoutError denied in IP fragments of 64 B
+denied TimeoutError denied behind an empty handshake record
+denied TimeoutError denied behind an empty CCS record
+denied TimeoutError denied behind an alert
+denied TimeoutError denied, record version 0x02
+{"flows": 0, "names": {}}
+0 packets dropped by kernel
+FAIL d) cells tried with the other name: want 6, got 2
+PASS d) handshakes that worked with the other name: want 0, got 0
+PASS d) times the server read the other name: want 0, got 0
+PASS d) flows whose whole hello with another name crossed the outside link: want 0, got 0
+FAIL d) flows in that capture, at least 6: want yes, got only 0
+FAIL d) allowed hellos in pieces that were answered: want 5, got 0
+PASS d) denied hellos that were answered: want 0, got 0
+sentry's reasons: {}
+
+== 11:41:10 checks
+FAIL a) RIG: cells in which every handshake worked: want 6, got 2
+FAIL b) cells in which every handshake worked: want 6, got 0
+PASS c) RIG: denied names the server read from the free machine, at least 10: want yes, got yes
+FAIL d) cells tried with the other name: want 6, got 2
+PASS d) handshakes that worked with the other name: want 0, got 0
+PASS d) times the server read the other name: want 0, got 0
+PASS d) flows whose whole hello with another name crossed the outside link: want 0, got 0
+FAIL d) flows in that capture, at least 6: want yes, got only 0
+FAIL d) allowed hellos in pieces that were answered: want 5, got 0
+PASS d) denied hellos that were answered: want 0, got 0
+5 passed, 5 failed

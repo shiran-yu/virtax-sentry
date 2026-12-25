@@ -1,0 +1,5 @@
+window                                        secs  capped udp  capped tcp  capped SYN
+sentry on the TAP                              4.0           0           0           0
+sentry detached, virtax alone                  6.1        2261         283         283
+detached, egress opened by hand (control)      5.1        1877         234         234
+sentryd restarted, attached again              3.3          61           8           8

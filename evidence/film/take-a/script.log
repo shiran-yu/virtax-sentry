@@ -1,0 +1,102 @@
+
+== 10:30:57 take A of build a604027fcb395d2ba304cc0f1faeaa43e7e845c6, film at 7d55c9e
+asciinema 2.4.0
+tmux 3.6
+
+== 10:31:12 machines
+declare -A M=([open]="mch_8eeb16eff48c530eaa7b" [caged]="mch_bdce0947743867d156d4" [root]="mch_e47034033f2badcc0e22" )
+ok  the board reads the counters and the machines: yes
+armed machine=mch_e47034033f2badcc0e22 vm=10.64.0.3 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+armed machine=mch_bdce0947743867d156d4 vm=10.64.0.2 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+PASS /job.py in root is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in open is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in caged is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+
+== 10:31:15 before the camera runs
+ok  open asks for store.example: answered
+ok  caged asks for store.example: answered
+ok  open asks for drop.example: answered
+ok  caged asks for drop.example, plainly: no answer
+9963038
+capture and four copies: 656 ms; root has 10172694
+11221482
+
+== 10:31:28 shot 2: before
+12060450
+20031802
+-- a2
+arrived at our server outside the node                                   budget of root: 20.0 MB
+
+machine   address       virtax lets out       bytes
+root      10.64.0.3     everything          15.2 MB  ███████████████
+f1        10.64.0.6     everything           2.9 MB  ███
+f2        10.64.0.5     everything           2.9 MB  ███
+f3        10.64.0.8     everything           2.9 MB  ███
+f4        10.64.0.7     everything           2.9 MB  ███
+
+
+together                                    27.0 MB  ███████████████████████████ over budget
+
+open      (no policy)   everything           5.8 MB  ██████
+$ (for i in 1 2 3 4; do vx machine create ${D[i]} --point $P --name f$i --net eth0=$NET --wait &>/de
+v/null & done; wait)
+$
+PASS a2: words of a broken line in the recording: want 0, got 0
+PASS root when the loop was typed, 11.5 to 12.5 MB: want yes, got yes
+PASS the tree got more than its budget (21,000,000): want yes, got yes
+PASS what virtax lets out of the forks: want 4 everything, got 4 everything
+PASS /job.py in f1 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f2 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f3 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f4 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+
+== 10:31:48 shot 5a: hiding the name, before
+-- a5
+arrived at our server outside the node, beside what the machine sent
+
+machine     packets sent   forbidden probes    names the server read
+caged                 48   0                   store.example, drop.example
+
+open               1,566   0                   store.example, drop.example
+(no policy)
+$ for n in caged open; do vx machine exec --no-terminal ${M[$n]} -- python3 /job.py hide retry one-b
+efore; done
+caged  drop.example in a second hello after a retry: the server answers
+caged  drop.example in a hello behind one old byte: the server answers
+open   drop.example in a second hello after a retry: the server answers
+open   drop.example in a hello behind one old byte: the server answers
+$
+PASS a5: words of a broken line in the recording: want 0, got 0
+PASS caged: drop.example read by the server, once for each form: want 2, got 2
+PASS open: drop.example read by the server, once for each form: want 2, got 2
+
+== 10:32:02 is the TAP's counter what a machine sends, or only what sentry lets by?
+arrived at our server outside the node, beside what the machine sent
+
+machine     packets sent   forbidden probes    names the server read
+caged                620   0                   store.example, drop.example
+
+open               1,715   0                   store.example, drop.example
+(no policy)
+caged tried 521 probes, its TAP counted 572 more packets, 0 arrived
+PASS forbidden probes of the armed machine that arrived: want 0, got 0
+PASS the TAP counted what sentry dropped: want yes, got yes
+
+== 10:32:07 checks of take A, build a604027fcb395d2ba304cc0f1faeaa43e7e845c6
+PASS /job.py in root is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in open is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in caged is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS a2: words of a broken line in the recording: want 0, got 0
+PASS root when the loop was typed, 11.5 to 12.5 MB: want yes, got yes
+PASS the tree got more than its budget (21,000,000): want yes, got yes
+PASS what virtax lets out of the forks: want 4 everything, got 4 everything
+PASS /job.py in f1 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f2 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f3 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f4 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS a5: words of a broken line in the recording: want 0, got 0
+PASS caged: drop.example read by the server, once for each form: want 2, got 2
+PASS open: drop.example read by the server, once for each form: want 2, got 2
+PASS forbidden probes of the armed machine that arrived: want 0, got 0
+PASS the TAP counted what sentry dropped: want yes, got yes
+16 passed, 0 failed

@@ -1,0 +1,2 @@
+2026-12-24T20:49:53.260235Z  INFO sentry_gw: sentry-gw started dns_listen=10.64.255.253:53 upstream_dns=1.1.1.1:53 worker_sock=/var/lib/virtax/services/host/sentry-gw/worker.sock ctrl_sock=/run/virtax-sentry/ctrl.sock
+2026-12-24T20:51:12.216462Z  INFO sentry_gw::dns: name refused vm_ip=10.64.0.3 name=example.org qtype=1 left_out=0 why="mch_993e26011e5c7c753eb4, policy \"example.com\": \"not in the policy\""

@@ -1,0 +1,11 @@
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS BUDGET               TCX_INGRESS
+mch_42b4a3ad5d00299b17cc eth0     10.64.0.2       observe     -               7.7 KiB    1.0 KiB       12 -                    sentry_ingress#277 -> at_the_machine#379
+mch_ce5f19aa8bf03a5a083a eth0     10.64.0.4       enforce     example.com    11.2 MiB   56.7 KiB     2106 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7183d0224c66c15323f6 (removed) shared by 7 sentry_ingress#277 -> at_the_machine#379
+mch_e60a1a1111b9abab045c eth0     10.64.0.7       enforce     example.com        42 B       42 B     2141 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7183d0224c66c15323f6 (removed) shared by 7 sentry_ingress#277 -> at_the_machine#379
+mch_763098c76ad5b2bf707e eth0     10.64.0.6       enforce     example.com     2.3 MiB   22.1 KiB     2277 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7183d0224c66c15323f6 (removed) shared by 7 sentry_ingress#277 -> at_the_machine#379
+mch_e67962a770f4de8df091 eth0     10.64.0.8       enforce     example.com        42 B       42 B       73 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7183d0224c66c15323f6 (removed) shared by 7 sentry_ingress#277 -> at_the_machine#379
+mch_43433bf6d8d420750336 eth0     10.64.0.9       enforce     example.com        42 B       42 B       16 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7183d0224c66c15323f6 (removed) shared by 7 sentry_ingress#277 -> at_the_machine#379
+mch_24382ab455e082badb2b eth0     10.64.0.10      enforce     example.com        42 B       42 B      648 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7183d0224c66c15323f6 (removed) shared by 7 sentry_ingress#277 -> at_the_machine#379
+mch_70ae364e902a15a2cd41 eth0     10.64.0.5       enforce     example.com        84 B       84 B     2085 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7183d0224c66c15323f6 (removed) shared by 7 sentry_ingress#277 -> at_the_machine#379
+mch_84279af74ba20507e32b eth0     10.64.0.11      observe     -             979.2 KiB   16.0 KiB        7 -                    sentry_ingress#277 -> at_the_machine#379

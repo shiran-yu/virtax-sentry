@@ -1,0 +1,14 @@
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_324bf2c9bb260637c323 eth0     10.64.0.2       observe     -               9.9 KiB    3.7 KiB        0         12 -                    sentry_ingress#324 -> at_the_machine#813
+mch_78ecd97309a5d516c681 eth0     10.64.0.4       enforce     example.com     1.4 MiB   60.9 KiB     2025          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac (removed) shared by 7 sentry_ingress#324 -> at_the_machine#813
+mch_a15b1f5060bed700c6a2 eth0     10.64.0.6       enforce     example.com     3.4 MiB   28.6 KiB     2103          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac (removed) shared by 7 sentry_ingress#324 -> at_the_machine#813
+mch_895e5890176048639f14 eth0     10.64.0.7       enforce     example.com     2.5 MiB   55.4 KiB     2067          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac (removed) shared by 7 sentry_ingress#324 -> at_the_machine#813
+mch_8c8917d159678386eaae eth0     10.64.0.8       enforce     example.com        42 B       42 B      101          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac (removed) shared by 7 sentry_ingress#324 -> at_the_machine#813
+mch_ad1217503f756a26af06 eth0     10.64.0.9       enforce     example.com        42 B       42 B       16          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac (removed) shared by 7 sentry_ingress#324 -> at_the_machine#813
+mch_e38c8d76cd51257d7c0d eth0     10.64.0.10      enforce     example.com        42 B       42 B      595          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac (removed) shared by 7 sentry_ingress#324 -> at_the_machine#813
+mch_7ff639044d7f576ea1a6 eth0     10.64.0.5       enforce     example.com     6.1 MiB   28.6 KiB     2110          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac (removed) shared by 7 sentry_ingress#324 -> at_the_machine#813
+mch_c52acd5298676758ec44 eth0     10.64.0.11      observe     -              38.2 MiB   48.0 KiB        0          8 -                    sentry_ingress#324 -> at_the_machine#813
+mch_2fe66f84a2751104c4f1 eth0     10.64.0.12      observe     -              38.2 MiB   65.9 KiB        0          8 -                    sentry_ingress#324 -> at_the_machine#813
+mch_13b93eb7243abe106722 eth0     10.64.0.13      observe     -              38.2 MiB  239.3 KiB        0          8 -                    sentry_ingress#324 -> at_the_machine#813
+mch_f966916c7b6333a20561 eth0     10.64.0.14      observe     -              38.2 MiB   37.4 KiB        0          8 -                    sentry_ingress#324 -> at_the_machine#813

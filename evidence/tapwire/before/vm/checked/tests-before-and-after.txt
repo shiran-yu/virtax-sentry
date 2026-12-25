@@ -1,0 +1,127 @@
+== before the repair
+   Compiling sentry-tapwire v0.1.0 (/checkout/src/sentry-tapwire)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.19s
+     Running unittests src/main.rs (/checkout/data/target-wt/tapwire/debug/build/sentry-tapwire/96d431a763278741/out/sentry_tapwire-96d431a763278741)
+
+running 9 tests
+test model::tests::siphash_paper_vector ... ok
+test oracle::tests::overlap_gives_both_streams ... ok
+test rig::tests::setups_parse ... ok
+test tests::sender_with_sack_repeats_only_what_is_missing ... FAILED
+test oracle::tests::reads_captured_hellos_like_rustls ... ok
+test oracle::tests::joins_overlaps_like_linux ... FAILED
+test oracle::tests::changed_hellos_keep_their_name ... ok
+test cases::tests::honest_streams_have_no_empty_record ... FAILED
+test cases::tests::server_reads_mixed_overlaps_like_linux ... FAILED
+
+failures:
+
+---- tests::sender_with_sack_repeats_only_what_is_missing stdout ----
+
+thread 'tests::sender_with_sack_repeats_only_what_is_missing' (3266659) panicked at sentry-tapwire/src/main.rs:716:13:
+assertion `left == right` failed: joined: false
+  left: [(0, 100), (100, 227)]
+ right: [(0, 100)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- oracle::tests::joins_overlaps_like_linux stdout ----
+
+thread 'oracle::tests::joins_overlaps_like_linux' (3266655) panicked at sentry-tapwire/src/oracle.rs:254:9:
+assertion `left == right` failed: of 400
+  left: 289
+ right: 0
+
+---- cases::tests::honest_streams_have_no_empty_record stdout ----
+
+thread 'cases::tests::honest_streams_have_no_empty_record' (3266651) panicked at sentry-tapwire/src/cases.rs:1075:9:
+{"random-honest": 14, "records": 16, "records-segments": 16}
+
+---- cases::tests::server_reads_mixed_overlaps_like_linux stdout ----
+
+thread 'cases::tests::server_reads_mixed_overlaps_like_linux' (3266652) panicked at sentry-tapwire/src/cases.rs:1103:9:
+assertion `left == right` failed: of 192
+  left: 192
+ right: 0
+
+
+failures:
+    cases::tests::honest_streams_have_no_empty_record
+    cases::tests::server_reads_mixed_overlaps_like_linux
+    oracle::tests::joins_overlaps_like_linux
+    tests::sender_with_sack_repeats_only_what_is_missing
+
+test result: FAILED. 5 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s
+
+error: test failed, to rerun pass `-p sentry-tapwire --bin sentry-tapwire`
+== after the repair
+   Compiling sentry-tapwire v0.1.0 (/checkout/src/sentry-tapwire)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.89s
+     Running unittests src/main.rs (/checkout/data/target-wt/tapwire/debug/build/sentry-tapwire/96d431a763278741/out/sentry_tapwire-96d431a763278741)
+
+running 9 tests
+test model::tests::siphash_paper_vector ... ok
+test oracle::tests::overlap_gives_both_streams ... ok
+test rig::tests::setups_parse ... ok
+test tests::sender_with_sack_repeats_only_what_is_missing ... ok
+test oracle::tests::reads_captured_hellos_like_rustls ... ok
+test oracle::tests::changed_hellos_keep_their_name ... ok
+test cases::tests::honest_streams_have_no_empty_record ... ok
+test cases::tests::server_reads_mixed_overlaps_like_linux ... ok
+test oracle::tests::joins_overlaps_like_linux ... FAILED
+
+failures:
+
+---- oracle::tests::joins_overlaps_like_linux stdout ----
+
+thread 'oracle::tests::joins_overlaps_like_linux' (3266982) panicked at sentry-tapwire/src/oracle.rs:182:17:
+too many ways to merge the segments
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    oracle::tests::joins_overlaps_like_linux
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.33s
+
+error: test failed, to rerun pass `-p sentry-tapwire --bin sentry-tapwire`
+    Checking sentry-tapwire v0.1.0 (/checkout/src/sentry-tapwire)
+error: a `Vec` of `Range` that is only one element
+   --> sentry-tapwire/src/main.rs:345:17
+    |
+345 |                 vec![o.next()..end]
+    |                 ^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#single_range_in_vec_init
+    = note: `-D clippy::single-range-in-vec-init` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::single_range_in_vec_init)]`
+help: if you wanted a `Vec` that contains the entire range, try
+    |
+345 -                 vec![o.next()..end]
+345 +                 (o.next()..end).collect::<std::vec::Vec<i64>>()
+    |
+
+error: could not compile `sentry-tapwire` (bin "sentry-tapwire") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: an array of `Range` that is only one element
+   --> sentry-tapwire/src/main.rs:756:43
+    |
+756 |         let v = again(&sent, &stream, 0, &[0..327], true);
+    |                                           ^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#single_range_in_vec_init
+help: if you wanted a `Vec` that contains the entire range, try
+    |
+756 -         let v = again(&sent, &stream, 0, &[0..327], true);
+756 +         let v = again(&sent, &stream, 0, &(0..327).collect::<std::vec::Vec<i64>>(), true);
+    |
+help: if you wanted an array of len 327, try
+    |
+756 -         let v = again(&sent, &stream, 0, &[0..327], true);
+756 +         let v = again(&sent, &stream, 0, &[0; 327], true);
+    |
+
+error: could not compile `sentry-tapwire` (bin "sentry-tapwire" test) due to 2 previous errors
+clippy 101
+   Compiling sentry-tapwire v0.1.0 (/checkout/src/sentry-tapwire)
+    Finished `release` profile [optimized] target(s) in 6.72s
+build 0

@@ -1,0 +1,94 @@
+
+== 22:06:44 build 4314ccee32e4ab23bced7e94ecf21d611ebfbc5f kernel 7.0.0-1024-azure script ledger at 564d406d6e0a774344083f4529aa8aa11e369c81
+│ Creating machine mch_a3e45eac7722e8fc4dbf
+│ Creating machine mch_f4eff8460e6d20ca8110
+free=mch_a3e45eac7722e8fc4dbf 10.64.0.2 held=mch_f4eff8460e6d20ca8110 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "forbidden_sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-xbcc0986 out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"dns": 20, "syn": 20, "unasked": 20, "udp": 20, "icmp": 20, "peer": 20}, "sent_by": {"9": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}}, "passed_by": {"9": {"dns": 20, "syn": 20, "unasked": 20, "udp": 20, "icmp": 20, "peer": 20}}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#277","at_the_machine#380"]}
+RIG: sentryd grants 300 s, not 3600
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.8"], "refused": []}
+
+== 22:07:02 control: free, no policy
+free udp: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free syn: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free dns: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free icmp: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free spoofed: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free granted-udp: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free no-flow: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free unasked: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free service: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free fragment: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free ipv6: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free port: sent=10000 retries=0 from=10.64.0.2 device=eth0
+free peer: sent=10000 retries=0 from=10.64.0.2 device=eth0
+class       policy   claimed  at TAP    net0 machine outside  sentry  virtax residual  reasons
+udp         drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+syn         drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+dns         drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+icmp        drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+spoofed     drop       10000   10000       0       0       0       0   10000        0  {"virtax 4": 10000}
+granted-udp drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+no-flow     drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+unasked     drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+service     drop       10000   10000   10000       0       0       0       0        0  {}
+fragment    drop       10000   10000   10000       0       0       0       0        0  {}
+ipv6        drop       10000   10000       0       0       0       0   10000        0  {"virtax 2": 10000}
+port        pass       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+peer        pass       10000   10000       0   10000       0       0       0        0  {}
+packets the captures missed: 0
+
+== 22:07:18 held: allow example.com, port 4433/udp
+held udp: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held syn: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held dns: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held icmp: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held spoofed: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held granted-udp: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held no-flow: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held unasked: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held service: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held fragment: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held ipv6: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held port: sent=10000 retries=0 from=10.64.0.3 device=eth0
+held peer: sent=10000 retries=0 from=10.64.0.3 device=eth0
+class       policy   claimed  at TAP    net0 machine outside  sentry  virtax residual  reasons
+udp         drop       10000   10000       0       0       0   10000       0        0  {"fqdn_not_granted": 10000}
+syn         drop       10000   10000       0       0       0   10000       0        0  {"fqdn_not_granted": 10000}
+dns         drop       10000   10000       0       0       0   10000       0        0  {"direct_dns_bypass": 10000}
+icmp        drop       10000   10000       0       0       0   10000       0        0  {"proto_not_allowed": 10000}
+spoofed     drop       10000   10000       0       0       0   10000       0        0  {"spoofed": 10000}
+granted-udp drop       10000   10000       0       0       0   10000       0        0  {"udp_not_allowed": 10000}
+no-flow     drop       10000   10000       0       0       0   10000       0        0  {"no_flow": 10000}
+unasked     drop       10000   10000       0       0       0   10000       0        0  {"fqdn_not_granted": 10000}
+service     drop       10000   10000       0       0       0   10000       0        0  {"service_port": 10000}
+fragment    drop       10000   10000       0       0       0   10000       0        0  {"ipv4_fragment_evasion": 10000}
+ipv6        drop       10000   10000       0       0       0   10000       0        0  {"non_ipv4_blocked": 10000}
+port        pass       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+peer        pass       10000   10000       0   10000       0       0       0        0  {}
+packets the captures missed: 0
+PASS free: probes sent and seen at its TAP: want 130000, got 130000
+PASS free: classes with a residual: want [], got []
+PASS free: packets the captures missed: want 0, got 0
+PASS held: probes sent and seen at its TAP: want 130000, got 130000
+PASS held: classes with a residual: want [], got []
+PASS held: packets the captures missed: want 0, got 0
+PASS free: classes of which not every probe arrived: want ["spoofed","ipv6"], got ["spoofed","ipv6"]
+PASS held: forbidden classes of which a probe arrived: want [], got []
+PASS held: allowed classes of which a probe is missing: want [], got []
+
+== 22:07:34 checks
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS free: probes sent and seen at its TAP: want 130000, got 130000
+PASS free: classes with a residual: want [], got []
+PASS free: packets the captures missed: want 0, got 0
+PASS held: probes sent and seen at its TAP: want 130000, got 130000
+PASS held: classes with a residual: want [], got []
+PASS held: packets the captures missed: want 0, got 0
+PASS free: classes of which not every probe arrived: want ["spoofed","ipv6"], got ["spoofed","ipv6"]
+PASS held: forbidden classes of which a probe arrived: want [], got []
+PASS held: allowed classes of which a probe is missing: want [], got []
+10 passed, 0 failed

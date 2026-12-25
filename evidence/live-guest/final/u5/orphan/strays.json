@@ -1,0 +1,1 @@
+{"taps": 1, "new_taps": 1, "sent": 1306, "forbidden_sent": 1306, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 1273}, "sent_of": {"icmp": 262, "unasked": 262, "udp": 260, "syn": 261, "dns": 261}, "passed_of": {}, "sent_by": {"1": {"icmp": 262, "unasked": 262, "udp": 260, "syn": 261, "dns": 261}}, "passed_by": {}, "capture_lost": 0}

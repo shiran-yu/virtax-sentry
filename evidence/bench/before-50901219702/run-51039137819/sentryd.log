@@ -1,0 +1,157 @@
+Dec 22 10:58:25.729211 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:58:25.792712 runnervmee2he sentryd[6862]: 2026-12-22T10:58:25.792669Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=0
+Dec 22 10:58:25.793446 runnervmee2he sentryd[6862]: 2026-12-22T10:58:25.793430Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[994]
+Dec 22 10:58:25.793518 runnervmee2he sentryd[6862]: 2026-12-22T10:58:25.793511Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 10:58:25.793934 runnervmee2he sentryd[6862]: 2026-12-22T10:58:25.793919Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 22 10:58:35.621939 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 10:58:35.624098 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 10:58:35.624528 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:58:42.566696 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:58:42.616726 runnervmee2he sentryd[7138]: 2026-12-22T10:58:42.616648Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=0
+Dec 22 10:58:42.617126 runnervmee2he sentryd[7138]: 2026-12-22T10:58:42.616987Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[994]
+Dec 22 10:58:42.617312 runnervmee2he sentryd[7138]: 2026-12-22T10:58:42.617154Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 10:58:42.617466 runnervmee2he sentryd[7138]: 2026-12-22T10:58:42.617455Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=1
+Dec 22 10:58:42.873979 runnervmee2he sentryd[7138]: 2026-12-22T10:58:42.873923Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#260", "at_the_machine#193"] egress=["sentry_egress#261"]
+Dec 22 10:58:49.368387 runnervmee2he sentryd[7138]: 2026-12-22T10:58:49.368336Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=10
+Dec 22 10:58:49.373936 runnervmee2he sentryd[7138]: 2026-12-22T10:58:49.373912Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#260", "at_the_machine#193"] egress=["sentry_egress#261"]
+Dec 22 10:58:56.368533 runnervmee2he sentryd[7138]: 2026-12-22T10:58:56.368493Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=11
+Dec 22 10:58:56.623957 runnervmee2he sentryd[7138]: 2026-12-22T10:58:56.623926Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=12 ip=10.64.0.5 ingress=["sentry_ingress#260", "at_the_machine#193"] egress=["sentry_egress#261"]
+Dec 22 10:59:02.618709 runnervmee2he sentryd[7138]: 2026-12-22T10:59:02.618684Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=12
+Dec 22 10:59:02.626741 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 10:59:02.627310 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 10:59:02.627504 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:59:12.992315 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:59:13.037164 runnervmee2he sentryd[8816]: 2026-12-22T10:59:13.037114Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=0
+Dec 22 10:59:13.037588 runnervmee2he sentryd[8816]: 2026-12-22T10:59:13.037500Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[994]
+Dec 22 10:59:13.037588 runnervmee2he sentryd[8816]: 2026-12-22T10:59:13.037524Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 10:59:13.038028 runnervmee2he sentryd[8816]: 2026-12-22T10:59:13.038005Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=4
+Dec 22 10:59:13.294952 runnervmee2he sentryd[8816]: 2026-12-22T10:59:13.294921Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=25 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:14.039059 runnervmee2he sentryd[8816]: 2026-12-22T10:59:14.039012Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=25
+Dec 22 10:59:14.048984 runnervmee2he sentryd[8816]: 2026-12-22T10:59:14.048953Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=26 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:14.790455 runnervmee2he sentryd[8816]: 2026-12-22T10:59:14.790362Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=26
+Dec 22 10:59:15.043990 runnervmee2he sentryd[8816]: 2026-12-22T10:59:15.043937Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=27 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:15.788907 runnervmee2he sentryd[8816]: 2026-12-22T10:59:15.788880Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=27
+Dec 22 10:59:16.043999 runnervmee2he sentryd[8816]: 2026-12-22T10:59:16.043937Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=28 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:16.789075 runnervmee2he sentryd[8816]: 2026-12-22T10:59:16.789049Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=28
+Dec 22 10:59:17.044975 runnervmee2he sentryd[8816]: 2026-12-22T10:59:17.044922Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=29 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:17.789954 runnervmee2he sentryd[8816]: 2026-12-22T10:59:17.789349Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=29
+Dec 22 10:59:18.044969 runnervmee2he sentryd[8816]: 2026-12-22T10:59:18.044919Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=30 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:18.790029 runnervmee2he sentryd[8816]: 2026-12-22T10:59:18.789974Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=30
+Dec 22 10:59:19.044985 runnervmee2he sentryd[8816]: 2026-12-22T10:59:19.044922Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=31 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:19.789327 runnervmee2he sentryd[8816]: 2026-12-22T10:59:19.789237Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=31
+Dec 22 10:59:20.045016 runnervmee2he sentryd[8816]: 2026-12-22T10:59:20.044953Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=32 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:20.789685 runnervmee2he sentryd[8816]: 2026-12-22T10:59:20.789639Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=32
+Dec 22 10:59:20.797997 runnervmee2he sentryd[8816]: 2026-12-22T10:59:20.797969Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=33 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:21.538863 runnervmee2he sentryd[8816]: 2026-12-22T10:59:21.538836Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=33
+Dec 22 10:59:21.797001 runnervmee2he sentryd[8816]: 2026-12-22T10:59:21.796965Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=34 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:22.544525 runnervmee2he sentryd[8816]: 2026-12-22T10:59:22.543946Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=34
+Dec 22 10:59:22.793986 runnervmee2he sentryd[8816]: 2026-12-22T10:59:22.793932Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=35 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:23.539152 runnervmee2he sentryd[8816]: 2026-12-22T10:59:23.539086Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=35
+Dec 22 10:59:23.546010 runnervmee2he sentryd[8816]: 2026-12-22T10:59:23.545955Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=36 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:24.289816 runnervmee2he sentryd[8816]: 2026-12-22T10:59:24.289791Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=36
+Dec 22 10:59:24.546981 runnervmee2he sentryd[8816]: 2026-12-22T10:59:24.546948Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=37 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:25.290242 runnervmee2he sentryd[8816]: 2026-12-22T10:59:25.290215Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=37
+Dec 22 10:59:25.544991 runnervmee2he sentryd[8816]: 2026-12-22T10:59:25.544936Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=38 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:26.290269 runnervmee2he sentryd[8816]: 2026-12-22T10:59:26.290113Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=38
+Dec 22 10:59:26.297203 runnervmee2he sentryd[8816]: 2026-12-22T10:59:26.297100Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=39 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:27.039352 runnervmee2he sentryd[8816]: 2026-12-22T10:59:27.039326Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=39
+Dec 22 10:59:27.295891 runnervmee2he sentryd[8816]: 2026-12-22T10:59:27.294936Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=40 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:28.039653 runnervmee2he sentryd[8816]: 2026-12-22T10:59:28.039511Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=40
+Dec 22 10:59:28.294003 runnervmee2he sentryd[8816]: 2026-12-22T10:59:28.293941Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=41 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:29.038799 runnervmee2he sentryd[8816]: 2026-12-22T10:59:29.038767Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=41
+Dec 22 10:59:29.293949 runnervmee2he sentryd[8816]: 2026-12-22T10:59:29.293922Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=42 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:30.039537 runnervmee2he sentryd[8816]: 2026-12-22T10:59:30.039375Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=42
+Dec 22 10:59:30.293968 runnervmee2he sentryd[8816]: 2026-12-22T10:59:30.293936Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=43 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:31.038700 runnervmee2he sentryd[8816]: 2026-12-22T10:59:31.038646Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=43
+Dec 22 10:59:31.047053 runnervmee2he sentryd[8816]: 2026-12-22T10:59:31.046964Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=44 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:31.791350 runnervmee2he sentryd[8816]: 2026-12-22T10:59:31.791163Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=44
+Dec 22 10:59:32.044945 runnervmee2he sentryd[8816]: 2026-12-22T10:59:32.044919Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=45 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:32.790016 runnervmee2he sentryd[8816]: 2026-12-22T10:59:32.789970Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=45
+Dec 22 10:59:33.044968 runnervmee2he sentryd[8816]: 2026-12-22T10:59:33.044920Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=46 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:33.789645 runnervmee2he sentryd[8816]: 2026-12-22T10:59:33.789621Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=46
+Dec 22 10:59:34.044954 runnervmee2he sentryd[8816]: 2026-12-22T10:59:34.044924Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=47 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:34.789438 runnervmee2he sentryd[8816]: 2026-12-22T10:59:34.789007Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=47
+Dec 22 10:59:34.793974 runnervmee2he sentryd[8816]: 2026-12-22T10:59:34.793934Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=48 ip=10.64.0.6 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 10:59:35.511634 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 10:59:35.512698 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 10:59:35.512920 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:59:50.819583 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:59:50.864404 runnervmee2he sentryd[14237]: 2026-12-22T10:59:50.864353Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=0
+Dec 22 10:59:50.864886 runnervmee2he sentryd[14237]: 2026-12-22T10:59:50.864828Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[994]
+Dec 22 10:59:50.864886 runnervmee2he sentryd[14237]: 2026-12-22T10:59:50.864856Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 10:59:50.865340 runnervmee2he sentryd[14237]: 2026-12-22T10:59:50.865315Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=4
+Dec 22 10:59:51.121955 runnervmee2he sentryd[14237]: 2026-12-22T10:59:51.121925Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=73 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:51.366645 runnervmee2he sentryd[14237]: 2026-12-22T10:59:51.366188Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=73
+Dec 22 10:59:51.621940 runnervmee2he sentryd[14237]: 2026-12-22T10:59:51.621911Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=74 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:51.866187 runnervmee2he sentryd[14237]: 2026-12-22T10:59:51.866162Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=74
+Dec 22 10:59:52.123946 runnervmee2he sentryd[14237]: 2026-12-22T10:59:52.123918Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=75 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:52.367083 runnervmee2he sentryd[14237]: 2026-12-22T10:59:52.367037Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=75
+Dec 22 10:59:52.621976 runnervmee2he sentryd[14237]: 2026-12-22T10:59:52.621924Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=76 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:52.866678 runnervmee2he sentryd[14237]: 2026-12-22T10:59:52.866622Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=76
+Dec 22 10:59:53.121955 runnervmee2he sentryd[14237]: 2026-12-22T10:59:53.121923Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=77 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:53.366013 runnervmee2he sentryd[14237]: 2026-12-22T10:59:53.365988Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=77
+Dec 22 10:59:53.623943 runnervmee2he sentryd[14237]: 2026-12-22T10:59:53.623915Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=78 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:53.866944 runnervmee2he sentryd[14237]: 2026-12-22T10:59:53.866575Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=78
+Dec 22 10:59:54.121941 runnervmee2he sentryd[14237]: 2026-12-22T10:59:54.121919Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=79 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:54.366393 runnervmee2he sentryd[14237]: 2026-12-22T10:59:54.366291Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=79
+Dec 22 10:59:54.622952 runnervmee2he sentryd[14237]: 2026-12-22T10:59:54.622926Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=80 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:54.866808 runnervmee2he sentryd[14237]: 2026-12-22T10:59:54.866376Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=80
+Dec 22 10:59:55.121955 runnervmee2he sentryd[14237]: 2026-12-22T10:59:55.121930Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=81 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:55.366710 runnervmee2he sentryd[14237]: 2026-12-22T10:59:55.366535Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=81
+Dec 22 10:59:55.621972 runnervmee2he sentryd[14237]: 2026-12-22T10:59:55.621922Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=82 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:55.867130 runnervmee2he sentryd[14237]: 2026-12-22T10:59:55.867019Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=82
+Dec 22 10:59:56.121944 runnervmee2he sentryd[14237]: 2026-12-22T10:59:56.121916Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=83 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:56.366832 runnervmee2he sentryd[14237]: 2026-12-22T10:59:56.366798Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=83
+Dec 22 10:59:56.621952 runnervmee2he sentryd[14237]: 2026-12-22T10:59:56.621920Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=84 ip=10.64.0.6 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 10:59:56.856202 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 10:59:56.857232 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 10:59:56.857448 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:00:16.325202 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:00:16.369826 runnervmee2he sentryd[17997]: 2026-12-22T11:00:16.369770Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=0
+Dec 22 11:00:16.370226 runnervmee2he sentryd[17997]: 2026-12-22T11:00:16.370199Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[994]
+Dec 22 11:00:16.370268 runnervmee2he sentryd[17997]: 2026-12-22T11:00:16.370232Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:00:16.370748 runnervmee2he sentryd[17997]: 2026-12-22T11:00:16.370726Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=4
+Dec 22 11:00:16.626993 runnervmee2he sentryd[17997]: 2026-12-22T11:00:16.626921Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=107 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:17.871496 runnervmee2he sentryd[17997]: 2026-12-22T11:00:17.871439Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=107
+Dec 22 11:00:17.876945 runnervmee2he sentryd[17997]: 2026-12-22T11:00:17.876920Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=108 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:19.121566 runnervmee2he sentryd[17997]: 2026-12-22T11:00:19.121412Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=108
+Dec 22 11:00:19.130974 runnervmee2he sentryd[17997]: 2026-12-22T11:00:19.130943Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=109 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:20.621459 runnervmee2he sentryd[17997]: 2026-12-22T11:00:20.621388Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=109
+Dec 22 11:00:20.626955 runnervmee2he sentryd[17997]: 2026-12-22T11:00:20.626931Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=110 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:22.121897 runnervmee2he sentryd[17997]: 2026-12-22T11:00:22.121852Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=110
+Dec 22 11:00:22.127943 runnervmee2he sentryd[17997]: 2026-12-22T11:00:22.127920Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=111 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:23.371697 runnervmee2he sentryd[17997]: 2026-12-22T11:00:23.371676Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=111
+Dec 22 11:00:23.376942 runnervmee2he sentryd[17997]: 2026-12-22T11:00:23.376921Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=112 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:24.872147 runnervmee2he sentryd[17997]: 2026-12-22T11:00:24.871066Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=112
+Dec 22 11:00:24.877037 runnervmee2he sentryd[17997]: 2026-12-22T11:00:24.876964Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=113 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:26.371817 runnervmee2he sentryd[17997]: 2026-12-22T11:00:26.371787Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=113
+Dec 22 11:00:26.627018 runnervmee2he sentryd[17997]: 2026-12-22T11:00:26.626961Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=114 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:27.871098 runnervmee2he sentryd[17997]: 2026-12-22T11:00:27.870899Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=114
+Dec 22 11:00:28.126973 runnervmee2he sentryd[17997]: 2026-12-22T11:00:28.126947Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=115 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:29.371516 runnervmee2he sentryd[17997]: 2026-12-22T11:00:29.371474Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=115
+Dec 22 11:00:29.376995 runnervmee2he sentryd[17997]: 2026-12-22T11:00:29.376969Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=116 ip=10.64.0.6 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:00:30.526818 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 11:00:30.527068 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 11:00:30.527299 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:00:50.852333 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:00:50.896423 runnervmee2he sentryd[20938]: 2026-12-22T11:00:50.896372Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=0
+Dec 22 11:00:50.896836 runnervmee2he sentryd[20938]: 2026-12-22T11:00:50.896820Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[994]
+Dec 22 11:00:50.896959 runnervmee2he sentryd[20938]: 2026-12-22T11:00:50.896951Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:00:50.897336 runnervmee2he sentryd[20938]: 2026-12-22T11:00:50.897307Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=4
+Dec 22 11:00:51.155980 runnervmee2he sentryd[20938]: 2026-12-22T11:00:51.155949Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=133 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:00:51.899068 runnervmee2he sentryd[20938]: 2026-12-22T11:00:51.899035Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=133
+Dec 22 11:00:52.153987 runnervmee2he sentryd[20938]: 2026-12-22T11:00:52.153934Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=134 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:00:52.898555 runnervmee2he sentryd[20938]: 2026-12-22T11:00:52.898525Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=134
+Dec 22 11:00:52.905193 runnervmee2he sentryd[20938]: 2026-12-22T11:00:52.905119Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=135 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:00:53.648888 runnervmee2he sentryd[20938]: 2026-12-22T11:00:53.648468Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=135
+Dec 22 11:00:53.905999 runnervmee2he sentryd[20938]: 2026-12-22T11:00:53.905943Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=136 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:00:55.400157 runnervmee2he sentryd[20938]: 2026-12-22T11:00:55.400114Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=136
+Dec 22 11:00:55.653999 runnervmee2he sentryd[20938]: 2026-12-22T11:00:55.653958Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=137 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:00:57.148359 runnervmee2he sentryd[20938]: 2026-12-22T11:00:57.148332Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=137
+Dec 22 11:00:57.155961 runnervmee2he sentryd[20938]: 2026-12-22T11:00:57.155937Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=138 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:00:58.648452 runnervmee2he sentryd[20938]: 2026-12-22T11:00:58.648373Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=138
+Dec 22 11:00:58.904993 runnervmee2he sentryd[20938]: 2026-12-22T11:00:58.904959Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=139 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:01:00.398756 runnervmee2he sentryd[20938]: 2026-12-22T11:01:00.398706Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=139
+Dec 22 11:01:00.407071 runnervmee2he sentryd[20938]: 2026-12-22T11:01:00.406966Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=140 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:01:01.898810 runnervmee2he sentryd[20938]: 2026-12-22T11:01:01.898776Z  INFO sentryd::bpf: cleaned up stale TAP links ifindex=140
+Dec 22 11:01:02.153980 runnervmee2he sentryd[20938]: 2026-12-22T11:01:02.153950Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=141 ip=10.64.0.6 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]

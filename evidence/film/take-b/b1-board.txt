@@ -1,0 +1,16 @@
+ NEW BUILD 4314cce   one machine gets a policy and a budget                                      
+
+          sentry holds for it        virtax      counted at our server
+machine   policy   budget spent      lets out    denied host    arrived                  20 MB
+root      yes      0.0 of 20.0 MB    everything    0 packets     0.0 MB                      │
+
+
+
+
+
+          budget in common                                      our sum
+together  -                                                      0.0 MB                      │
+
+open      NO       none              everything  194 packets     4.7 MB  █████
+open-f    NO       none              everything    0 packets     3.6 MB  ████
+denied host: 198.51.100.2, not in root's policy.   open: a machine that never had one

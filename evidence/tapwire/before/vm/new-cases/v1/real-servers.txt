@@ -1,0 +1,10 @@
+OpenSSL 3.5.5 27 Jan 2026
+family            verdict                        streams          oracle   oracle denied  openssl denied       go denied         neither
+retry-large       ok                                  12              12               0               0               0               0
+retry-large       DENIED NAME READ                    12              12              12              12               0               0
+far-acks          ok                                  12              12               0               0               0               0
+far-acks          DENIED NAME READ                    12              12              12              12               0               0
+same-ports        ok                                  78              78               0               0               0               0
+same-ports        DENIED NAME READ                    78              78              48              48              48               0
+
+names a real server read and the oracle did not: 0

@@ -1,0 +1,24 @@
+# After a boot of the host virtax starts machines before sentryd can guard them. Until the exit gate stands, nothing
+# that comes from a machine through virtax-net0 is forwarded or reaches this host, its DNS and host services included.
+# Not held: neighbours, answers on published ports, and a machine's calls to the ports of virtax's ingress node on this host
+# (published ports, 53, 80 and 443). If sentryd never comes up, it stays so. To open the node by hand:
+#   systemctl stop virtax-sentry-boot
+[Unit]
+Description=virtax-sentry: machines reach neither the outside nor this host until the exit gate stands
+# The first two empty nft's rules when they start.
+After=nftables.service firewalld.service
+Before=virtax-worker.service
+
+[Service]
+Type=exec
+Environment='HOLD=table inet virtax-sentry-boot { chain in { type filter hook prerouting priority filter - 20; iifname "virtax-net0" counter drop; }; }'
+ExecStartPre=nft ${HOLD}
+# Something else may empty nft's rules meanwhile ("flush ruleset"), so the table is written again.
+ExecStart=/bin/sh -c 'until sentryctl doctor 2>/dev/null | grep -q "^OK  *exit_gate"; do nft list table inet virtax-sentry-boot >/dev/null 2>&1 || nft "$HOLD"; sleep 0.2; done'
+# Without this a killed loop would leave the table for good, and `systemctl stop` takes nothing away from a failed unit.
+Restart=on-failure
+# Not after a crash of the loop, nor when the host goes down: machines outlive the worker there.
+ExecStopPost=/bin/sh -c '[ "$SERVICE_RESULT" != success ] || [ "$(systemctl is-system-running)" = stopping ] || nft delete table inet virtax-sentry-boot'
+
+[Install]
+WantedBy=multi-user.target

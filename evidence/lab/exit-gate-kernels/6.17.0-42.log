@@ -1,0 +1,332 @@
+# in a local VM: tests/gate/run.sh, then (after 'gate rc') sentryd's root tests of its sweep of the kernel's tables; sentryd and sentry-ebpf from the archive of release v0.1.0-try2
+# 91054eee2b5f2621eda8f2d2da8b6e33e08395651aadd8685ec2092552f0fb41  sentryd
+# 178965e13812a25bb6e8c0d24be67313b9471d1918d3ffce86f039df08aeb60d  sentry-ebpf
+# 5ac1cc77b4076afd55fc5b526889bf521750a883bab054ea4001b7a67494d5f4  virtax-worker-ebpf.o
+Fri Dec 25 21:12:25 UTC 2026
+6.17.0-42-generic
+/usr/sbin/nft
+/usr/sbin/bpftool
+6.17.0-42-generic
+LOADED from_this_host id=72 tag=d3c1899aa70e7ff9 xlated=Some(5288) jited=3061 verified_insns=Some(1029) load_ms=2
+LOADED at_the_machine id=73 tag=25c4a5271422d864 xlated=Some(31256) jited=19510 verified_insns=Some(124802) load_ms=582
+LOADED from_other_hosts id=74 tag=8ede4d6e92b93e04 xlated=Some(17520) jited=10180 verified_insns=Some(61034) load_ms=209
+== control: upstream alone, no sentry
+ok   no sentry: outside, by the host passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: machine to machine passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: names at the gateway passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: host service passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: node's own public port passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: machine on another worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: answer by the ingress node passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: answer from the worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: the same by a VLAN on the card passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: the same by a bond passes  [arrived=True unstamped=+0 observed=+0]
+ok   no sentry: the node's own traffic leaves
+ok   no sentry: the node reaches a machine
+== sentryd running
+ok   links are on virtax-net0, both ways of the tunnel, every card and vx-ing0  [[]]
+ok   served machine: outside, by the host passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: machine to machine passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: names at the gateway passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: host service passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: node's own public port passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: machine on another worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: answer by the ingress node passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: answer from the worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: the same by a VLAN on the card passes  [arrived=True unstamped=+0 observed=+0]
+ok   served machine: the same by a bond passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine b lost sentry_ingress
+ok   machine without its link: outside, by the host is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: machine to machine is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: names at the gateway is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: host service is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: node's own public port is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: machine on another worker is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: answer by the ingress node is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: answer from the worker is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: the same by a VLAN on the card is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine without its link: the same by a bond is dropped  [arrived=False unstamped=+1 observed=+0]
+== the switches, by the control socket
+ok   observe: outside, by the host passes  [arrived=True unstamped=+0 observed=+1]
+ok   observe: machine to machine passes  [arrived=True unstamped=+0 observed=+1]
+ok   observe: names at the gateway passes  [arrived=True unstamped=+0 observed=+1]
+ok   observe: host service passes  [arrived=True unstamped=+0 observed=+1]
+ok   observe: node's own public port passes  [arrived=True unstamped=+0 observed=+1]
+ok   observe: machine on another worker passes  [arrived=True unstamped=+0 observed=+1]
+ok   observe: answer by the ingress node passes  [arrived=True unstamped=+0 observed=+1]
+ok   observe: answer from the worker passes  [arrived=True unstamped=+0 observed=+1]
+ok   observe: the same by a VLAN on the card passes  [arrived=True unstamped=+0 observed=+2]
+ok   observe: the same by a bond passes  [arrived=True unstamped=+0 observed=+2]
+ok   gate off: outside, by the host passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: machine to machine passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: names at the gateway passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: host service passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: node's own public port passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: machine on another worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: answer by the ingress node passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: answer from the worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: the same by a VLAN on the card passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate off: the same by a bond passes  [arrived=True unstamped=+0 observed=+0]
+ok   gate on again: outside, by the host is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: machine to machine is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: names at the gateway is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: host service is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: node's own public port is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: machine on another worker is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: answer by the ingress node is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: answer from the worker is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: the same by a VLAN on the card is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   gate on again: the same by a bond is dropped  [arrived=False unstamped=+1 observed=+0]
+== upstream's map says that the machine runs elsewhere, its TAP is still here
+ok   its unstamped frame is dropped  [arrived=False unstamped=+1]
+ok   gate on: a machine of another worker gets out here  [arrived=True unstamped=+0]
+== frames that are no machine's
+ok   gate on: the node's own traffic leaves
+ok   gate on: the node reaches a machine
+ok   in: a machine here is dropped  [verdict=2 mark 0x0 -> 0x0]
+ok   in: one upstream has not entered yet is dropped  [verdict=2 mark 0x0 -> 0x0]
+ok   in: a machine of another worker that the tunnel did not bring is dropped  [verdict=2 mark 0x0 -> 0x0]
+ok   in: the gateway goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   in: a host service goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   in: an outside address goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   in: ARP goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   in: the exact mark goes on  [verdict=-1 mark 0x338b0000 -> 0x0]
+ok   in: one bit of the mark wrong is dropped  [verdict=2 mark 0x338a0000 -> 0x338a0000]
+ok   in: another mark is dropped  [verdict=2 mark 0x1 -> 0x1]
+ok   out: made by the node goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   card: made by the node goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   out: from the tunnel goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   card: from the tunnel goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   out: from the card goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   card: from the card goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   out: from a TAP is dropped  [verdict=2 mark 0x0 -> 0x0]
+ok   card: from a TAP is dropped  [verdict=2 mark 0x0 -> 0x0]
+ok   out: from a TAP with the mark goes on  [verdict=-1 mark 0x338b0000 -> 0x0]
+ok   card: from a TAP with the mark goes on  [verdict=-1 mark 0x338b0000 -> 0x338b0000]
+ok   out: from a TAP, one bit wrong is dropped  [verdict=2 mark 0x338a0000 -> 0x338a0000]
+ok   card: from a TAP, one bit wrong is dropped  [verdict=2 mark 0x338a0000 -> 0x338a0000]
+ok   out: a machine's, from a device nobody knows is dropped  [verdict=2 mark 0x0 -> 0x0]
+ok   card: a machine's, from a device nobody knows is dropped  [verdict=2 mark 0x0 -> 0x0]
+ok   out: an outside address, from a device nobody knows goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   card: an outside address, from a device nobody knows goes on  [verdict=-1 mark 0x0 -> 0x0]
+ok   tunnel: a machine's frame is stamped  [verdict=-1 mark 0x0 -> 0x338b0000]
+ok   tunnel: an outside address is not  [verdict=-1 mark 0x0 -> 0x0]
+ns per run, 5 times 1 M, in this VM: in, an outside address [65, 66, 68, 69, 87]  out, from the card [87, 88, 90, 90, 91]
+== a link taken away under traffic
+ok   a restart serves machine b again
+ok   frames left before, none after  [sent=1371 link gone by=874 left=788 last=786]
+== repair
+ok   the sweep puts a lost gate link back  [0.01s]
+ok   also in the ingress namespace  [0.03s]
+ok   one part that fails (no vx-ing0) does not keep the tunnel's link away
+ok   control: a program ahead of the gate that ends the chain lets b out  [arrived=True first=prog_id]
+ok   the sweep puts the gate first again  [sentry_gate_in]
+ok   b is shut again
+== new devices are served on their link message
+ok   20 cards, from before ip(8) to the gate pinned  [median 24 ms, most 26 ms, timer 250 ms]
+ok   20 TAPs, from before ip(8) to both links pinned  [median 22 ms, most 386 ms, timer 250 ms]
+== upstream makes VIRTAX_TAPS anew, and a machine starts that the programs' map does not hold
+ok   map made anew: outside, by the host is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: machine to machine is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: names at the gateway is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: host service is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: node's own public port is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: machine on another worker is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: answer by the ingress node is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: answer from the worker is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: the same by a VLAN on the card is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew: the same by a bond is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   map made anew, a served machine: outside, by the host passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: machine to machine passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: names at the gateway passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: host service passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: node's own public port passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: machine on another worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: answer by the ingress node passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: answer from the worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: the same by a VLAN on the card passes  [arrived=True unstamped=+0 observed=+0]
+ok   map made anew, a served machine: the same by a bond passes  [arrived=True unstamped=+0 observed=+0]
+== a config that upstream has not filled yet
+ok   the gate is not attached with a range that holds every address
+== sentryd killed, then a machine starts
+ok   started without sentryd: outside, by the host is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: machine to machine is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: names at the gateway is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: host service is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: node's own public port is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: machine on another worker is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: answer by the ingress node is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: answer from the worker is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: the same by a VLAN on the card is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   started without sentryd: the same by a bond is dropped  [arrived=False unstamped=+1 observed=+0]
+ok   machine served before: outside, by the host passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: machine to machine passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: names at the gateway passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: host service passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: node's own public port passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: machine on another worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: answer by the ingress node passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: answer from the worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: the same by a VLAN on the card passes  [arrived=True unstamped=+0 observed=+0]
+ok   machine served before: the same by a bond passes  [arrived=True unstamped=+0 observed=+0]
+known gap: between two machines started without sentryd  [arrived=True unstamped=+0]
+ok   the tunnel's stamp taken away: a machine of another worker does not  [arrived=False unstamped=+1]
+detached pinned links under /sys/fs/bpf/gate-test/sentry
+== detach-all
+ok   no link of sentry is left  [[]]
+ok   after detach-all: outside, by the host passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: machine to machine passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: names at the gateway passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: host service passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: node's own public port passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: machine on another worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: answer by the ingress node passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: answer from the worker passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: the same by a VLAN on the card passes  [arrived=True unstamped=+0 observed=+0]
+ok   after detach-all: the same by a bond passes  [arrived=True unstamped=+0 observed=+0]
+== what virtax alone holds back when a net's egress is nothing, as a breach leaves it
+ok   egress nothing, no sentry: outside, by the host is dropped  [arrived=False]
+ok   egress nothing, no sentry: machine to machine passes  [arrived=True]
+ok   egress nothing, no sentry: names at the gateway passes  [arrived=True]
+ok   egress nothing, no sentry: host service passes  [arrived=True]
+ok   egress nothing, no sentry: node's own public port is dropped  [arrived=False]
+ok   egress nothing, no sentry: machine on another worker passes  [arrived=True]
+ok   egress nothing, no sentry: answer by the ingress node passes  [arrived=True]
+ok   egress nothing, no sentry: answer from the worker passes  [arrived=True]
+ok   egress nothing, no sentry: the same by a VLAN on the card passes  [arrived=True]
+ok   egress nothing, no sentry: the same by a bond passes  [arrived=True]
+0 failed
+-- sentryd
+[2m2026-12-25T21:12:50.492389Z[0m [33m WARN[0m [2msentryd::sweep[0m[2m:[0m no policies: who is not armed is only watched [3mpath[0m[2m=[0m/run/gate-test.d/policies.toml [3merror[0m[2m=[0mNo such file or directory (os error 2)
+[2m2026-12-25T21:12:56.010266Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m5 [3mname[0m[2m=[0m"virtax-xa"
+[2m2026-12-25T21:12:56.034157Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m6 [3mname[0m[2m=[0m"virtax-xb"
+[2m2026-12-25T21:12:56.051134Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m111 [3mprogram[0m[2m=[0m"sentry_gate_tun" [3mat[0m[2m=[0m"gate-tunnel"
+[2m2026-12-25T21:12:56.064572Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m110 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-in"
+[2m2026-12-25T21:12:56.074201Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m2 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-ingress"
+[2m2026-12-25T21:12:56.078062Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m111 [3mprogram[0m[2m=[0m"sentry_gate_out" [3mat[0m[2m=[0m"gate-out"
+[2m2026-12-25T21:12:56.086045Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m2 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:12:56.094081Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m3 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:12:56.102138Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m4 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:12:56.118122Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m112 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:12:56.118189Z[0m [32m INFO[0m [2msentryd[0m[2m:[0m sentryd eBPF dataplane initialized [3mgateway[0m[2m=[0m10.64.0.1 [3msentry_gw[0m[2m=[0mNone [3mtaps[0m[2m=[0m2 [3mknown[0m[2m=[0m0
+[2m2026-12-25T21:12:56.118196Z[0m [33m WARN[0m [2msentryd[0m[2m:[0m no --virtax-api: machines not known from before cannot be told apart and are dropped
+[2m2026-12-25T21:12:56.118415Z[0m [32m INFO[0m [2msentryd::ctrl[0m[2m:[0m sentryd control socket listening (SO_PEERCRED RBAC enabled) [3msock[0m[2m=[0m/run/gate-test.sock [3mgw_uids[0m[2m=[0m[]
+[2m2026-12-25T21:12:56.118746Z[0m [32m INFO[0m [2msentryd::metrics[0m[2m:[0m Prometheus /metrics HTTP server listening [3mlisten[0m[2m=[0m"127.0.0.1:0"
+[2m2026-12-25T21:12:57.143138Z[0m [33m WARN[0m [2msentryd::ctrl[0m[2m:[0m the operator switched the node: mode observe, exit gate on
+[2m2026-12-25T21:12:57.482603Z[0m [33m WARN[0m [2msentryd::ctrl[0m[2m:[0m the operator switched the node: mode enforce, exit gate off
+[2m2026-12-25T21:12:58.374814Z[0m [33m WARN[0m [2msentryd::ctrl[0m[2m:[0m the operator switched the node: mode enforce, exit gate on
+[2m2026-12-25T21:12:59.805340Z[0m [33m WARN[0m [2msentryd::sweep[0m[2m:[0m no policies: who is not armed is only watched [3mpath[0m[2m=[0m/run/gate-test.d/policies.toml [3merror[0m[2m=[0mNo such file or directory (os error 2)
+[2m2026-12-25T21:12:59.825938Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m5 [3mname[0m[2m=[0m"virtax-xa"
+[2m2026-12-25T21:12:59.833094Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m6 [3mname[0m[2m=[0m"virtax-xb"
+[2m2026-12-25T21:12:59.834022Z[0m [32m INFO[0m [2msentryd[0m[2m:[0m sentryd eBPF dataplane initialized [3mgateway[0m[2m=[0m10.64.0.1 [3msentry_gw[0m[2m=[0mNone [3mtaps[0m[2m=[0m2 [3mknown[0m[2m=[0m0
+[2m2026-12-25T21:12:59.834042Z[0m [33m WARN[0m [2msentryd[0m[2m:[0m no --virtax-api: machines not known from before cannot be told apart and are dropped
+[2m2026-12-25T21:12:59.834097Z[0m [32m INFO[0m [2msentryd::ctrl[0m[2m:[0m sentryd control socket listening (SO_PEERCRED RBAC enabled) [3msock[0m[2m=[0m/run/gate-test.sock [3mgw_uids[0m[2m=[0m[]
+[2m2026-12-25T21:12:59.834214Z[0m [32m INFO[0m [2msentryd::metrics[0m[2m:[0m Prometheus /metrics HTTP server listening [3mlisten[0m[2m=[0m"127.0.0.1:0"
+[2m2026-12-25T21:13:01.434166Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m110 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-in"
+[2m2026-12-25T21:13:01.448090Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m2 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-ingress"
+[2m2026-12-25T21:13:01.488069Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m111 [3mprogram[0m[2m=[0m"sentry_gate_out" [3mat[0m[2m=[0m"gate-out"
+[2m2026-12-25T21:13:01.488198Z[0m [33m WARN[0m [2msentryd::sweep[0m[2m:[0m the exit gate is not in place; trying again [3merror[0m[2m=[0m"no device vx-ing0"
+[2m2026-12-25T21:13:01.516562Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m the exit gate is in place
+[2m2026-12-25T21:13:01.766528Z[0m [33m WARN[0m [2msentryd::links[0m[2m:[0m not first any more [3mifindex[0m[2m=[0m110 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-in"
+[2m2026-12-25T21:13:01.871057Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m600 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:01.931113Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m601 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:01.996062Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m602 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:02.078051Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m603 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:02.169042Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m604 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:02.280063Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m605 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:02.393010Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m606 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:02.530072Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m607 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:02.677017Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m608 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:02.837006Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m609 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:03.017053Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m610 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:03.201068Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m611 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:03.401113Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m612 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:03.613036Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m613 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:03.833038Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m614 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:03.854126Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m6 [3mname[0m[2m=[0m"virtax-xb"
+[2m2026-12-25T21:13:04.081072Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m615 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:04.337031Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m616 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:04.596053Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m617 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:04.879048Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m618 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:05.180210Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m619 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:05.223032Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m500 [3mname[0m[2m=[0m"virtax-xn0"
+[2m2026-12-25T21:13:05.303076Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m501 [3mname[0m[2m=[0m"virtax-xn1"
+[2m2026-12-25T21:13:05.381065Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m502 [3mname[0m[2m=[0m"virtax-xn2"
+[2m2026-12-25T21:13:05.465080Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m503 [3mname[0m[2m=[0m"virtax-xn3"
+[2m2026-12-25T21:13:05.565070Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m504 [3mname[0m[2m=[0m"virtax-xn4"
+[2m2026-12-25T21:13:05.685087Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m505 [3mname[0m[2m=[0m"virtax-xn5"
+[2m2026-12-25T21:13:05.834094Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m506 [3mname[0m[2m=[0m"virtax-xn6"
+[2m2026-12-25T21:13:05.979076Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m507 [3mname[0m[2m=[0m"virtax-xn7"
+[2m2026-12-25T21:13:06.497134Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m508 [3mname[0m[2m=[0m"virtax-xn8"
+[2m2026-12-25T21:13:06.671044Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m509 [3mname[0m[2m=[0m"virtax-xn9"
+[2m2026-12-25T21:13:06.855059Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m510 [3mname[0m[2m=[0m"virtax-xn10"
+[2m2026-12-25T21:13:07.053186Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m511 [3mname[0m[2m=[0m"virtax-xn11"
+[2m2026-12-25T21:13:07.275049Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m512 [3mname[0m[2m=[0m"virtax-xn12"
+[2m2026-12-25T21:13:07.523993Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m513 [3mname[0m[2m=[0m"virtax-xn13"
+[2m2026-12-25T21:13:07.767987Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m514 [3mname[0m[2m=[0m"virtax-xn14"
+[2m2026-12-25T21:13:08.022086Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m515 [3mname[0m[2m=[0m"virtax-xn15"
+[2m2026-12-25T21:13:08.292997Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m516 [3mname[0m[2m=[0m"virtax-xn16"
+[2m2026-12-25T21:13:08.549088Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m517 [3mname[0m[2m=[0m"virtax-xn17"
+[2m2026-12-25T21:13:08.829111Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m518 [3mname[0m[2m=[0m"virtax-xn18"
+[2m2026-12-25T21:13:09.122045Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m519 [3mname[0m[2m=[0m"virtax-xn19"
+[2m2026-12-25T21:13:09.155744Z[0m [33m WARN[0m [2msentryd::sweep[0m[2m:[0m no policies: who is not armed is only watched [3mpath[0m[2m=[0m/run/gate-test.d/policies.toml [3merror[0m[2m=[0mNo such file or directory (os error 2)
+[2m2026-12-25T21:13:11.092355Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m5 [3mname[0m[2m=[0m"virtax-xa"
+[2m2026-12-25T21:13:11.092388Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m6 [3mname[0m[2m=[0m"virtax-xb"
+[2m2026-12-25T21:13:11.092644Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m111 [3mprogram[0m[2m=[0m"sentry_gate_tun" [3mat[0m[2m=[0m"gate-tunnel"
+[2m2026-12-25T21:13:11.092678Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m110 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-in"
+[2m2026-12-25T21:13:11.092963Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m2 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-ingress"
+[2m2026-12-25T21:13:11.093096Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m111 [3mprogram[0m[2m=[0m"sentry_gate_out" [3mat[0m[2m=[0m"gate-out"
+[2m2026-12-25T21:13:11.093140Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m2 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:11.093156Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m3 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:11.093171Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m4 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:11.093187Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m112 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:11.093197Z[0m [32m INFO[0m [2msentryd[0m[2m:[0m sentryd eBPF dataplane initialized [3mgateway[0m[2m=[0m10.64.0.1 [3msentry_gw[0m[2m=[0mNone [3mtaps[0m[2m=[0m2 [3mknown[0m[2m=[0m0
+[2m2026-12-25T21:13:11.093201Z[0m [33m WARN[0m [2msentryd[0m[2m:[0m no --virtax-api: machines not known from before cannot be told apart and are dropped
+[2m2026-12-25T21:13:11.093257Z[0m [32m INFO[0m [2msentryd::ctrl[0m[2m:[0m sentryd control socket listening (SO_PEERCRED RBAC enabled) [3msock[0m[2m=[0m/run/gate-test.sock [3mgw_uids[0m[2m=[0m[]
+[2m2026-12-25T21:13:11.093399Z[0m [32m INFO[0m [2msentryd::metrics[0m[2m:[0m Prometheus /metrics HTTP server listening [3mlisten[0m[2m=[0m"127.0.0.1:0"
+[2m2026-12-25T21:13:12.253207Z[0m [33m WARN[0m [2msentryd::sweep[0m[2m:[0m no policies: who is not armed is only watched [3mpath[0m[2m=[0m/run/gate-test.d/policies.toml [3merror[0m[2m=[0mNo such file or directory (os error 2)
+[2m2026-12-25T21:13:14.263345Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m5 [3mname[0m[2m=[0m"virtax-xa"
+[2m2026-12-25T21:13:14.263406Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m6 [3mname[0m[2m=[0m"virtax-xb"
+[2m2026-12-25T21:13:14.287090Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m7 [3mname[0m[2m=[0m"virtax-xd"
+[2m2026-12-25T21:13:14.287267Z[0m [33m WARN[0m [2msentryd::sweep[0m[2m:[0m the exit gate is not in place; trying again [3merror[0m[2m=[0m"exit gate: SENTRY_NODE holds no range of the machines yet, every address would be one"
+[2m2026-12-25T21:13:14.287274Z[0m [32m INFO[0m [2msentryd[0m[2m:[0m sentryd eBPF dataplane initialized [3mgateway[0m[2m=[0m0.0.0.0 [3msentry_gw[0m[2m=[0mNone [3mtaps[0m[2m=[0m3 [3mknown[0m[2m=[0m0
+[2m2026-12-25T21:13:14.287280Z[0m [33m WARN[0m [2msentryd[0m[2m:[0m no --virtax-api: machines not known from before cannot be told apart and are dropped
+[2m2026-12-25T21:13:14.287363Z[0m [32m INFO[0m [2msentryd::ctrl[0m[2m:[0m sentryd control socket listening (SO_PEERCRED RBAC enabled) [3msock[0m[2m=[0m/run/gate-test.sock [3mgw_uids[0m[2m=[0m[]
+[2m2026-12-25T21:13:14.287538Z[0m [32m INFO[0m [2msentryd::metrics[0m[2m:[0m Prometheus /metrics HTTP server listening [3mlisten[0m[2m=[0m"127.0.0.1:0"
+[2m2026-12-25T21:13:14.598439Z[0m [33m WARN[0m [2msentryd::sweep[0m[2m:[0m no policies: who is not armed is only watched [3mpath[0m[2m=[0m/run/gate-test.d/policies.toml [3merror[0m[2m=[0mNo such file or directory (os error 2)
+[2m2026-12-25T21:13:14.607940Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m5 [3mname[0m[2m=[0m"virtax-xa"
+[2m2026-12-25T21:13:14.607980Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m6 [3mname[0m[2m=[0m"virtax-xb"
+[2m2026-12-25T21:13:14.608002Z[0m [32m INFO[0m [2msentryd::sweep[0m[2m:[0m attached sentry tcx chain [3mifindex[0m[2m=[0m7 [3mname[0m[2m=[0m"virtax-xd"
+[2m2026-12-25T21:13:14.608462Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m111 [3mprogram[0m[2m=[0m"sentry_gate_tun" [3mat[0m[2m=[0m"gate-tunnel"
+[2m2026-12-25T21:13:14.618051Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m110 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-in"
+[2m2026-12-25T21:13:14.626038Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m2 [3mprogram[0m[2m=[0m"sentry_gate_in" [3mat[0m[2m=[0m"gate-ingress"
+[2m2026-12-25T21:13:14.626183Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m111 [3mprogram[0m[2m=[0m"sentry_gate_out" [3mat[0m[2m=[0m"gate-out"
+[2m2026-12-25T21:13:14.626228Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m2 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:14.626243Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m3 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:14.626257Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m4 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:14.626271Z[0m [32m INFO[0m [2msentryd::links[0m[2m:[0m exit gate attached [3mifindex[0m[2m=[0m112 [3mprogram[0m[2m=[0m"sentry_gate_nic" [3mat[0m[2m=[0m"gate-card"
+[2m2026-12-25T21:13:14.626281Z[0m [32m INFO[0m [2msentryd[0m[2m:[0m sentryd eBPF dataplane initialized [3mgateway[0m[2m=[0m10.64.0.1 [3msentry_gw[0m[2m=[0mNone [3mtaps[0m[2m=[0m3 [3mknown[0m[2m=[0m0
+[2m2026-12-25T21:13:14.626286Z[0m [33m WARN[0m [2msentryd[0m[2m:[0m no --virtax-api: machines not known from before cannot be told apart and are dropped
+[2m2026-12-25T21:13:14.626344Z[0m [32m INFO[0m [2msentryd::ctrl[0m[2m:[0m sentryd control socket listening (SO_PEERCRED RBAC enabled) [3msock[0m[2m=[0m/run/gate-test.sock [3mgw_uids[0m[2m=[0m[]
+[2m2026-12-25T21:13:14.626477Z[0m [32m INFO[0m [2msentryd::metrics[0m[2m:[0m Prometheus /metrics HTTP server listening [3mlisten[0m[2m=[0m"127.0.0.1:0"
+gate rc 0
+6.17.0-42-generic
+3
+
+running 5 tests
+test sweep::tests::a_flow_that_is_written_to_between_the_looks_stays ... ok
+test sweep::tests::only_a_guests_flow_that_stays_holds_its_grant ... ok
+test sweep::tests::sentryd_killed_between_the_looks_has_changed_nothing ... 
+thread 'sweep::tests::sentryd_killed_between_the_looks_has_changed_nothing' (2211) panicked at sentryd/src/sweep.rs:905:57:
+killed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ok
+test sweep::tests::what_comes_and_goes_in_the_wait_does_not_move_gone ... ok
+test sweep::tests::what_is_over_goes_from_both_tables_and_is_counted ... one sweep, with its wait: 12.176107ms
+ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 201 filtered out; finished in 91.11s
+
+sweep rc 0
+rc 0
+Fri Dec 25 21:14:52 UTC 2026

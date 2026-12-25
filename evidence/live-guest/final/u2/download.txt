@@ -1,0 +1,1 @@
+got 18000000 of 18000000 in 90.07 s, longest pause 0.02 s, end, checksum matches

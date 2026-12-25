@@ -1,0 +1,7 @@
+denied.example.net 198.51.100.4 21 ms
+tls denied.example.net: 1 of 1 
+tls example.com: 0 of 1 {'TimeoutError': 1}
+example.com 198.51.100.4 6 ms
+tls example.com: 1 of 1 
+denied.example.net gaierror
+tls denied.example.net: 0 of 1 {'TimeoutError': 1}

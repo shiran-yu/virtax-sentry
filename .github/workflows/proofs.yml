@@ -1,0 +1,96 @@
+# The machine proofs with real guests on GitHub's own runners: Actions, "proofs", Run workflow. Free for a public fork.
+# It builds everything, or takes the archive of a release of this repository, then sets up nodes: virtax from its stock release,
+# sentry installed as the README says. Scripts joined with "+" run one after the other on one node, as each takes away what it made; "demo" and "breach" only as the last.
+name: proofs
+run-name: "proofs: ${{ inputs.proof }} on ${{ inputs.node }}"
+on:
+  workflow_dispatch:
+    inputs:
+      proof:
+        description: a script of tests/live, several as "peek+breach", or all (three nodes). l1-ledger u1-state u2-flows u3-hello u4-gate u5-tree peek breach demo
+        default: l1-ledger
+      node:
+        description: the system of the nodes
+        type: choice
+        default: ubuntu-26.04
+        options: [ubuntu-26.04, ubuntu-24.04]
+      release:
+        description: a release tag of this repository, to test its archive as published; empty builds this commit
+        default: ""
+defaults:
+  run:
+    shell: bash
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    outputs:
+      proofs: ${{ steps.which.outputs.proofs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: which
+        env: { PROOF: "${{ inputs.proof }}" }
+        run: |
+          [ "$PROOF" != all ] || PROOF='l1-ledger+u2-flows+u3-hello u4-gate+u1-state+u5-tree+demo peek+breach'
+          jq -cn --arg p "$PROOF" '$p | split(" ")' | sed 's/^/proofs=/' >> "$GITHUB_OUTPUT"
+      - if: inputs.release == ''
+        run: tests/node/toolchain.sh
+      - uses: actions/cache@v4
+        if: inputs.release == ''
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: proofs-${{ hashFiles('src/Cargo.lock', 'src/sentry-ebpf/Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: proofs-
+      - if: inputs.release != ''
+        env: { TAG: "${{ inputs.release }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p target; cd target; gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p '*.tar.gz*'
+          sha256sum -c ./*.sha256; tar -xzf ./*.tar.gz; cd "virtax-sentry-$TAG-x86_64"; mv bin ../dist; mv deploy ../dist/
+          [ ! -e ../../SOURCE_COMMIT ] || cmp ../../SOURCE_COMMIT ../dist/SOURCE_COMMIT     # the scripts and the archive are of one commit
+      - if: inputs.release == ''
+        run: |
+          src/deploy/build-all.sh
+          cp SOURCE_COMMIT target/dist/ 2>/dev/null || git rev-parse HEAD > target/dist/SOURCE_COMMIT
+      - uses: actions/upload-artifact@v4
+        with: { name: bin, path: target/dist, retention-days: 7 }
+  guests:
+    needs: build
+    runs-on: ${{ inputs.node }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        proof: ${{ fromJSON(needs.build.outputs.proofs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: bin, path: bin }
+      - run: find bin -type f ! -name '*.*' -exec chmod +x {} +; [ ! -d bin/deploy ] || chmod +x bin/deploy/*.sh; mkdir -p logs; { cat bin/SOURCE_COMMIT; find bin -type f -exec sha256sum {} +; uname -r; } | tee logs/build.txt
+      - name: A virtax node
+        run: MAKE_ROOM=yes tests/node/cluster.sh 2>&1 | tee logs/cluster.log | tail -8
+        timeout-minutes: 7
+      - name: Install sentry
+        run: tests/node/sentry.sh bin 2>&1 | tee logs/sentry.log
+        timeout-minutes: 4
+      - name: "${{ matrix.proof }}"
+        env: { PROOF: "${{ matrix.proof }}" }
+        run: |
+          bad=0
+          for one in ${PROOF//+/ }; do
+            rc=0; echo "::group::$one"; df -h --output=avail / | tail -1
+            case "$one" in demo) . ~/virtax-one/env; tests/live-demo.sh;; *) "tests/live/$one.sh";; esac 2>&1 | tee "logs/$one.log" || rc=$?
+            echo "::endgroup::"; echo "$one ended with $rc" | tee -a logs/ended.txt
+            [ $rc = 0 ] || bad=1
+            [ $rc != 3 ] || break     # the rig is broken, no other script can work here either
+          done
+          exit $bad
+        timeout-minutes: 40
+      - if: always()
+        run: tests/node/collect.sh logs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "logs-${{ matrix.proof }}", path: logs, retention-days: 14 }

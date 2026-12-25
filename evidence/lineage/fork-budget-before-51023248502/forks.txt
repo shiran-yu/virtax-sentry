@@ -1,0 +1,8 @@
+f1 mch_7a4c247e113c501def8f 10.64.0.4: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":19743,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f2 mch_7d1dcaefb824362d3bdc 10.64.0.6: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":23188,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f3 mch_3993cb39e12b9fc2ed1a 10.64.0.3: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":22918,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f4 mch_606f86a0d2f0b66f7db0 10.64.0.5: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":25303,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True

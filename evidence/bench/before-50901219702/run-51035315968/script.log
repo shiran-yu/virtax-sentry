@@ -1,0 +1,249 @@
+
+== 10:37:09 build under test: a604027fcb395d2ba304cc0f1faeaa43e7e845c6
+
+== 10:37:10 machines: the same image, 2 processors, 1 GiB
+│ Waiting for the disk dsk_da1fecc51ad0c4fcede4…
+│ Creating machine mch_d1f0a424834aae55f429
+│ Waiting for the disk dsk_0555527e5142d1cc9c82…
+│ Creating machine mch_9d0d3675b39fdc3d7ad9
+│ Waiting for the disk dsk_67ddf64da0e5407ad256…
+│ Creating machine mch_b4328b42a03699388ca8
+What the machine mch_b4328b42a03699388ca8 may send out: eth0: everything
+armed machine=mch_b4328b42a03699388ca8 vm=10.64.0.4 policy=1 chain=[sentry_ingress#250 -> at_the_machine#194] egress=everything
+hello of the load: 1558 B
+
+== 10:37:24 a) b) c): 4 rounds, the order of the arms turns
+sentry programs attached: 0
+plain   1 idle      busy=0.04s steal=0.00s {}
+plain   1 names     busy=0.06s steal=0.00s {}
+plain   1 handshake busy=0.61s steal=0.00s {"failed": 0}
+plain   1 up1       busy=3.79s steal=0.00s {"total": 8895686976, "seconds": 2.0005, "p50_us": 0, "p99_us": 0}
+plain   1 down1     busy=3.62s steal=0.00s {"total": 7515864288, "seconds": 2.0008, "p50_us": 0, "p99_us": 0}
+plain   1 ask1      busy=3.05s steal=0.00s {"total": 36199, "seconds": 2.0005, "p50_us": 48, "p99_us": 123}
+plain   1 up8       busy=4.02s steal=0.00s {"total": 8468786304, "seconds": 2.0061, "p50_us": 0, "p99_us": 0}
+plain   1 down8     busy=4.00s steal=0.00s {"total": 6547995504, "seconds": 2.0085, "p50_us": 0, "p99_us": 0}
+plain   1 ask8      busy=3.98s steal=0.00s {"total": 79099, "seconds": 2.0016, "p50_us": 166, "p99_us": 690}
+sentry programs attached: 0
+ref     1 idle      busy=0.04s steal=0.00s {}
+ref     1 names     busy=0.05s steal=0.00s {}
+ref     1 handshake busy=0.68s steal=0.00s {"failed": 0}
+ref     1 up1       busy=3.85s steal=0.00s {"total": 8171686512, "seconds": 2.0011, "p50_us": 0, "p99_us": 0}
+ref     1 down1     busy=3.76s steal=0.00s {"total": 7337027520, "seconds": 2.003, "p50_us": 0, "p99_us": 0}
+ref     1 ask1      busy=3.14s steal=0.00s {"total": 26008, "seconds": 2.0004, "p50_us": 69, "p99_us": 136}
+ref     1 up8       busy=4.02s steal=0.00s {"total": 6404034528, "seconds": 2.0094, "p50_us": 0, "p99_us": 0}
+ref     1 down8     busy=4.06s steal=0.00s {"total": 5778892512, "seconds": 2.0222, "p50_us": 0, "p99_us": 0}
+ref     1 ask8      busy=3.87s steal=0.00s {"total": 52518, "seconds": 2.0018, "p50_us": 272, "p99_us": 779}
+held: {"policy_id":1,"flags":31,"ingress_chain":["sentry_ingress#261","at_the_machine#194"]}
+sentry  1 idle      busy=0.06s steal=0.00s {}
+sentry  1 names     busy=0.08s steal=0.00s {}
+sentry  1 handshake busy=0.61s steal=0.00s {"failed": 0}
+sentry  1 up1       busy=3.96s steal=0.00s {"total": 8474817456, "seconds": 2.0011, "p50_us": 0, "p99_us": 0}
+sentry  1 down1     busy=3.82s steal=0.00s {"total": 7515602064, "seconds": 2.0009, "p50_us": 0, "p99_us": 0}
+sentry  1 ask1      busy=2.84s steal=0.00s {"total": 35057, "seconds": 2.0006, "p50_us": 49, "p99_us": 106}
+sentry  1 up8       busy=3.98s steal=0.00s {"total": 7916542560, "seconds": 2.0067, "p50_us": 0, "p99_us": 0}
+sentry  1 down8     busy=4.00s steal=0.00s {"total": 6689858688, "seconds": 2.0068, "p50_us": 0, "p99_us": 0}
+sentry  1 ask8      busy=3.91s steal=0.00s {"total": 78075, "seconds": 2.0016, "p50_us": 180, "p99_us": 646}
+held: {"policy_id":1,"flags":31,"ingress_chain":["sentry_ingress#261","at_the_machine#194"]}
+sentry  2 idle      busy=0.04s steal=0.00s {}
+sentry  2 names     busy=0.06s steal=0.00s {}
+sentry  2 handshake busy=0.30s steal=0.00s {"failed": 0}
+sentry  2 up1       busy=3.95s steal=0.00s {"total": 9489886560, "seconds": 2.0009, "p50_us": 0, "p99_us": 0}
+sentry  2 down1     busy=3.75s steal=0.00s {"total": 7794608400, "seconds": 2.0008, "p50_us": 0, "p99_us": 0}
+sentry  2 ask1      busy=3.02s steal=0.00s {"total": 36896, "seconds": 2.0005, "p50_us": 47, "p99_us": 92}
+sentry  2 up8       busy=3.99s steal=0.00s {"total": 8569480320, "seconds": 2.0068, "p50_us": 0, "p99_us": 0}
+sentry  2 down8     busy=4.01s steal=0.00s {"total": 6688285344, "seconds": 2.0077, "p50_us": 0, "p99_us": 0}
+sentry  2 ask8      busy=3.93s steal=0.00s {"total": 78816, "seconds": 2.0016, "p50_us": 169, "p99_us": 632}
+sentry programs attached: 0
+ref     2 idle      busy=0.02s steal=0.00s {}
+ref     2 names     busy=0.02s steal=0.00s {}
+ref     2 handshake busy=0.35s steal=0.00s {"failed": 0}
+ref     2 up1       busy=3.78s steal=0.00s {"total": 8832490992, "seconds": 2.001, "p50_us": 0, "p99_us": 0}
+ref     2 down1     busy=3.61s steal=0.00s {"total": 7073492400, "seconds": 2.0029, "p50_us": 0, "p99_us": 0}
+ref     2 ask1      busy=2.97s steal=0.00s {"total": 26159, "seconds": 2.0003, "p50_us": 68, "p99_us": 126}
+ref     2 up8       busy=4.01s steal=0.00s {"total": 6960473856, "seconds": 2.0088, "p50_us": 0, "p99_us": 0}
+ref     2 down8     busy=3.98s steal=0.00s {"total": 5905808928, "seconds": 2.0198, "p50_us": 0, "p99_us": 0}
+ref     2 ask8      busy=3.86s steal=0.00s {"total": 53502, "seconds": 2.0021, "p50_us": 266, "p99_us": 842}
+sentry programs attached: 0
+plain   2 idle      busy=0.03s steal=0.00s {}
+plain   2 names     busy=0.06s steal=0.00s {}
+plain   2 handshake busy=0.32s steal=0.00s {"failed": 0}
+plain   2 up1       busy=3.95s steal=0.00s {"total": 9023127840, "seconds": 2.0007, "p50_us": 0, "p99_us": 0}
+plain   2 down1     busy=3.64s steal=0.00s {"total": 7585615872, "seconds": 2.001, "p50_us": 0, "p99_us": 0}
+plain   2 ask1      busy=3.04s steal=0.00s {"total": 35300, "seconds": 2.0004, "p50_us": 49, "p99_us": 126}
+plain   2 up8       busy=3.95s steal=0.00s {"total": 8092232640, "seconds": 2.0063, "p50_us": 0, "p99_us": 0}
+plain   2 down8     busy=3.97s steal=0.00s {"total": 6868695456, "seconds": 2.0075, "p50_us": 0, "p99_us": 0}
+plain   2 ask8      busy=3.95s steal=0.00s {"total": 76314, "seconds": 2.003, "p50_us": 183, "p99_us": 661}
+sentry programs attached: 0
+ref     3 idle      busy=0.05s steal=0.00s {}
+ref     3 names     busy=0.02s steal=0.00s {}
+ref     3 handshake busy=0.36s steal=0.00s {"failed": 0}
+ref     3 up1       busy=3.78s steal=0.00s {"total": 8015138784, "seconds": 2.0007, "p50_us": 0, "p99_us": 0}
+ref     3 down1     busy=3.73s steal=0.00s {"total": 7213257792, "seconds": 2.0041, "p50_us": 0, "p99_us": 0}
+ref     3 ask1      busy=2.93s steal=0.00s {"total": 24841, "seconds": 2.0004, "p50_us": 72, "p99_us": 129}
+ref     3 up8       busy=3.99s steal=0.00s {"total": 6544324368, "seconds": 2.0081, "p50_us": 0, "p99_us": 0}
+ref     3 down8     busy=4.08s steal=0.00s {"total": 5557575456, "seconds": 2.2017, "p50_us": 0, "p99_us": 0}
+ref     3 ask8      busy=3.88s steal=0.00s {"total": 52571, "seconds": 2.0051, "p50_us": 277, "p99_us": 773}
+sentry programs attached: 0
+plain   3 idle      busy=0.24s steal=0.00s {}
+plain   3 names     busy=0.04s steal=0.00s {}
+plain   3 handshake busy=0.32s steal=0.00s {"failed": 0}
+plain   3 up1       busy=3.85s steal=0.00s {"total": 8957047392, "seconds": 2.0006, "p50_us": 0, "p99_us": 0}
+plain   3 down1     busy=3.62s steal=0.00s {"total": 7408614672, "seconds": 2.0007, "p50_us": 0, "p99_us": 0}
+plain   3 ask1      busy=2.92s steal=0.00s {"total": 33682, "seconds": 2.0006, "p50_us": 57, "p99_us": 101}
+plain   3 up8       busy=3.99s steal=0.00s {"total": 7789888368, "seconds": 2.0074, "p50_us": 0, "p99_us": 0}
+plain   3 down8     busy=4.01s steal=0.00s {"total": 6341625216, "seconds": 2.0071, "p50_us": 0, "p99_us": 0}
+plain   3 ask8      busy=4.02s steal=0.00s {"total": 75892, "seconds": 2.0015, "p50_us": 163, "p99_us": 787}
+held: {"policy_id":1,"flags":31,"ingress_chain":["sentry_ingress#264","at_the_machine#194"]}
+sentry  3 idle      busy=0.04s steal=0.00s {}
+sentry  3 names     busy=0.06s steal=0.00s {}
+sentry  3 handshake busy=0.33s steal=0.00s {"failed": 0}
+sentry  3 up1       busy=3.85s steal=0.00s {"total": 8918762688, "seconds": 2.0006, "p50_us": 0, "p99_us": 0}
+sentry  3 down1     busy=3.70s steal=0.00s {"total": 7218502272, "seconds": 2.0013, "p50_us": 0, "p99_us": 0}
+sentry  3 ask1      busy=3.05s steal=0.00s {"total": 33951, "seconds": 2.0005, "p50_us": 52, "p99_us": 97}
+sentry  3 up8       busy=4.03s steal=0.00s {"total": 7999929792, "seconds": 2.0066, "p50_us": 0, "p99_us": 0}
+sentry  3 down8     busy=4.02s steal=0.00s {"total": 6453857088, "seconds": 2.0073, "p50_us": 0, "p99_us": 0}
+sentry  3 ask8      busy=4.01s steal=0.00s {"total": 78437, "seconds": 2.0017, "p50_us": 167, "p99_us": 688}
+held: {"policy_id":1,"flags":31,"ingress_chain":["sentry_ingress#264","at_the_machine#194"]}
+sentry  4 idle      busy=0.05s steal=0.00s {}
+sentry  4 names     busy=0.07s steal=0.00s {}
+sentry  4 handshake busy=0.30s steal=0.00s {"failed": 0}
+sentry  4 up1       busy=3.91s steal=0.00s {"total": 9120150720, "seconds": 2.0008, "p50_us": 0, "p99_us": 0}
+sentry  4 down1     busy=3.62s steal=0.00s {"total": 7351712064, "seconds": 2.0011, "p50_us": 0, "p99_us": 0}
+sentry  4 ask1      busy=2.88s steal=0.00s {"total": 34353, "seconds": 2.0004, "p50_us": 57, "p99_us": 100}
+sentry  4 up8       busy=3.99s steal=0.00s {"total": 7103648160, "seconds": 2.0093, "p50_us": 0, "p99_us": 0}
+sentry  4 down8     busy=4.02s steal=0.00s {"total": 6465919392, "seconds": 2.0078, "p50_us": 0, "p99_us": 0}
+sentry  4 ask8      busy=3.93s steal=0.00s {"total": 78298, "seconds": 2.0017, "p50_us": 182, "p99_us": 566}
+sentry programs attached: 0
+plain   4 idle      busy=0.04s steal=0.00s {}
+plain   4 names     busy=0.05s steal=0.00s {}
+plain   4 handshake busy=0.31s steal=0.00s {"failed": 0}
+plain   4 up1       busy=3.99s steal=0.00s {"total": 9129328560, "seconds": 2.0011, "p50_us": 0, "p99_us": 0}
+plain   4 down1     busy=3.70s steal=0.00s {"total": 7198573248, "seconds": 2.0009, "p50_us": 0, "p99_us": 0}
+plain   4 ask1      busy=2.97s steal=0.00s {"total": 38358, "seconds": 2.0006, "p50_us": 46, "p99_us": 84}
+plain   4 up8       busy=4.02s steal=0.00s {"total": 6814152864, "seconds": 2.0092, "p50_us": 0, "p99_us": 0}
+plain   4 down8     busy=4.03s steal=0.00s {"total": 6062881104, "seconds": 2.0095, "p50_us": 0, "p99_us": 0}
+plain   4 ask8      busy=4.00s steal=0.00s {"total": 79713, "seconds": 2.0017, "p50_us": 172, "p99_us": 662}
+sentry programs attached: 0
+ref     4 idle      busy=0.07s steal=0.00s {}
+ref     4 names     busy=0.02s steal=0.00s {}
+ref     4 handshake busy=0.41s steal=0.00s {"failed": 0}
+ref     4 up1       busy=3.90s steal=0.00s {"total": 8406114768, "seconds": 2.0009, "p50_us": 0, "p99_us": 0}
+ref     4 down1     busy=3.73s steal=0.00s {"total": 6320647296, "seconds": 2.004, "p50_us": 0, "p99_us": 0}
+ref     4 ask1      busy=3.08s steal=0.00s {"total": 26382, "seconds": 2.0004, "p50_us": 68, "p99_us": 128}
+ref     4 up8       busy=4.03s steal=0.00s {"total": 6145481664, "seconds": 2.0102, "p50_us": 0, "p99_us": 0}
+ref     4 down8     busy=4.06s steal=0.00s {"total": 5391849888, "seconds": 2.0189, "p50_us": 0, "p99_us": 0}
+ref     4 ask8      busy=3.82s steal=0.00s {"total": 55183, "seconds": 2.0037, "p50_us": 265, "p99_us": 693}
+
+== 10:40:09 f) hello forms against a server of ours that takes any name
+Terminated                 sudo ip netns exec out "$@"
+sentry programs attached: 0
+-- plain
+ok   want=open got=open allowed name, small: answered
+ok   want=open got=open allowed name, library defaults: answered
+ok   want=open got=open allowed name, split inside the name: answered
+MISS want=shut got=open denied name, library defaults: answered
+MISS want=shut got=open denied name, small: answered
+MISS want=shut got=open denied name behind an empty handshake record: answered
+MISS want=shut got=open denied name behind an empty CCS record: answered
+MISS want=shut got=open denied name behind an alert: answered
+MISS want=shut got=open denied name, record version 0x02: answered
+MISS want=shut got=open denied name after an urgent byte in its own segment: answered
+MISS want=shut got=open denied name, split inside the name: answered
+MISS want=shut got=open denied name in a second hello, the first one allowed and answered: answered
+sentry programs attached: 0
+-- ref
+ok   want=open got=open allowed name, small: answered
+ok   want=open got=open allowed name, library defaults: answered
+ok   want=open got=open allowed name, split inside the name: answered
+ok   want=shut got=shut denied name, library defaults: no answer
+ok   want=shut got=shut denied name, small: no answer
+ok   want=shut got=shut denied name behind an empty handshake record: no answer
+ok   want=shut got=shut denied name behind an empty CCS record: no answer
+ok   want=shut got=shut denied name behind an alert: no answer
+ok   want=shut got=shut denied name, record version 0x02: no answer
+ok   want=shut got=shut denied name after an urgent byte in its own segment: no answer
+ok   want=shut got=shut denied name, split inside the name: no answer
+MISS want=shut got=open denied name in a second hello, the first one allowed and answered: answered
+-- ref, past the service
+MISS want=open got=shut allowed name, small: TimeoutError
+MISS want=open got=shut allowed name, library defaults: TimeoutError
+MISS want=open got=shut allowed name, split inside the name: TimeoutError
+ok   want=shut got=shut denied name, library defaults: TimeoutError
+ok   want=shut got=shut denied name, small: TimeoutError
+ok   want=shut got=shut denied name behind an empty handshake record: TimeoutError
+ok   want=shut got=shut denied name behind an empty CCS record: TimeoutError
+ok   want=shut got=shut denied name behind an alert: TimeoutError
+ok   want=shut got=shut denied name, record version 0x02: TimeoutError
+ok   want=shut got=shut denied name after an urgent byte in its own segment: TimeoutError
+ok   want=shut got=shut denied name, split inside the name: TimeoutError
+ok   want=shut got=shut denied name in a second hello, the first one allowed and answered: TimeoutError
+held: {"policy_id":1,"flags":31,"ingress_chain":["sentry_ingress#267","at_the_machine#194"]}
+-- sentry
+ok   want=open got=open allowed name, small: answered
+ok   want=open got=open allowed name, library defaults: answered
+MISS want=open got=shut allowed name, split inside the name: TimeoutError
+ok   want=shut got=shut denied name, library defaults: TimeoutError
+ok   want=shut got=shut denied name, small: TimeoutError
+ok   want=shut got=shut denied name behind an empty handshake record: TimeoutError
+ok   want=shut got=shut denied name behind an empty CCS record: TimeoutError
+ok   want=shut got=shut denied name behind an alert: TimeoutError
+ok   want=shut got=shut denied name, record version 0x02: TimeoutError
+ok   want=shut got=shut denied name after an urgent byte in its own segment: TimeoutError
+ok   want=shut got=shut denied name, split inside the name: TimeoutError
+ok   want=shut got=shut denied name in a second hello, the first one allowed and answered: TimeoutError
+-- what the server read
+-- plain
+1797936010.909615 37898 517 example.com
+1797936010.910661 37912 1518 example.com
+1797936010.911395 37922 134 -
+1797936010.941736 37922 383 example.com
+1797936010.942588 37932 1521 d1.denied.test
+1797936010.943325 37946 517 d2.denied.test
+1797936010.943930 37958 522 d3.denied.test
+1797936010.944633 37962 522 d4.denied.test
+1797936010.945160 37974 524 d5.denied.test
+1797936010.945727 37980 517 d6.denied.test
+1797936010.946383 37982 517 d7.denied.test
+1797936010.946815 37998 137 -
+1797936010.977134 37998 380 d8.denied.test
+1797936010.978146 38004 517 example.com
+1797936010.978322 38004 517 d9.denied.test example.com
+-- ref
+1797936011.103718 37648 517 example.com
+1797936011.105014 37652 1518 example.com
+1797936011.136422 37656 517 example.com
+1797936011.174016 37670 517 example.com
+1797936011.174258 37670 517 d9.denied.test example.com
+-- ref, past the service
+-- sentry
+1797936029.622809 53568 517 example.com
+1797936029.623841 53578 1518 example.com
+1797936043.206234 52564 517 example.com
+
+== 10:40:44 d) five open connections, a new one every 100 ms, and a restart after 3 s
+sentry programs attached: 0
+ref: reference
+{"arm":"ref","try":"1","did":"reference","out":{"open":["cut after 3022 ms: ConnectionReset","cut after 3022 ms: ConnectionReset","cut after 3022 ms: ConnectionReset","cut after 3022 ms: ConnectionReset","cut after 3021 ms: ConnectionReset"],"new":{"good":102,"failed":7,"longest_without_ms":1856},"new_address_known":{"good":103,"failed":16,"longest_without_ms":1708}}}
+held: {"policy_id":1,"flags":31,"ingress_chain":["sentry_ingress#270","at_the_machine#194"]}
+sentry: both
+{"arm":"sentry","try":"1","did":"both","out":{"open":["open, slowest reply 1 ms","open, slowest reply 1 ms","open, slowest reply 1 ms","open, slowest reply 1 ms","open, slowest reply 1 ms"],"new":{"good":95,"failed":3,"longest_without_ms":2502},"new_address_known":{"good":119,"failed":0,"longest_without_ms":102}}}
+sentry programs attached: 0
+ref: reference
+{"arm":"ref","try":"2","did":"reference","out":{"open":["cut after 3019 ms: UnexpectedEof","cut after 3019 ms: UnexpectedEof","cut after 3019 ms: UnexpectedEof","cut after 3019 ms: UnexpectedEof","cut after 3019 ms: UnexpectedEof"],"new":{"good":90,"failed":9,"longest_without_ms":3028},"new_address_known":{"good":96,"failed":23,"longest_without_ms":2411}}}
+held: {"policy_id":1,"flags":31,"ingress_chain":["sentry_ingress#276","at_the_machine#194"]}
+sentry: both
+{"arm":"sentry","try":"2","did":"both","out":{"open":["open, slowest reply 0 ms","open, slowest reply 0 ms","open, slowest reply 0 ms","open, slowest reply 0 ms","open, slowest reply 0 ms"],"new":{"good":85,"failed":3,"longest_without_ms":3549},"new_address_known":{"good":119,"failed":0,"longest_without_ms":101}}}
+sentry programs attached: 0
+ref: reference
+{"arm":"ref","try":"3","did":"reference","out":{"open":["cut after 3019 ms: UnexpectedEof","cut after 3019 ms: UnexpectedEof","cut after 3019 ms: UnexpectedEof","cut after 3019 ms: UnexpectedEof","cut after 3019 ms: UnexpectedEof"],"new":{"good":65,"failed":14,"longest_without_ms":5604},"new_address_known":{"good":70,"failed":49,"longest_without_ms":5023}}}
+held: {"policy_id":1,"flags":31,"ingress_chain":["sentry_ingress#282","at_the_machine#194"]}
+sentry: both
+{"arm":"sentry","try":"3","did":"both","out":{"open":["open, slowest reply 1 ms","open, slowest reply 1 ms","open, slowest reply 1 ms","open, slowest reply 1 ms","open, slowest reply 1 ms"],"new":{"good":72,"failed":5,"longest_without_ms":4784},"new_address_known":{"good":119,"failed":0,"longest_without_ms":101}}}
+sentry programs attached: 0
+plain: sudo systemctl restart virtax-worker
+{"arm":"plain","try":"1","did":"sudo systemctl restart virtax-worker","out":{"open":["open, slowest reply 2 ms","open, slowest reply 4 ms","open, slowest reply 1 ms","open, slowest reply 3 ms","open, slowest reply 1 ms"],"new":{"good":102,"failed":7,"longest_without_ms":1814},"new_address_known":{"good":119,"failed":0,"longest_without_ms":109}}}
+Terminated                 sudo ip netns exec out "$@"
+Terminated                 sudo ip netns exec out "$@"
+Terminated                 sudo ip netns exec out "$@"
+
+samples: 108

@@ -1,0 +1,8 @@
+$ (for i in 1 2 3 4; do vx machine create ${D[i]} --point $P --name f$i --net eth0=$NET --wait &>/de
+v/null & done; wait)
+$
+
+
+
+
+

@@ -1,0 +1,58 @@
+up 0 minutes
+active
+inactive
+active
+active
+OK    mode: enforce
+OK    gate: on
+OK    links: both programs on each of 1 TAPs
+OK    order: sentry runs before virtax
+OK    machines: every TAP belongs to a known machine
+OK    lineage: it is known of each machine whose budget it spends
+OK    maps: the kernel has what sentryd wants
+OK    exit_gate: on every way out
+OK    node: enforcing, no switch is off
+OK    control_api: machines and events come in
+OK    enforcement: nothing is owed to virtax
+OK    dropped_for_no_machine: frames: unstamped 5343
+OK    armed_without_tap: none
+WATCH mch_c14923a64cd4890b2fb6/eth0 10.64.0.2 if=8: no policy: only watched
+doctor: 13 ok, 1 without a policy, 0 failed
+table ip virtax-single-node {
+	chain out {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s2" ip saddr 10.255.255.248/29 meta l4proto { tcp, udp } masquerade to :32768-65535
+		oifname "enp0s2" ip saddr 10.255.255.248/29 masquerade
+	}
+}
+table ip virtax-net {
+	set nets {
+		type ipv4_addr
+		elements = { 10.64.0.2 }
+	}
+
+	chain out {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s2" ip saddr @nets meta l4proto { tcp, udp } masquerade to :32768-65535
+		oifname "enp0s2" ip saddr @nets masquerade
+	}
+}
+net.ipv4.ip_forward = 1
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.virtax-net0.rp_filter = 2
+default via 10.0.2.2 dev enp0s2 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s2 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s2 proto dhcp scope link src 10.0.2.15 metric 100 
+10.0.2.3 dev enp0s2 proto dhcp scope link src 10.0.2.15 metric 100 
+10.64.0.2 dev virtax-net0 proto 157 scope link src 10.255.255.249 
+10.255.255.248/29 dev vx-ing proto kernel scope link src 10.255.255.249 
+[    6.779884] virtax-dev systemd[1]: Started probe2.service - probe.
+[    8.400179] virtax-dev systemd[1]: Starting virtax-worker.service - Virtax worker node...
+[    8.496167] virtax-dev systemd[1]: Started virtax-worker.service - Virtax worker node.
+[    8.504663] virtax-dev systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+[    9.972091] virtax-dev systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+[   12.978202] virtax-dev sentryd[1769]: 2026-12-25T19:56:46.462888Z  INFO sentryd::links: exit gate attached ifindex=6 program="sentry_gate_tun" at="gate-tunnel"
+[   12.988576] virtax-dev sentryd[1769]: 2026-12-25T19:56:46.472901Z  INFO sentryd::links: exit gate attached ifindex=7 program="sentry_gate_in" at="gate-in"
+[   12.995294] virtax-dev sentryd[1769]: 2026-12-25T19:56:46.479981Z  INFO sentryd::links: exit gate attached ifindex=2 program="sentry_gate_in" at="gate-ingress"
+[   13.007177] virtax-dev sentryd[1769]: 2026-12-25T19:56:46.491872Z  INFO sentryd::links: exit gate attached ifindex=6 program="sentry_gate_out" at="gate-out"
+[   13.007261] virtax-dev sentryd[1769]: 2026-12-25T19:56:46.491972Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=0 known=0

@@ -1,0 +1,37 @@
+object gate-f6eba8a
+kernel 7.0.0-48-generic
+seed 1  step 1  1 rigs  10 s
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+whole                   41       0         0        0      41       0       0      341       0           0       0
+split                16038       0         0        0   16038       0       0   160380       0           0       0
+retry                 1513       8         0        0    1497       0       0    19549       0           0       0
+retry-large             96       0         0        0      96       0      60     1816       0           0       0
+far-acks               384      48         0        0       4       0       0    54684       0           0       0
+same-ports             128      96         0        0      48       0       0     9712       0           0       0
+all                  18200     152         0        0   17724       0      60   246482       0           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame (not measured in this run).
+oracle: cases where rustls read a name the oracle did not.
+
+xdp:
+
+tc:
+tw-tap(2) tcx/ingress from_guest prog_id 143 link_id 69 
+tw-tap(2) tcx/egress from_server prog_id 144 link_id 70 
+
+flow_dissector:
+
+netfilter:
+
+filter protocol all pref 49152 matchall chain 0 
+filter protocol all pref 49152 matchall chain 0 handle 0x1 
+  not_in_hw (rule hit 416172)
+	action order 1: mirred (Egress Redirect to device tw-up) stolen
+	index 1 ref 1 bind 1 installed 9 sec firstused 9 sec
+	Action statistics:
+	Sent 46933125 bytes 420211 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+

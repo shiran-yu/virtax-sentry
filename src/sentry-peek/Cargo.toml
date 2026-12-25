@@ -1,0 +1,10 @@
+[package]
+name = "sentry-peek"
+version = "0.1.0"
+edition = "2024"
+# offsets/offsets.c is GPL-2.0-only like the headers it reads; it makes the table and is no part of the program.
+license = "Apache-2.0 AND GPL-2.0-only"
+description = "Reads which process of a virtax guest owns a connection, from the host, with nothing running in the guest"
+
+[dependencies]
+libc = "0.2"

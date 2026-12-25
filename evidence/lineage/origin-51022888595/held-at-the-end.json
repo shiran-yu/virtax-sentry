@@ -1,0 +1,75 @@
+{
+  "mch_39026f5fd934d4ce2baf": {
+    "regions": [
+      {
+        "name": "region-53",
+        "at": 0,
+        "size": 536870912,
+        "under": [
+          "mch_39026f5fd934d4ce2baf.18f389cbb64b898f",
+          "mch_39026f5fd934d4ce2baf.18f389cbb1b00c42",
+          "mch_39026f5fd934d4ce2baf.18f389cc0faae2c4",
+          "mch_39026f5fd934d4ce2baf.18f389cc54277969",
+          "mch_39026f5fd934d4ce2baf.18f389cc95545bff",
+          "mch_39026f5fd934d4ce2baf.18f389ccdaa281e3"
+        ],
+        "own": "mch_39026f5fd934d4ce2baf.18f389cd1ecaeff5"
+      }
+    ],
+    "taps": [
+      "virtax-x51c51e3"
+    ],
+    "volumes": [
+      "dsk_eef90e4db66b931a7fa3"
+    ],
+    "left": [],
+    "served": [
+      "dsk_eef90e4db66b931a7fa3"
+    ],
+    "let_go": []
+  },
+  "mch_4195dd3937b913cc8a34": {
+    "regions": [
+      {
+        "name": "region-3",
+        "at": 0,
+        "size": 536870912,
+        "under": [],
+        "own": "mch_4195dd3937b913cc8a34.18f389bb71dca879"
+      }
+    ],
+    "taps": [
+      "virtax-x7da08b8"
+    ],
+    "volumes": [
+      "dsk_ce76dbf7b8764a2c98e9"
+    ],
+    "left": [],
+    "served": [
+      "dsk_ce76dbf7b8764a2c98e9"
+    ],
+    "let_go": []
+  },
+  "mch_ae684e32a65858ab6a0a": {
+    "regions": [
+      {
+        "name": "region-2",
+        "at": 0,
+        "size": 536870912,
+        "under": [],
+        "own": "mch_ae684e32a65858ab6a0a.18f389bae255193e"
+      }
+    ],
+    "taps": [
+      "virtax-x0b960dc"
+    ],
+    "volumes": [
+      "dsk_9b176a44834a48de052f"
+    ],
+    "left": [],
+    "served": [
+      "dsk_9b176a44834a48de052f"
+    ],
+    "let_go": []
+  }
+}

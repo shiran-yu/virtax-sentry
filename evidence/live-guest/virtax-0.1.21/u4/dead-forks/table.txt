@@ -1,0 +1,2 @@
+{"taps": 6, "new_taps": 5, "sent": 9979, "forbidden_sent": 9979, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 7674}, "sent_of": {"answer": 1427, "udp": 1425, "syn": 1424, "icmp": 1424, "unasked": 1428, "granted-udp": 1426, "peer": 1425}, "passed_of": {}, "sent_by": {"200": {"unasked": 1004, "granted-udp": 1002, "peer": 1001, "answer": 1002, "udp": 1001, "syn": 1000, "icmp": 1000}, "202": {"answer": 425, "udp": 424, "syn": 424, "icmp": 424, "unasked": 424, "granted-udp": 424, "peer": 424}}, "passed_by": {}}
+packets the captures missed: 0

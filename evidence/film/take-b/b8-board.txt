@@ -1,0 +1,13 @@
+ NEW BUILD 4314cce   what got out, counted at our server                                         
+
+          sentry   on its way out    counted at our server
+machine   policy   packets sent      at the denied host   names the server read
+caged     yes      8,949             0                    store.example 79
+
+new       yes      7,387             0                    store.example 42
+
+open      NO       11,612            8,570                store.example 227, drop.example 1
+
+sentryd, the guard's process: running
+
+denied host: 198.51.100.2, which the policy does not name

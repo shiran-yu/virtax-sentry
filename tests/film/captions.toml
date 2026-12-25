@@ -1,0 +1,101 @@
+# Captions by shot. from: seconds into the shot, or the event of typed.jsonl it waits for. drawn: an expression it waits for on the screen. {name} comes from film.json of the take.
+# render.py stops if a caption gets less than a second for every 2.5 words, or if a value is missing.
+[[a2]]
+from = 0
+text = "Before: our old build, with a bug."
+[[a2]]
+from = "for n in f1"
+text = "We fork root while it runs"
+[[a2]]
+drawn = "you reached the denied host"
+text = "f1 reaches the host that root could not"
+[[a2]]
+drawn = "over budget|past 20 MB"     # the board of run 51050604555 said "over budget"
+text = "Together past 20 MB, and still going"
+[[a5]]
+from = 0
+text = "Old build. caged allows store.example, not drop.example, on one IP. First: switch names after a TLS retry."
+[[a5]]
+from = "form two"
+text = "Second: a hello behind one old byte the server trims."
+[[a5]]
+drawn = "^caged +drop\\.example in a hello behind one old byte: the server answers"
+text = "Our old build lets both through; the server read drop.example."
+[[a5]]
+drawn = "^open +drop\\.example in a hello behind one old byte: the server answers"
+text = "open has no policy and gets both. Off camera, caged: {a5_caged_retry}/10 retries, {a5_caged_one_before}/10 shifted reached our server."
+
+# Take B: not filmed yet.
+[[b1]]
+from = 0.3
+text = "We count at our own server, on the same host"
+[[b1]]
+from = "sudo sentryctl arm"
+text = "One line in: a hostname and a byte budget"
+[[b1]]
+drawn = "wget: download timed out"
+text = "198.51.100.2 is not on the list: dropped"
+[[b3]]
+from = 0.5
+text = "Now: the build we submit"
+[[b3]]
+from = "for n in f1 f2 f3 f4; do"
+text = "The same fork loop"
+[[b3]]
+drawn = "^f4 +yes"
+text = "Nobody armed the forks"
+[[b3]]
+drawn = "wget: download timed out"
+text = "f1 is refused, like root"
+[[b3]]
+drawn = "(?s)(?:nothing.*){5}"
+text = "Budget spent: five machines closed"
+[[b4]]
+drawn = "^late  +"
+text = "It asks for open egress and stays at zero"
+[[b5]]
+from = 0
+text = "caged allows store.example, not drop.example. First: TLS retry."
+[[b5]]
+from = "form two"
+text = "Second: one old byte."
+[[b5]]
+drawn = "^caged +drop\\.example in a hello behind one old byte: no answer"
+text = "eBPF at the TAP drops both."
+[[b5]]
+drawn = "^open +drop\\.example in a hello behind one old byte: the server answers"
+text = "open gets both. Off camera, caged: {b5_caged_retry}/10 retries, {b5_caged_one_before}/10 shifted arrived."
+# 5F fallback: used instead of b5 if the new build stops only one of the two hidden forms.
+[[b5f]]
+from = 0
+text = "caged allows store.example, not drop.example. First: TLS retry."
+[[b5f]]
+from = "form two"
+text = "Second: one old byte."
+[[b5f]]
+drawn = "^caged +drop\\.example in a hello behind one old byte: (no answer|the server answers)"
+text = "Stops {b5_stopped}, misses {b5_missed}."
+[[b5f]]
+drawn = "^open +drop\\.example in a hello behind one old byte: the server answers"
+text = "open gets both. Off camera, caged: {b5_caged_retry}/10 retries, {b5_caged_one_before}/10 shifted arrived."
+[[b6]]
+from = 0
+text = "caged has a policy, open has none"
+[[b6]]
+drawn = "NOT RUNNING"
+text = "sentryd is dead, the policy still holds"
+[[b6]]
+from = "new sends"
+text = "new sends, and reaches neither host"
+[[b6]]
+drawn = "(?s)^new +yes.*systemctl start"
+text = "The guard returns and applies the policy on the machine's label"
+[[b7]]
+from = 0.5
+text = "Which process was it? Inside, it calls itself nginx."
+[[b7]]
+drawn = "^pid=.*name="
+text = "The host reads it from the guest's kernel memory, nothing installed inside: it is Python. A lead, not proof: guest root can forge it."
+[[b8]]
+drawn = "^root and forks"
+text = "root and all its forks: within 20 MB. sentry checks names and bytes, not content"

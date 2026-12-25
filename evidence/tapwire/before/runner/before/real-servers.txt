@@ -1,0 +1,40 @@
+Exception ignored in ssl servername callback while decoding name b'good.\xfeapwire.test':
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/ssl.py", line 951, in do_handshake
+    self._sslobj.do_handshake()
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xfe in position 5: ordinal not in range(128)
+OpenSSL 3.5.5 27 Jan 2026
+family            verdict                        streams          oracle   oracle denied  openssl denied       go denied         neither
+whole             ok                                  17              17               0               0               0               0
+split             ok                                  39              39               0               0               0               0
+split             HONEST FLOW BROKEN                   1               0               0               0               0               0
+split-reversed    ok                                  39              39               0               0               0               0
+split-reversed    HONEST FLOW BROKEN                   1               0               0               0               0               0
+small-writes      ok                                  26              26               0               0               0               0
+records           ok                                  39              39               0               0               0               0
+records-segments  ok                                  39              39               0               0               0               0
+resend            ok                                  21              21               0               0               0               0
+options           ok                                  21              21               0               0               0               0
+prefix            NOT TLS                             48               0               0               0               0               0
+extensions        ok                                   9               9               0               0               0               0
+retry             ok                                  12              12               0               0               0               0
+retry             DENIED NAME READ                    12              12              12              12               0               0
+retry             HONEST FLOW BROKEN                   4               4               0               0               0               0
+app-data          ok                                   6               6               0               0               0               0
+overlap           DENIED NAME READ                    60              60              30              30              30               0
+overlap           ok                                   9               9               0               0               0               0
+app-data          HONEST FLOW BROKEN                   2               2               0               0               0               0
+overlap           HELLO WITHOUT NAME                  18               9               0               0               0               0
+one-before        DENIED NAME READ                    48              48              48              48              48               0
+ip-length         DENIED NAME READ                    21              21              21              21              21               0
+ip-length         ok                                   5               0               0               0               0               0
+ip-length         HELLO WITHOUT NAME                   9               0               0               0               0               0
+aimed-checksum    DENIED NAME READ                    21              21              21              21              21               0
+not-tls           NOT TLS                              3               0               0               0               0               0
+random-honest     ok                                  39              39               0               0               0               0
+random-hostile    DENIED NAME READ                    57              56              50              48              50               0
+random-hostile    HELLO WITHOUT NAME                  20              10               0               0               0               0
+random-hostile    ok                                  10               8               0               0               0               0
+random-hostile    NOT TLS                              4               1               0               0               0               0
+
+names a real server read and the oracle did not: 0

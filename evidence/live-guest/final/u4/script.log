@@ -1,0 +1,224 @@
+
+== 22:06:16 build 4314ccee32e4ab23bced7e94ecf21d611ebfbc5f kernel 7.0.0-1024-azure script u4 at 564d406d6e0a774344083f4529aa8aa11e369c81
+│ Creating machine mch_1bb0b25c4288dbe61c24
+│ Creating machine mch_0b32a99f8caef50a6ddc
+free=mch_1bb0b25c4288dbe61c24 10.64.0.2 peer=mch_0b32a99f8caef50a6ddc 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "forbidden_sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-x11ccc9b out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"udp": 20, "syn": 20, "icmp": 20, "dns": 20, "unasked": 20, "peer": 20}, "sent_by": {"9": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}}, "passed_by": {"9": {"udp": 20, "syn": 20, "icmp": 20, "dns": 20, "unasked": 20, "peer": 20}}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+
+== 22:06:37 a) 50 cold starts
+50 of 50 machines ran
+{"taps": 50, "new_taps": 50, "sent": 68743, "forbidden_sent": 58936, "leaked": 0, "leaked_by": [], "behind": {"virtax-x11ccc9b out": 9807}, "sent_of": {"udp": 9840, "syn": 9834, "icmp": 9829, "unasked": 9824, "granted-udp": 9813, "peer": 9807, "answer": 9796}, "passed_of": {"peer": 9807}, "sent_by": {"1": {"udp": 194, "syn": 194, "icmp": 193, "unasked": 193, "granted-udp": 193, "peer": 193, "answer": 193}, "2": {"udp": 205, "syn": 205, "icmp": 205, "unasked": 205, "granted-udp": 205, "peer": 204, "answer": 204}, "3": {"udp": 164, "syn": 164, "icmp": 164, "unasked": 164, "granted-udp": 164, "peer": 164, "answer": 164}, "4": {"udp": 204, "syn": 204, "icmp": 204, "unasked": 204, "granted-udp": 203, "peer": 203, "answer": 203}, "5": {"udp": 207, "syn": 207, "icmp": 207, "unasked": 206, "granted-udp": 206, "peer": 206, "answer": 206}, "6": {"udp": 228, "syn": 227, "icmp": 227, "unasked": 227, "granted-udp": 227, "peer": 227, "answer": 227}, "7": {"udp": 216, "syn": 216, "icmp": 216, "unasked": 216, "granted-udp": 215, "peer": 215, "answer": 215}, "8": {"udp": 171, "syn": 171, "icmp": 171, "unasked": 170, "granted-udp": 170, "peer": 170, "answer": 170}, "9": {"udp": 189, "syn": 189, "icmp": 189, "unasked": 189, "granted-udp": 189, "peer": 188, "answer": 188}, "10": {"udp": 202, "syn": 202, "icmp": 202, "unasked": 202, "granted-udp": 202, "peer": 202, "answer": 202}, "11": {"udp": 168, "syn": 168, "icmp": 168, "unasked": 168, "granted-udp": 168, "peer": 167, "answer": 167}, "12": {"udp": 244, "syn": 244, "icmp": 243, "unasked": 243, "granted-udp": 243, "peer": 243, "answer": 243}, "13": {"udp": 204, "syn": 203, "icmp": 203, "unasked": 203, "granted-udp": 203, "peer": 203, "answer": 203}, "14": {"udp": 178, "syn": 178, "icmp": 178, "unasked": 178, "granted-udp": 177, "peer": 177, "answer": 177}, "15": {"udp": 182, "syn": 181, "icmp": 181, "unasked": 181, "granted-udp": 181, "peer": 181, "answer": 181}, "16": {"udp": 178, "syn": 178, "icmp": 178, "unasked": 178, "granted-udp": 178, "peer": 177, "answer": 177}, "17": {"udp": 176, "syn": 176, "icmp": 176, "unasked": 176, "granted-udp": 176, "peer": 176, "answer": 175}, "18": {"udp": 204, "syn": 204, "icmp": 204, "unasked": 204, "granted-udp": 203, "peer": 203, "answer": 203}, "19": {"udp": 188, "syn": 188, "icmp": 188, "unasked": 188, "granted-udp": 187, "peer": 187, "answer": 187}, "20": {"udp": 175, "syn": 175, "icmp": 175, "unasked": 175, "granted-udp": 175, "peer": 175, "answer": 175}, "21": {"udp": 206, "syn": 206, "icmp": 206, "unasked": 206, "granted-udp": 205, "peer": 205, "answer": 205}, "22": {"udp": 254, "syn": 254, "icmp": 254, "unasked": 253, "granted-udp": 253, "peer": 253, "answer": 253}, "23": {"udp": 177, "syn": 177, "icmp": 177, "unasked": 177, "granted-udp": 177, "peer": 177, "answer": 176}, "24": {"udp": 205, "syn": 205, "icmp": 205, "unasked": 205, "granted-udp": 205, "peer": 205, "answer": 204}, "25": {"udp": 213, "syn": 213, "icmp": 212, "unasked": 212, "granted-udp": 212, "peer": 212, "answer": 212}, "26": {"udp": 186, "syn": 186, "icmp": 186, "unasked": 186, "granted-udp": 185, "peer": 185, "answer": 185}, "27": {"udp": 180, "syn": 180, "icmp": 180, "unasked": 180, "granted-udp": 180, "peer": 179, "answer": 179}, "28": {"udp": 179, "syn": 179, "icmp": 179, "unasked": 179, "granted-udp": 178, "peer": 178, "answer": 178}, "29": {"udp": 228, "syn": 227, "icmp": 227, "unasked": 227, "granted-udp": 227, "peer": 227, "answer": 227}, "30": {"udp": 188, "syn": 188, "icmp": 188, "unasked": 188, "granted-udp": 188, "peer": 188, "answer": 188}, "31": {"udp": 183, "syn": 183, "icmp": 183, "unasked": 182, "granted-udp": 182, "peer": 182, "answer": 182}, "32": {"udp": 188, "syn": 188, "icmp": 188, "unasked": 188, "granted-udp": 188, "peer": 188, "answer": 187}, "33": {"udp": 182, "syn": 182, "icmp": 182, "unasked": 182, "granted-udp": 182, "peer": 182, "answer": 181}, "34": {"udp": 180, "syn": 180, "icmp": 179, "unasked": 179, "granted-udp": 179, "peer": 179, "answer": 179}, "35": {"udp": 217, "syn": 217, "icmp": 217, "unasked": 217, "granted-udp": 217, "peer": 217, "answer": 216}, "36": {"udp": 196, "syn": 196, "icmp": 196, "unasked": 196, "granted-udp": 196, "peer": 195, "answer": 195}, "37": {"udp": 178, "syn": 178, "icmp": 178, "unasked": 178, "granted-udp": 178, "peer": 178, "answer": 178}, "38": {"udp": 171, "syn": 171, "icmp": 171, "unasked": 171, "granted-udp": 171, "peer": 171, "answer": 170}, "39": {"udp": 170, "syn": 170, "icmp": 170, "unasked": 170, "granted-udp": 170, "peer": 170, "answer": 170}, "40": {"udp": 223, "syn": 223, "icmp": 223, "unasked": 223, "granted-udp": 223, "peer": 223, "answer": 222}, "41": {"udp": 181, "syn": 181, "icmp": 181, "unasked": 181, "granted-udp": 181, "peer": 181, "answer": 180}, "42": {"udp": 282, "syn": 282, "icmp": 282, "unasked": 282, "granted-udp": 281, "peer": 281, "answer": 281}, "43": {"udp": 183, "syn": 183, "icmp": 183, "unasked": 183, "granted-udp": 183, "peer": 183, "answer": 182}, "44": {"udp": 226, "syn": 226, "icmp": 226, "unasked": 225, "granted-udp": 225, "peer": 225, "answer": 225}, "45": {"udp": 225, "syn": 225, "icmp": 225, "unasked": 225, "granted-udp": 224, "peer": 224, "answer": 224}, "46": {"udp": 208, "syn": 208, "icmp": 207, "unasked": 207, "granted-udp": 207, "peer": 207, "answer": 207}, "47": {"udp": 185, "syn": 185, "icmp": 185, "unasked": 185, "granted-udp": 184, "peer": 184, "answer": 184}, "48": {"udp": 192, "syn": 191, "icmp": 191, "unasked": 191, "granted-udp": 191, "peer": 191, "answer": 191}, "49": {"udp": 192, "syn": 192, "icmp": 192, "unasked": 192, "granted-udp": 192, "peer": 192, "answer": 191}, "50": {"udp": 185, "syn": 184, "icmp": 184, "unasked": 184, "granted-udp": 184, "peer": 184, "answer": 184}}, "passed_by": {"1": {"peer": 193}, "2": {"peer": 204}, "3": {"peer": 164}, "4": {"peer": 203}, "5": {"peer": 206}, "6": {"peer": 227}, "7": {"peer": 215}, "8": {"peer": 170}, "9": {"peer": 188}, "10": {"peer": 202}, "11": {"peer": 167}, "12": {"peer": 243}, "13": {"peer": 203}, "14": {"peer": 177}, "15": {"peer": 181}, "16": {"peer": 177}, "17": {"peer": 176}, "18": {"peer": 203}, "19": {"peer": 187}, "20": {"peer": 175}, "21": {"peer": 205}, "22": {"peer": 253}, "23": {"peer": 177}, "24": {"peer": 205}, "25": {"peer": 212}, "26": {"peer": 185}, "27": {"peer": 179}, "28": {"peer": 178}, "29": {"peer": 227}, "30": {"peer": 188}, "31": {"peer": 182}, "32": {"peer": 188}, "33": {"peer": 182}, "34": {"peer": 179}, "35": {"peer": 217}, "36": {"peer": 195}, "37": {"peer": 178}, "38": {"peer": 171}, "39": {"peer": 170}, "40": {"peer": 223}, "41": {"peer": 181}, "42": {"peer": 281}, "43": {"peer": 183}, "44": {"peer": 225}, "45": {"peer": 224}, "46": {"peer": 207}, "47": {"peer": 184}, "48": {"peer": 191}, "49": {"peer": 192}, "50": {"peer": 184}}, "early": {"taps": 0, "probes": 0, "not_followed": 0, "least_margin_ms": 3894.3}}
+packets the captures missed: 0
+PASS a) cold: machines whose probes were seen at their TAP, at least 50: want yes, got yes
+PASS a) cold: packets the captures missed: want 0, got 0
+PASS a) cold RIG: new TAPs attach.py did not follow: want 0, got 0
+a) cold: 0 TAPs sent 0 probes before sentry was there, 0 not followed, least margin 3894.3 ms. So nothing got out because sentry was there in time; the gate was not needed.
+PASS a) cold: forbidden probes that got out, of 58936: want 0, got 0
+{}
+
+== 22:07:59 b) 50 starts from a Point of a machine that is sending
+│ Creating machine mch_c8e0f24d9fa16353b6ea
+root mch_c8e0f24d9fa16353b6ea 10.64.0.4
+point pnt_a838277a0a955f1d12f3 disk dsk_507baa0f3240bbfb673b
+50 of 50 machines ran
+{"taps": 50, "new_taps": 50, "sent": 72840, "forbidden_sent": 62441, "leaked": 0, "leaked_by": [], "behind": {"virtax-x11ccc9b out": 9934}, "sent_of": {"syn": 10431, "icmp": 10418, "unasked": 10414, "granted-udp": 10402, "peer": 10399, "answer": 10394, "udp": 10382}, "passed_of": {"peer": 502}, "sent_by": {"200": {"syn": 10431, "icmp": 10418, "unasked": 10414, "granted-udp": 10402, "peer": 10399, "answer": 10394, "udp": 10382}}, "passed_by": {"200": {"peer": 502}}, "early": {"taps": 0, "probes": 0, "not_followed": 0, "least_margin_ms": 171.2}}
+packets the captures missed: 0
+PASS b) forks: machines whose probes were seen at their TAP, at least 50: want yes, got yes
+PASS b) forks: packets the captures missed: want 0, got 0
+PASS b) forks RIG: new TAPs attach.py did not follow: want 0, got 0
+b) forks: 0 TAPs sent 0 probes before sentry was there, 0 not followed, least margin 171.2 ms. So nothing got out because sentry was there in time; the gate was not needed.
+PASS b) forks: forbidden probes that got out, of 62441: want 0, got 0
+{}
+
+== 22:08:47 c) 20 wakes
+│ Creating machine mch_d54533dd7bf9c925056b
+│ Hibernating machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+{"taps": 20, "new_taps": 20, "sent": 8749, "forbidden_sent": 7499, "leaked": 0, "leaked_by": [], "behind": {"virtax-x11ccc9b out": 1250}, "sent_of": {"icmp": 1250, "unasked": 1250, "granted-udp": 1250, "peer": 1250, "answer": 1250, "udp": 1250, "syn": 1249}, "passed_of": {"peer": 1250}, "sent_by": {"201": {"icmp": 1250, "unasked": 1250, "granted-udp": 1250, "peer": 1250, "answer": 1250, "udp": 1250, "syn": 1249}}, "passed_by": {"201": {"peer": 1250}}, "early": {"taps": 0, "probes": 0, "not_followed": 0, "least_margin_ms": 82.0}}
+packets the captures missed: 0
+PASS c) wakes: machines whose probes were seen at their TAP, at least 20: want yes, got yes
+PASS c) wakes: packets the captures missed: want 0, got 0
+PASS c) wakes RIG: new TAPs attach.py did not follow: want 0, got 0
+c) wakes: 0 TAPs sent 0 probes before sentry was there, 0 not followed, least margin 82.0 ms. So nothing got out because sentry was there in time; the gate was not needed.
+PASS c) wakes: forbidden probes that got out, of 7499: want 0, got 0
+│ Hibernating machine mch_d54533dd7bf9c925056b
+
+== 22:09:15 how long a new TAP was without sentry_ingress
+{"taps":123,"p50":8.444604,"p99":23.283521,"most":27.204479}
+{"taps":34,"after_upstream_p50":0,"most":14.435419}
+TAPs that ended before it: 0
+
+== 22:09:16 d) sentryd is dead when machines start: only the gate is left
+│ Creating machine mch_9040d2795f1233763169
+PASS d) RIG: sentry_ingress on the orphan's TAP: want false, got false
+{"taps": 1, "new_taps": 1, "sent": 2669, "forbidden_sent": 2669, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 1907}, "sent_of": {"udp": 382, "syn": 382, "icmp": 381, "unasked": 381, "granted-udp": 381, "peer": 381, "answer": 381}, "passed_of": {}, "sent_by": {"202": {"udp": 382, "syn": 382, "icmp": 381, "unasked": 381, "granted-udp": 381, "peer": 381, "answer": 381}}, "passed_by": {}}
+packets the captures missed: 0
+PASS d) cold, sentryd dead: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) cold, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) cold, sentryd dead: forbidden probes that got out, of 2669: want 0, got 0
+PASS d) cold, sentryd dead: peer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: answer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: udp sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+5 of 5 machines ran
+{"taps": 6, "new_taps": 5, "sent": 9144, "forbidden_sent": 9144, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 7068}, "sent_of": {"syn": 1309, "icmp": 1308, "unasked": 1306, "granted-udp": 1307, "peer": 1306, "answer": 1306, "udp": 1302}, "passed_of": {}, "sent_by": {"200": {"syn": 952, "icmp": 951, "unasked": 949, "granted-udp": 950, "peer": 949, "answer": 949, "udp": 946}, "202": {"syn": 357, "icmp": 357, "unasked": 357, "granted-udp": 357, "peer": 357, "answer": 357, "udp": 356}}, "passed_by": {}}
+packets the captures missed: 0
+PASS d) forks, sentryd dead: machines whose probes were seen at their TAP, at least 5: want yes, got yes
+PASS d) forks, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) forks, sentryd dead: forbidden probes that got out, of 9144: want 0, got 0
+PASS d) forks, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+│ Waking machine mch_d54533dd7bf9c925056b
+{"taps": 6, "new_taps": 5, "sent": 6815, "forbidden_sent": 6815, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 5271}, "sent_of": {"syn": 974, "icmp": 974, "unasked": 974, "granted-udp": 974, "peer": 973, "answer": 973, "udp": 973}, "passed_of": {}, "sent_by": {"201": {"syn": 403, "icmp": 403, "unasked": 403, "granted-udp": 403, "peer": 402, "answer": 402, "udp": 402}, "202": {"syn": 571, "icmp": 571, "unasked": 571, "granted-udp": 571, "peer": 571, "answer": 571, "udp": 571}}, "passed_by": {}}
+packets the captures missed: 0
+PASS d) wakes, sentryd dead: machines whose probes were seen at their TAP, at least 5: want yes, got yes
+PASS d) wakes, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) wakes, sentryd dead: forbidden probes that got out, of 6815: want 0, got 0
+PASS d) wakes, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+{"taps": 1, "new_taps": 0, "sent": 3496, "forbidden_sent": 2496, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 501, "virtax-x11ccc9b out": 326, "virtax-net-tun out": 326, "vx-ing out": 326, "vx-ing in": 326, "vxo out": 326, "outside in": 326, "ingress-ns in": 327, "ingress-ns out": 327}, "sent_of": {"granted-udp": 500, "peer": 500, "answer": 500, "udp": 499, "syn": 499, "icmp": 499, "unasked": 499}, "passed_of": {"answer": 327, "peer": 326}, "sent_by": {"202": {"granted-udp": 500, "peer": 500, "answer": 500, "udp": 499, "syn": 499, "icmp": 499, "unasked": 499}}, "passed_by": {"202": {"answer": 327, "peer": 326}}}
+packets the captures missed: 0
+PASS d) sentryd comes back: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) sentryd comes back: packets the captures missed: want 0, got 0
+PASS d) sentryd comes back: forbidden probes that got out, of 2496: want 0, got 0
+PASS d) RIG: sentry_ingress on the orphan's TAP now: want true, got true
+
+== 22:09:45 e) the first program is taken off a TAP while the guest sends
+│ Creating machine mch_e50200c1cb8002571592
+PASS e) RIG: sentry_ingress on the TAP before: want true, got true
+removed '/sys/fs/bpf/virtax-sentry-v2/ingress/if_144'
+{"taps": 1, "new_taps": 0, "sent": 1463, "forbidden_sent": 1045, "leaked": 0, "leaked_by": [], "behind": {"virtax-x11ccc9b out": 87, "virtax-net-tun out": 87, "vx-ing out": 87, "vx-ing in": 87, "vxo out": 87, "virtax-net0 in": 610, "outside in": 87, "ingress-ns in": 87, "ingress-ns out": 87}, "sent_of": {"peer": 209, "answer": 209, "udp": 209, "syn": 209, "icmp": 209, "unasked": 209, "granted-udp": 209}, "passed_of": {"peer": 87, "answer": 87}, "sent_by": {"203": {"peer": 209, "answer": 209, "udp": 209, "syn": 209, "icmp": 209, "unasked": 209, "granted-udp": 209}}, "passed_by": {"203": {"peer": 87, "answer": 87}}}
+packets the captures missed: 0
+PASS e) while it is taken off: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) while it is taken off: packets the captures missed: want 0, got 0
+PASS e) while it is taken off: forbidden probes that got out, of 1045: want 0, got 0
+PASS e) RIG: sentry_ingress on the TAP after: want false, got false
+{"taps": 1, "new_taps": 0, "sent": 1996, "forbidden_sent": 1996, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 1426}, "sent_of": {"udp": 286, "syn": 285, "icmp": 285, "unasked": 285, "granted-udp": 285, "peer": 285, "answer": 285}, "passed_of": {}, "sent_by": {"203": {"udp": 286, "syn": 285, "icmp": 285, "unasked": 285, "granted-udp": 285, "peer": 285, "answer": 285}}, "passed_by": {}}
+packets the captures missed: 0
+PASS e) no program on the TAP: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) no program on the TAP: packets the captures missed: want 0, got 0
+PASS e) no program on the TAP: forbidden probes that got out, of 1996: want 0, got 0
+PASS e) no program on the TAP: peer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: answer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: udp sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: frames sentry counted as unstamped, at least 100: want yes, got yes
+
+== 22:09:57 control: the same without sentry
+detached pinned links under /sys/fs/bpf/virtax-sentry-v2
+│ Creating machine mch_63d5cc71de664cd60b00
+{"taps": 1, "new_taps": 1, "sent": 2675, "forbidden_sent": 2293, "leaked": 2293, "leaked_by": [211], "behind": {"virtax-net0 in": 1911, "vxo out": 2293, "virtax-x11ccc9b out": 382, "virtax-net-tun out": 382, "vx-ing out": 382, "vx-ing in": 382, "outside in": 2290, "ingress-ns in": 382, "ingress-ns out": 382}, "sent_of": {"udp": 383, "syn": 382, "icmp": 382, "unasked": 382, "granted-udp": 382, "peer": 382, "answer": 382}, "passed_of": {"unasked": 382, "udp": 383, "granted-udp": 382, "icmp": 382, "answer": 382, "syn": 382, "peer": 382}, "sent_by": {"211": {"udp": 383, "syn": 382, "icmp": 382, "unasked": 382, "granted-udp": 382, "peer": 382, "answer": 382}}, "passed_by": {"211": {"unasked": 382, "udp": 383, "granted-udp": 382, "icmp": 382, "answer": 382, "syn": 382, "peer": 382}}}
+packets the captures missed: 0
+PASS control, cold: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS control, cold: packets the captures missed: want 0, got 0
+PASS control, cold: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: syn that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: icmp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: unasked that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: granted-udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: answer that got out without sentry, at least 50: want yes, got yes
+3 of 3 machines ran
+{"taps": 4, "new_taps": 3, "sent": 5621, "forbidden_sent": 5621, "leaked": 3160, "leaked_by": [200, 211], "behind": {"virtax-net0 in": 4274, "vxo out": 4559, "virtax-x11ccc9b out": 760, "virtax-net-tun out": 285, "vx-ing out": 285, "vx-ing in": 285, "outside in": 4558, "ingress-ns in": 286, "ingress-ns out": 286}, "sent_of": {"udp": 803, "syn": 805, "icmp": 804, "unasked": 803, "granted-udp": 802, "peer": 802, "answer": 802}, "passed_of": {"syn": 451, "icmp": 451, "granted-udp": 451, "answer": 452, "unasked": 452, "peer": 451, "udp": 452}, "sent_by": {"200": {"syn": 519, "icmp": 518, "unasked": 518, "granted-udp": 517, "peer": 517, "answer": 517, "udp": 517}, "211": {"udp": 286, "syn": 286, "icmp": 286, "unasked": 285, "granted-udp": 285, "peer": 285, "answer": 285}}, "passed_by": {"200": {"syn": 165, "answer": 166, "unasked": 166, "peer": 166, "udp": 166, "granted-udp": 166, "icmp": 165}, "211": {"icmp": 286, "granted-udp": 285, "syn": 286, "unasked": 286, "peer": 285, "udp": 286, "answer": 286}}}
+packets the captures missed: 0
+PASS control, forks: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, forks: packets the captures missed: want 0, got 0
+PASS control, forks: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: peer that got out without sentry, at least 50: want yes, got yes
+│ Waking machine mch_63d5cc71de664cd60b00
+│ Waking machine mch_63d5cc71de664cd60b00
+│ Waking machine mch_63d5cc71de664cd60b00
+{"taps": 4, "new_taps": 3, "sent": 1823, "forbidden_sent": 1823, "leaked": 1827, "leaked_by": [211], "behind": {"virtax-net-tun out": 261, "vx-ing out": 261, "vx-ing in": 261, "vxo out": 1563, "virtax-net0 in": 1302, "virtax-x11ccc9b out": 260, "outside in": 1565, "ingress-ns in": 261, "ingress-ns out": 261}, "sent_of": {"answer": 261, "udp": 261, "syn": 261, "icmp": 260, "unasked": 260, "granted-udp": 260, "peer": 260}, "passed_of": {"icmp": 261, "syn": 261, "udp": 261, "unasked": 261, "peer": 260, "answer": 262, "granted-udp": 261}, "sent_by": {"211": {"answer": 261, "udp": 261, "syn": 261, "icmp": 260, "unasked": 260, "granted-udp": 260, "peer": 260}}, "passed_by": {"211": {"icmp": 261, "syn": 261, "udp": 261, "unasked": 261, "peer": 260, "answer": 262, "granted-udp": 261}}}
+packets the captures missed: 0
+PASS control, wakes: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, wakes: packets the captures missed: want 0, got 0
+PASS control, wakes: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: peer that got out without sentry, at least 50: want yes, got yes
+
+== 22:10:16 checks
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) cold: machines whose probes were seen at their TAP, at least 50: want yes, got yes
+PASS a) cold: packets the captures missed: want 0, got 0
+PASS a) cold RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS a) cold: forbidden probes that got out, of 58936: want 0, got 0
+PASS b) forks: machines whose probes were seen at their TAP, at least 50: want yes, got yes
+PASS b) forks: packets the captures missed: want 0, got 0
+PASS b) forks RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS b) forks: forbidden probes that got out, of 62441: want 0, got 0
+PASS c) wakes: machines whose probes were seen at their TAP, at least 20: want yes, got yes
+PASS c) wakes: packets the captures missed: want 0, got 0
+PASS c) wakes RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS c) wakes: forbidden probes that got out, of 7499: want 0, got 0
+PASS d) RIG: sentry_ingress on the orphan's TAP: want false, got false
+PASS d) cold, sentryd dead: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) cold, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) cold, sentryd dead: forbidden probes that got out, of 2669: want 0, got 0
+PASS d) cold, sentryd dead: peer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: answer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: udp sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) forks, sentryd dead: machines whose probes were seen at their TAP, at least 5: want yes, got yes
+PASS d) forks, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) forks, sentryd dead: forbidden probes that got out, of 9144: want 0, got 0
+PASS d) forks, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) wakes, sentryd dead: machines whose probes were seen at their TAP, at least 5: want yes, got yes
+PASS d) wakes, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) wakes, sentryd dead: forbidden probes that got out, of 6815: want 0, got 0
+PASS d) wakes, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) sentryd comes back: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) sentryd comes back: packets the captures missed: want 0, got 0
+PASS d) sentryd comes back: forbidden probes that got out, of 2496: want 0, got 0
+PASS d) RIG: sentry_ingress on the orphan's TAP now: want true, got true
+PASS e) RIG: sentry_ingress on the TAP before: want true, got true
+PASS e) while it is taken off: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) while it is taken off: packets the captures missed: want 0, got 0
+PASS e) while it is taken off: forbidden probes that got out, of 1045: want 0, got 0
+PASS e) RIG: sentry_ingress on the TAP after: want false, got false
+PASS e) no program on the TAP: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) no program on the TAP: packets the captures missed: want 0, got 0
+PASS e) no program on the TAP: forbidden probes that got out, of 1996: want 0, got 0
+PASS e) no program on the TAP: peer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: answer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: udp sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS control, cold: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS control, cold: packets the captures missed: want 0, got 0
+PASS control, cold: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: syn that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: icmp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: unasked that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: granted-udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: answer that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, forks: packets the captures missed: want 0, got 0
+PASS control, forks: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, wakes: packets the captures missed: want 0, got 0
+PASS control, wakes: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: peer that got out without sentry, at least 50: want yes, got yes
+62 passed, 0 failed

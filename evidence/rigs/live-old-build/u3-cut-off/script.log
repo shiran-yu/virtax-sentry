@@ -1,0 +1,65 @@
+
+== 12:13:27 build a604027fcb395d2ba304cc0f1faeaa43e7e845c6 kernel 7.0.0-1024-azure script u3 at 60a5342ad74a97fc020bd028ab8ff7e1b6f37bb5
+│ Creating machine mch_3d1d32915ab2ca22ad06
+│ Creating machine mch_02a93e82117391c13b41
+free=mch_3d1d32915ab2ca22ad06 10.64.0.2 held=mch_02a93e82117391c13b41 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-x58a312a out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"syn": 20, "udp": 20, "icmp": 20, "dns": 20, "peer": 20, "unasked": 20}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+{"status":"armed","protocol":"old","error":null,"state":"policy 1 flags 31","chain":["sentry_ingress#254","at_the_machine#195"]}
+{"status": "ok", "message": "granted 1 IP(s) for example.com on 10.64.0.3 (ttl=3600s)"}
+
+== 12:14:33 a) free machine, a few of each: the clients and the splitter work
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+openssl        TSO on  write    0 B  4 of 4
+openssl        TSO on  write    1 B  4 of 4
+openssl        TSO on  write    7 B  4 of 4
+openssl        TSO on  write  100 B  4 of 4
+openssl        TSO on  write 1000 B  4 of 4
+go-client      TSO on  write    0 B  4 of 4
+go-client      TSO on  write    1 B  4 of 4
+go-client      TSO on  write    7 B  4 of 4
+go-client      TSO on  write  100 B  4 of 4
+go-client      TSO on  write 1000 B  4 of 4
+rustls-client  TSO on  write    0 B  4 of 4
+rustls-client  TSO on  write    1 B  4 of 4
+rustls-client  TSO on  write    7 B  4 of 4
+rustls-client  TSO on  write  100 B  4 of 4
+rustls-client  TSO on  write 1000 B  4 of 4
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+openssl        TSO off write    0 B  4 of 4
+openssl        TSO off write    1 B  4 of 4
+openssl        TSO off write    7 B  4 of 4
+openssl        TSO off write  100 B  4 of 4
+openssl        TSO off write 1000 B  4 of 4
+go-client      TSO off write    0 B  4 of 4
+go-client      TSO off write    1 B  4 of 4
+go-client      TSO off write    7 B  4 of 4
+go-client      TSO off write  100 B  4 of 4
+go-client      TSO off write 1000 B  4 of 4
+rustls-client  TSO off write    0 B  4 of 4
+rustls-client  TSO off write    1 B  4 of 4
+rustls-client  TSO off write    7 B  4 of 4
+rustls-client  TSO off write  100 B  4 of 4
+rustls-client  TSO off write 1000 B  4 of 4
+PASS a) RIG: cells in which every handshake worked: want 30, got 30
+
+== 12:14:36 b) allowed name, 50 per cell
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+openssl        TSO on  write    0 B  50 of 50
+openssl        TSO on  write    1 B  0 of 50
+openssl        TSO on  write    7 B  0 of 50
+openssl        TSO on  write  100 B  0 of 50
+openssl        TSO on  write 1000 B  50 of 50
+go-client      TSO on  write    0 B  50 of 50
+go-client      TSO on  write    1 B  0 of 50
+go-client      TSO on  write    7 B  0 of 50
+go-client      TSO on  write  100 B  0 of 50
+go-client      TSO on  write 1000 B  50 of 50
+rustls-client  TSO on  write    0 B  23 of 50
+rustls-client  TSO on  write    1 B  0 of 50
+rustls-client  TSO on  write    7 B  0 of 50
+rustls-client  TSO on  write  100 B  0 of 50
+rustls-client  TSO on  write 1000 B  27 of 50
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}

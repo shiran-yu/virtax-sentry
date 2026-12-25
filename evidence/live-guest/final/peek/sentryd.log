@@ -1,0 +1,36 @@
+Dec 24 21:50:12.441119 runnervmee2he systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:50:12.517156 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:50:12.614202 runnervmee2he sentryd[6826]: 2026-12-24T21:50:12.614157Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 24 21:50:15.062154 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.062099Z  INFO sentryd::links: exit gate attached ifindex=6 program="sentry_gate_tun" at="gate-tunnel"
+Dec 24 21:50:15.064157 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.064135Z  INFO sentryd::links: exit gate attached ifindex=7 program="sentry_gate_in" at="gate-in"
+Dec 24 21:50:15.068175 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.068109Z  INFO sentryd::links: exit gate attached ifindex=2 program="sentry_gate_in" at="gate-ingress"
+Dec 24 21:50:15.073159 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.073081Z  INFO sentryd::links: exit gate attached ifindex=6 program="sentry_gate_out" at="gate-out"
+Dec 24 21:50:15.073159 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.073154Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=0 known=0
+Dec 24 21:50:15.075187 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.075086Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 24 21:50:15.075187 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.075130Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 24 21:50:15.077852 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.077747Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 24 21:50:17.827262 runnervmee2he sentryd[6826]: 2026-12-24T21:50:17.827148Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=virtax ended the stream
+Dec 24 21:50:18.080221 runnervmee2he sentryd[6826]: 2026-12-24T21:50:18.080128Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 24 21:50:29.726252 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:50:29.728682 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 24 21:50:29.729332 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:50:29.729504 runnervmee2he systemd[1]: sentryd.service: Consumed 2.676s CPU time over 17.287s wall clock time, 152.7M memory peak.
+Dec 24 21:50:29.735549 runnervmee2he systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:50:29.787154 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:50:29.861083 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.860916Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 24 21:50:29.884913 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.884540Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=0 known=0
+Dec 24 21:50:29.884913 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.884727Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 24 21:50:29.884913 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.884765Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 24 21:50:29.889723 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.889678Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 24 21:50:44.661617 runnervmee2he sentryd[9256]: 2026-12-24T21:50:44.661587Z  INFO sentryd::identity: created machine="mch_909502fae6139f01ebcf"
+Dec 24 21:50:44.689498 runnervmee2he sentryd[9256]: 2026-12-24T21:50:44.688119Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=8 name="virtax-x7737158"
+Dec 24 21:50:47.401585 runnervmee2he sentryd[9256]: 2026-12-24T21:50:47.401533Z  INFO sentryd::identity: created machine="mch_041ebd72d7cd59ab2eba"
+Dec 24 21:50:47.435078 runnervmee2he sentryd[9256]: 2026-12-24T21:50:47.434116Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=9 name="virtax-x610aa74"
+Dec 24 21:50:49.886723 runnervmee2he sentryd[9256]: 2026-12-24T21:50:49.886096Z  INFO sentryd::identity: created machine="mch_a714577b06848e789cd2"
+Dec 24 21:50:49.923177 runnervmee2he sentryd[9256]: 2026-12-24T21:50:49.923106Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=10 name="virtax-xef91bd9"
+Dec 24 21:50:52.955353 runnervmee2he sentryd[9256]: 2026-12-24T21:50:52.955035Z  INFO sentryd::identity: created machine="mch_8448c5510d246d7fc825"
+Dec 24 21:50:52.981486 runnervmee2he sentryd[9256]: 2026-12-24T21:50:52.981459Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=11 name="virtax-xd022a83"
+Dec 24 21:52:33.607965 runnervmee2he sentryd[9256]: 2026-12-24T21:52:33.607455Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=11
+Dec 24 21:52:33.644190 runnervmee2he sentryd[9256]: 2026-12-24T21:52:33.643171Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=8
+Dec 24 21:52:33.713190 runnervmee2he sentryd[9256]: 2026-12-24T21:52:33.712963Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=9
+Dec 24 21:52:33.798471 runnervmee2he sentryd[9256]: 2026-12-24T21:52:33.797648Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=10

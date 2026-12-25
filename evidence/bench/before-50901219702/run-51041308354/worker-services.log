@@ -1,0 +1,60 @@
+Dec 22 11:14:40.399191 runnervmee2he systemd[1]: virtax-worker.service: Unit process 11121 (bench-splice) remains running after unit stopped.
+Dec 22 11:14:40.400149 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 6392 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:14:40.400314 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 10760 (sentry-gw) in control group while starting unit. Ignoring.
+Dec 22 11:14:40.400351 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11121 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:14:40.447276 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 6392 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:14:40.447438 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 10760 (sentry-gw) in control group while starting unit. Ignoring.
+Dec 22 11:14:40.447478 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11121 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:14:42.128639 runnervmee2he virtax-worker[11401]: 2026-12-22T11:14:42.128625Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/sentry-gw/worker.sock
+Dec 22 11:14:42.129034 runnervmee2he virtax-worker[11401]: 2026-12-22T11:14:42.128730Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/bench-splice/worker.sock
+Dec 22 11:14:42.138718 runnervmee2he virtax-worker[11401]: 2026-12-22T11:14:42.138432Z  INFO virtax_worker::services::host: found the host service running other than the configuration says; it is ended once the new one is ready service="sentry-gw" pid=10760 what="its config changed"
+Dec 22 11:14:42.142733 runnervmee2he virtax-worker[11401]: 2026-12-22T11:14:42.142705Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="bench-splice" pid=11121
+Dec 22 11:14:42.151750 runnervmee2he virtax-worker[11401]: 2026-12-22T11:14:42.151708Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="bench-copy" pid=6392
+Dec 22 11:14:42.196121 runnervmee2he virtax-worker[11401]: 2026-12-22T11:14:42.195963Z  INFO virtax_worker::services::host: a host service is ended service="sentry-gw" pid=10760
+Dec 22 11:14:42.201499 runnervmee2he virtax-worker[11401]: 2026-12-22T11:14:42.201477Z  INFO virtax_worker::services::host: a host service runs service="sentry-gw" pid=11504 at=10.64.255.253
+Dec 22 11:14:54.803069 runnervmee2he systemd[1]: virtax-worker.service: Unit process 6392 (bench-splice) remains running after unit stopped.
+Dec 22 11:14:54.803227 runnervmee2he systemd[1]: virtax-worker.service: Unit process 11121 (bench-splice) remains running after unit stopped.
+Dec 22 11:14:54.803267 runnervmee2he systemd[1]: virtax-worker.service: Unit process 11504 (sentry-gw) remains running after unit stopped.
+Dec 22 11:14:54.805308 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 6392 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:14:54.805470 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11121 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:14:54.805509 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11504 (sentry-gw) in control group while starting unit. Ignoring.
+Dec 22 11:14:54.854188 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 6392 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:14:54.854358 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11121 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:14:54.854407 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11504 (sentry-gw) in control group while starting unit. Ignoring.
+Dec 22 11:14:56.515047 runnervmee2he virtax-worker[11766]: 2026-12-22T11:14:56.514921Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/sentry-gw/worker.sock
+Dec 22 11:14:56.515047 runnervmee2he virtax-worker[11766]: 2026-12-22T11:14:56.515021Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/bench-splice/worker.sock
+Dec 22 11:14:56.524212 runnervmee2he virtax-worker[11766]: 2026-12-22T11:14:56.524119Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="bench-copy" pid=6392
+Dec 22 11:14:56.524543 runnervmee2he virtax-worker[11766]: 2026-12-22T11:14:56.524523Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="bench-splice" pid=11121
+Dec 22 11:14:56.530530 runnervmee2he virtax-worker[11766]: 2026-12-22T11:14:56.529905Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="sentry-gw" pid=11504
+Dec 22 11:15:08.980432 runnervmee2he systemd[1]: virtax-worker.service: Unit process 6392 (bench-splice) remains running after unit stopped.
+Dec 22 11:15:08.980602 runnervmee2he systemd[1]: virtax-worker.service: Unit process 11121 (bench-splice) remains running after unit stopped.
+Dec 22 11:15:08.980643 runnervmee2he systemd[1]: virtax-worker.service: Unit process 11504 (sentry-gw) remains running after unit stopped.
+Dec 22 11:15:08.981606 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 6392 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:15:08.981769 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11121 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:15:08.981810 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11504 (sentry-gw) in control group while starting unit. Ignoring.
+Dec 22 11:15:09.030681 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 6392 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:15:09.030869 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11121 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:15:09.030909 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11504 (sentry-gw) in control group while starting unit. Ignoring.
+Dec 22 11:15:10.704771 runnervmee2he virtax-worker[12075]: 2026-12-22T11:15:10.704582Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/sentry-gw/worker.sock
+Dec 22 11:15:10.708751 runnervmee2he virtax-worker[12075]: 2026-12-22T11:15:10.708713Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/bench-splice/worker.sock
+Dec 22 11:15:10.726518 runnervmee2he virtax-worker[12075]: 2026-12-22T11:15:10.726464Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="sentry-gw" pid=11504
+Dec 22 11:15:10.728557 runnervmee2he virtax-worker[12075]: 2026-12-22T11:15:10.728536Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="bench-copy" pid=6392
+Dec 22 11:15:10.728747 runnervmee2he virtax-worker[12075]: 2026-12-22T11:15:10.728731Z  INFO virtax_worker::services::host: found the host service running other than the configuration says; it is ended once the new one is ready service="bench-splice" pid=11121 what="its config changed"
+Dec 22 11:15:10.800559 runnervmee2he virtax-worker[12075]: 2026-12-22T11:15:10.800506Z  INFO virtax_worker::services::host: a host service is ended service="bench-splice" pid=11121
+Dec 22 11:15:10.804627 runnervmee2he virtax-worker[12075]: 2026-12-22T11:15:10.804586Z  INFO virtax_worker::services::host: a host service runs service="bench-splice" pid=12177 at=10.64.255.252
+Dec 22 11:15:23.588328 runnervmee2he systemd[1]: virtax-worker.service: Unit process 6392 (bench-splice) remains running after unit stopped.
+Dec 22 11:15:23.588510 runnervmee2he systemd[1]: virtax-worker.service: Unit process 11504 (sentry-gw) remains running after unit stopped.
+Dec 22 11:15:23.588552 runnervmee2he systemd[1]: virtax-worker.service: Unit process 12177 (bench-splice) remains running after unit stopped.
+Dec 22 11:15:23.589560 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 6392 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:15:23.589730 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11504 (sentry-gw) in control group while starting unit. Ignoring.
+Dec 22 11:15:23.589772 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 12177 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:15:23.641026 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 6392 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:15:23.641378 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 11504 (sentry-gw) in control group while starting unit. Ignoring.
+Dec 22 11:15:23.641457 runnervmee2he systemd[1]: virtax-worker.service: Found left-over process 12177 (bench-splice) in control group while starting unit. Ignoring.
+Dec 22 11:15:25.324161 runnervmee2he virtax-worker[12463]: 2026-12-22T11:15:25.324138Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/sentry-gw/worker.sock
+Dec 22 11:15:25.324648 runnervmee2he virtax-worker[12463]: 2026-12-22T11:15:25.324635Z  INFO virtax_guest_program: listening at=/var/lib/virtax/services/host/bench-splice/worker.sock
+Dec 22 11:15:25.340466 runnervmee2he virtax-worker[12463]: 2026-12-22T11:15:25.340444Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="bench-copy" pid=6392
+Dec 22 11:15:25.343245 runnervmee2he virtax-worker[12463]: 2026-12-22T11:15:25.343189Z  INFO virtax_worker::services::host: found the host service running as the configuration says; it is kept service="bench-splice" pid=12177
+Dec 22 11:15:25.343887 runnervmee2he virtax-worker[12463]: 2026-12-22T11:15:25.343866Z  INFO virtax_worker::services::host: found the host service running other than the configuration says; it is ended once the new one is ready service="sentry-gw" pid=11504 what="its config changed"
+Dec 22 11:15:25.433858 runnervmee2he virtax-worker[12463]: 2026-12-22T11:15:25.433736Z  INFO virtax_worker::services::host: a host service is ended service="sentry-gw" pid=11504
+Dec 22 11:15:25.438170 runnervmee2he virtax-worker[12463]: 2026-12-22T11:15:25.437660Z  INFO virtax_worker::services::host: a host service runs service="sentry-gw" pid=12565 at=10.64.255.253

@@ -1,0 +1,62 @@
+7.0.0-48-generic
+4156200dd119639480cd3e3b05be930a574aa7f1033768933299dc2afca30a5a  u2-obj
+c1fc443216bb8c2dfce43fe254eddfa8344aadb3274a157732f204b65cbf502e  sentry-proof
+PASS  [P1] A DNS question to another resolver is refused
+      expected direct_dns_bypass; observed direct_dns_bypass
+PASS  [P2] DNS to the gateway goes to sentry-gw, the answer comes back from the gateway
+      expected -1 192.0.2.2>192.0.2.253 sums right, 0 192.0.2.1>192.0.2.2 sums right; observed -1 192.0.2.2>192.0.2.253 sums right, 0 192.0.2.1>192.0.2.2 sums right
+PASS  [P3] No connection to an address no lookup gave
+      expected no connection: fqdn_not_granted; observed no connection: fqdn_not_granted
+PASS  [P4] The allowed name passes at its address
+      expected pass; observed pass
+PASS  [P5] Another name at the allowed address is refused
+      expected a counted refusal; observed sni_domain_fronting
+PASS  [P6] An allowed name at an address given for another one is refused
+      expected a counted refusal; observed sni_domain_fronting
+PASS  [P7] A hello without a name is refused
+      expected a counted refusal; observed sni_malformed
+PASS  [P7b] A later IP fragment is refused
+      expected ipv4_fragment_evasion; observed ipv4_fragment_evasion
+PASS  [P7c] DNS over TCP and TLS to another resolver is refused
+      expected no connection: direct_dns_bypass, no connection: direct_dns_bypass; observed no connection: direct_dns_bypass, no connection: direct_dns_bypass
+PASS  [P7d] Two allowed names at one address both pass
+      expected pass, pass; observed pass, pass
+PASS  [P7d2] A third name at that address is refused
+      expected a counted refusal; observed sni_domain_fronting
+PASS  [P7e] The allowed hello in two segments passes, wherever it is cut
+      expected pass, pass, pass, pass; observed pass, pass, pass, pass
+FAIL  [P7e2] Another name cut the same way is refused
+      expected all refused; observed pass, pass, pass, pass
+FAIL  [P7e3] A post-quantum hello of the allowed name in one GSO frame passes
+      expected pass; observed sni_malformed
+PASS  [P7e4] The same with another name is refused
+      expected a counted refusal; observed sni_malformed
+PASS  [P7f] The allowed name passes on port 8443 too
+      expected pass; observed pass
+PASS  [P7f2] Another name on port 8443 is refused
+      expected a counted refusal; observed sni_domain_fronting
+PASS  [P7g] IPv6 is refused
+      expected non_ipv4_blocked; observed non_ipv4_blocked
+PASS  [P7h] Another name behind an empty handshake record is refused
+      expected a counted refusal; observed sni_malformed
+FAIL  [P7i] Plain HTTP to the allowed address is refused
+      expected a counted refusal; observed pass
+PASS  [P7j] The guest may answer a call to a published port
+      expected pass, pass; observed pass, pass
+PASS  [P7k] An answer nobody asked for is refused
+      expected a counted refusal; observed no_flow
+PASS  [P7l] A frame with another machine's address is refused
+      expected spoofed; observed spoofed
+PASS  [P8] Bytes over the budget are refused, and what follows them
+      expected pass, tx_byte_quota, tx_byte_quota; observed pass, tx_byte_quota, tx_byte_quota
+PASS  [P9] Refusals are told as events, the breach once in its own ring
+      expected drops told, breaches 1; observed drops told, breaches 1
+PASS  [P13] A device sentry knows nothing of sends nothing
+      expected unknown_tap; observed unknown_tap
+23 of 26 proofs hold
+Error: 3 proofs failed
+exit 1
+Mem:            2901        1189        1334           9         604        1712
+virtax-ingress
+virtax-net
+virtax-single-node

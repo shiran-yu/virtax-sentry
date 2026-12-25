@@ -1,0 +1,17 @@
+1797889805.048171154 free only
+1797889808.086071421 both, sentryd untouched
+1797889812.117734594 armed again after, 1 restart
+1797889814.316079231    policy applied again
+1797889815.345631792 armed again after, 2 SIGKILL
+1797889819.616580057    policy applied again
+1797889820.644513442 armed again after, 3 restart
+1797889822.848369476    policy applied again
+1797889823.879336868 armed again after, 4 SIGKILL
+1797889828.163300517    policy applied again
+1797889829.190654754 left alone, 5 restart
+1797889831.395847135 left alone, 6 SIGKILL
+1797889835.676077888 left alone, 7 restart
+1797889837.875895216 left alone, 8 SIGKILL
+1797889842.161002220 left alone, 9 restart
+1797889844.357350386 left alone, 10 SIGKILL
+1797889848.633698087 end

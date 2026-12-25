@@ -1,0 +1,7 @@
+Dec 21 21:49:09.597897 drops=not-ipv4=24
+Dec 21 21:49:14.608443 drops=not-ipv4=2
+Dec 21 21:49:32.889518 drops=not-ipv4=2
+Dec 21 21:50:02.910472 drops=not-ipv4=1
+Dec 21 21:50:07.913864 drops=not-ipv4=1
+Dec 21 21:51:07.274137 drops=egress=2074
+Dec 21 21:51:13.459379 drops=not-ipv4=1 egress=496

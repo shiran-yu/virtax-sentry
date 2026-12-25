@@ -1,0 +1,39 @@
+-- look: after a reboot, 38.53
+vx 0.1.20, built from 29f53836edd998a25ee6ca6dd8ad66c9b3f6311c.
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8c7846ee18fee6db  5-10
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8c7846ee18fee6db  5-10
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8c7846ee18fee6db  5-10
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_1a59775d3a87e9f3a4d1 eth0     10.64.0.2       enforce     allow               0 B        0 B        0          0 tx 0 B/976.6 KiB rx - sentry_ingress#99 -> at_the_machine#85
+OK    mode: enforce
+OK    gate: on
+OK    links: both programs on each of 1 TAPs
+OK    order: sentry runs before virtax
+OK    machines: every TAP belongs to a known machine
+OK    lineage: it is known of each machine whose budget it spends
+OK    maps: the kernel has what sentryd wants
+OK    exit_gate: on every way out
+OK    node: enforcing, no switch is off
+OK    control_api: machines and events come in
+OK    enforcement: nothing is owed to virtax
+OK    dropped_for_no_machine: frames: unstamped 3586
+OK    armed_without_tap: none
+OK    mch_1a59775d3a87e9f3a4d1/eth0 10.64.0.2 if=8: policy allow is enforced
+doctor: 14 ok, 0 without a policy, 0 failed
+doctor 0
+NAME       ADDRESS        IMAGE
+sentry-gw  10.64.255.253  10.0.2.15:5000/virtax-sentry/sentry-gw:0.1.0
+virtax-net-tun(6) tcx/ingress sentry_gate_tun prog_id 104 link_id 15 
+virtax-net-tun(6) tcx/ingress from_other_hosts prog_id 88 link_id 13 
+virtax-net-tun(6) tcx/egress sentry_gate_out prog_id 101 link_id 18 
+virtax-net0(7) tcx/ingress sentry_gate_in prog_id 102 link_id 16 
+virtax-net0(7) tcx/egress from_this_host prog_id 89 link_id 14 
+virtax-x0e4edf9(8) tcx/ingress sentry_ingress prog_id 99 link_id 19 
+virtax-x0e4edf9(8) tcx/ingress at_the_machine prog_id 85 link_id 21 
+virtax-x0e4edf9(8) tcx/egress sentry_egress prog_id 103 link_id 20 
+ID                        NAME  KIND  PHASE              CPUS  MEMORY   WORKER
+mch_1a59775d3a87e9f3a4d1  m     oci   stopped → running  1     256 MiB  worker-0
+-- probe: since the boot
+{"at": 39.735, "what": "totals", "hold": false, "gate": true, "held": 4169, "sent": 7829, "got_out": 0, "got_in": 0, "longest_pause_ms": [357, 16.009], "not_sent": 0, "last": {}, "by_kind": {"icmp machine -> outside": [327, 0, 0], "tcp machine -> outside": [327, 0, 0], "udp machine -> outside": [327, 0, 0], "icmp nobody -> outsi

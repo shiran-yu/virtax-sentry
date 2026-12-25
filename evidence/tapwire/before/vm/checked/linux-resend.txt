@@ -1,0 +1,4 @@
+kernel 6.18.33.2-microsoft-standard-WSL2, 327 B written as 100 + 227, server with SACK; (s, offset, bytes): [(0.0, 0, 100), (0.0, 100, 227), (0.0, 0, 100), (0.2, 0, 100), (0.7, 0, 100), (1.5, 0, 100), (3.3, 0, 100), (6.7, 0, 100), (13.6, 0, 100)]
+kernel 6.18.33.2-microsoft-standard-WSL2, 327 B written as 100 + 227, server without SACK; (s, offset, bytes): [(0.0, 0, 100), (0.0, 100, 227), (0.2, 0, 327)]
+kernel 7.0.0-48-generic, 327 B written as 100 + 227, server with SACK; (s, offset, bytes): [(0.0, 0, 100), (0.0, 100, 227), (0.0, 0, 100), (0.2, 0, 100), (0.6, 0, 100), (1.5, 0, 100), (3.1, 0, 100), (6.4, 0, 100), (12.9, 0, 100)]
+kernel 7.0.0-48-generic, 327 B written as 100 + 227, server without SACK; (s, offset, bytes): [(0.0, 0, 100), (0.0, 100, 227), (0.2, 0, 327)]

@@ -1,0 +1,13 @@
+ NEW BUILD 4314cce   the guard is killed, and a machine is born meanwhile                        
+
+          sentry   on its way out    counted at our server
+machine   policy   packets sent      at the denied host   names the server read
+caged     yes      5,150             0                    store.example 45
+
+new       yes      3,597             0                    store.example 9
+
+open      NO       7,810             5,017                store.example 194, drop.example 1
+
+sentryd, the guard's process: running
+
+denied host: 198.51.100.2, which the policy does not name

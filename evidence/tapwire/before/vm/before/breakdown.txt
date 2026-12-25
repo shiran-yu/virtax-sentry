@@ -1,0 +1,51 @@
+honest cases broken, by family and client
+app-data      go-x25519             1 of 1482
+app-data      openssl-tls12         1 of 1482
+records       curl-pq             168 of 1572
+records       curl-x25519         168 of 512
+records       go-pq               129 of 1575
+records       go-x25519           129 of 282
+records       openssl-pq          168 of 1554
+records       openssl-tls12       130 of 212
+records       openssl-x25519      168 of 322
+records       rustls-pq          5097 of 9204
+records       rustls-x25519       463 of 741
+retry         go-x25519             1 of 360
+retry         openssl-pq            1 of 412
+retry         openssl-x25519        1 of 400
+retry         rustls-x25519         1 of 325
+small-writes  curl-pq               0 of 4
+small-writes  curl-x25519           0 of 4
+small-writes  go-pq                 0 of 4
+small-writes  go-x25519             0 of 4
+small-writes  openssl-pq            0 of 4
+small-writes  openssl-tls12         0 of 4
+small-writes  openssl-x25519        0 of 4
+small-writes  rustls-pq            12 of 24
+small-writes  rustls-x25519         0 of 12
+split         curl-pq               0 of 1576
+split         curl-x25519           1 of 516
+split         go-pq                 0 of 1579
+split         go-x25519             0 of 286
+split         openssl-pq            0 of 1558
+split         openssl-tls12         0 of 216
+split         openssl-x25519        0 of 326
+split         rustls-pq          4614 of 9228
+split         rustls-x25519         0 of 753
+whole         curl-pq               0 of 3
+whole         curl-x25519           0 of 2
+whole         go-pq                 0 of 3
+whole         go-x25519             0 of 2
+whole         openssl-pq            0 of 3
+whole         openssl-tls12         0 of 2
+whole         openssl-x25519        0 of 2
+whole         rustls-pq             9 of 18
+whole         rustls-x25519         0 of 6
+
+denied name read, by family: sentry event reasons seen during the case
+aimed-checksum {(): 21}
+ip-length {(): 862}
+one-before {(): 192}
+overlap {(): 1285}
+random-hostile {(9,): 267, (): 508, (8,): 3}
+retry {(): 1469}

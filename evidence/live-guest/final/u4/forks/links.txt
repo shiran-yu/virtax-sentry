@@ -1,0 +1,576 @@
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether e4:fa:de:4a:37:95 brd ff:ff:ff:ff:ff:ff\    altname enxe4fade4a3795
+3: enP3945s1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master eth0 state UP mode DEFAULT group default qlen 1000\    link/ether e4:fa:de:4a:37:95 brd ff:ff:ff:ff:ff:ff\    altname enP3945p0s2
+4: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default \    link/ether 42:d1:0c:45:b3:87 brd ff:ff:ff:ff:ff:ff
+5: vx-ing@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 72:63:f7:30:11:1e brd ff:ff:ff:ff:ff:ff link-netns vx-ingress
+6: virtax-net-tun: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65465 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/ether ea:ac:72:87:4e:0b brd ff:ff:ff:ff:ff:ff
+7: virtax-net0: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+8: virtax-x69c2cf3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+9: virtax-x11ccc9b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+4242: vxo@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether b6:ea:dd:92:20:a7 brd ff:ff:ff:ff:ff:ff link-netns out
+61: virtax-xb6e3df6: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 5a:de:68:f6:80:21 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether da:db:40:08:06:31 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether fa:48:bf:21:8a:a9 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 42:a7:89:76:da:8b brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether b2:77:69:6d:f6:ff brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 92:54:ad:2a:ee:31 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+61: virtax-xb6e3df6: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 61: virtax-xb6e3df6: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+63: virtax-x1ca2138: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 63: virtax-x1ca2138: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+62: virtax-xefc628a: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 62: virtax-xefc628a: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+65: virtax-x12dec1d: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 65: virtax-x12dec1d: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+64: virtax-x38366b0: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 64: virtax-x38366b0: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 82:88:1b:d5:83:7e brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 7e:97:6d:79:44:13 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 22:2e:7a:85:73:0a brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 66:bc:97:27:a7:50 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 3e:d8:a7:9c:07:ed brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 36:11:6b:74:9a:63 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+69: virtax-x00fc03e: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 69: virtax-x00fc03e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+70: virtax-x414844b: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 70: virtax-x414844b: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+68: virtax-x4066e7d: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 68: virtax-x4066e7d: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+67: virtax-x8a95d62: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 67: virtax-x8a95d62: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+66: virtax-xb250db3: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 66: virtax-xb250db3: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 0a:8f:9f:15:f9:3a brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 86:26:aa:7d:65:b7 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 42:28:44:bd:d8:86 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+74: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 4e:77:51:ec:77:87 brd ff:ff:ff:ff:ff:ff
+74: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+74: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+74: virtax-xd305a12: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 3a:43:c1:bd:5d:a3 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+74: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 74: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 96:6f:67:cf:42:3e brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+72: virtax-x54d6c3e: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 72: virtax-x54d6c3e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+76: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 76: virtax-xd305a12: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+71: virtax-xe7fd747: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+Deleted 71: virtax-xe7fd747: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 4a:dc:f1:92:82:f2 brd ff:ff:ff:ff:ff:ff
+73: virtax-x4c717ff: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 73: virtax-x4c717ff: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+75: virtax-x8e32431: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 75: virtax-x8e32431: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether d6:5d:19:ba:5a:79 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether c2:de:4b:94:03:60 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 9a:7f:d3:80:24:45 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 5a:19:df:52:6b:bf brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether c6:35:af:ea:45:3f brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 7e:6e:89:d3:4a:85 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+78: virtax-x27b264f: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 78: virtax-x27b264f: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+77: virtax-xbfb9f9a: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 77: virtax-xbfb9f9a: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+80: virtax-x424b8a5: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 80: virtax-x424b8a5: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+79: virtax-x0f0f988: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 79: virtax-x0f0f988: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+81: virtax-x607b36e: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 81: virtax-x607b36e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 0e:ba:47:d3:81:8a brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether d6:c9:70:d5:9b:73 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:38:59:6c:97:8e brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether ba:c4:85:a4:5a:7d brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether aa:0f:f5:25:1f:34 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+82: virtax-x1978128: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 82: virtax-x1978128: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+83: virtax-x70372bc: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 83: virtax-x70372bc: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+86: virtax-x59e9d6a: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 86: virtax-x59e9d6a: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+84: virtax-xd4eb5b0: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 84: virtax-xd4eb5b0: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+85: virtax-xea56e71: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 85: virtax-xea56e71: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether e6:a6:04:f7:e3:4a brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether f2:97:70:41:20:3f brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 52:75:3e:79:27:36 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether a2:a0:c4:48:fe:14 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether ee:ab:73:b8:c6:fe brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether de:5a:56:11:dd:20 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+87: virtax-xee9250e: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 87: virtax-xee9250e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+91: virtax-x193b823: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 91: virtax-x193b823: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+90: virtax-x59749cd: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 90: virtax-x59749cd: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+88: virtax-xf600557: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 88: virtax-xf600557: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+89: virtax-x335dff9: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 89: virtax-x335dff9: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 1a:c0:12:e7:58:4f brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 32:c3:62:90:c2:cc brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether d6:d5:73:fb:15:9b brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 06:b4:ae:2f:d8:f9 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 5a:49:d1:d4:cb:a2 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether f6:8d:01:30:dc:3b brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+92: virtax-x7ff1bee: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 92: virtax-x7ff1bee: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+96: virtax-xece5e77: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 96: virtax-xece5e77: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+93: virtax-x0f3dec9: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 93: virtax-x0f3dec9: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+95: virtax-x0e9b646: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 95: virtax-x0e9b646: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+94: virtax-xb1821f5: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 94: virtax-xb1821f5: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 06:03:39:e3:cd:26 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 96:71:68:9a:5d:4a brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 5e:a6:e2:2a:5a:81 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 8e:a2:a0:09:1a:7a brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 8e:c1:59:5c:bc:5f brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 66:86:2e:68:d9:fb brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+100: virtax-xcb8eb2d: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 100: virtax-xcb8eb2d: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+98: virtax-x0eb8b43: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 98: virtax-x0eb8b43: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+101: virtax-x6fb243b: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 101: virtax-x6fb243b: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+97: virtax-x5c5eb77: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 97: virtax-x5c5eb77: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+99: virtax-x293ca12: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 99: virtax-x293ca12: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 4a:1c:fd:33:85:78 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 8e:6f:ce:00:3e:5b brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 26:a1:09:f0:b9:5b brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether e6:a2:ef:f4:ed:d4 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 1e:7f:87:4d:ae:6e brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 4a:53:7c:f7:91:b9 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether e6:f6:f7:29:a5:ec brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 1e:7f:87:4d:ae:6e brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 1e:7f:87:4d:ae:6e brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 1e:7f:87:4d:ae:6e brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 1e:7f:87:4d:ae:6e brd ff:ff:ff:ff:ff:ff
+106: virtax-x7762c0d: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 106: virtax-x7762c0d: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+103: virtax-x6d93e9e: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 103: virtax-x6d93e9e: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+105: virtax-x6788798: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 1e:7f:87:4d:ae:6e brd ff:ff:ff:ff:ff:ff
+Deleted 105: virtax-x6788798: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 1e:7f:87:4d:ae:6e brd ff:ff:ff:ff:ff:ff
+104: virtax-xdf03d7f: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 104: virtax-xdf03d7f: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+102: virtax-x0762a71: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 102: virtax-x0762a71: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether ee:9f:5c:a0:fb:a4 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether b2:2f:e7:ed:ae:df brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether e2:0d:d0:fc:9f:2a brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether e6:ef:63:4b:cc:a3 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether d6:0b:74:d6:d7:a6 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <BROADCAST,MULTICAST> mtu 1500 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UNKNOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP group default event FEATURE CHANGE \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <BROADCAST,MULTICAST,UP> mtu 1450 qdisc mq state UP group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+107: virtax-xc8d6188: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 107: virtax-xc8d6188: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+108: virtax-xc0103cd: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 108: virtax-xc0103cd: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+110: virtax-x0a62c3b: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 110: virtax-x0a62c3b: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+111: virtax-x9a9f5ab: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 111: virtax-x9a9f5ab: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+109: virtax-xdf09fbe: <BROADCAST,MULTICAST> mtu 1450 qdisc mq state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+Deleted 109: virtax-xdf09fbe: <BROADCAST,MULTICAST> mtu 1450 qdisc noop state DOWN group default \    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether e4:fa:de:4a:37:95 brd ff:ff:ff:ff:ff:ff\    altname enxe4fade4a3795
+3: enP3945s1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master eth0 state UP mode DEFAULT group default qlen 1000\    link/ether e4:fa:de:4a:37:95 brd ff:ff:ff:ff:ff:ff\    altname enP3945p0s2
+4: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default \    link/ether 42:d1:0c:45:b3:87 brd ff:ff:ff:ff:ff:ff
+5: vx-ing@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 72:63:f7:30:11:1e brd ff:ff:ff:ff:ff:ff link-netns vx-ingress
+6: virtax-net-tun: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65465 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/ether ea:ac:72:87:4e:0b brd ff:ff:ff:ff:ff:ff
+7: virtax-net0: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+8: virtax-x69c2cf3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+9: virtax-x11ccc9b: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+4242: vxo@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether b6:ea:dd:92:20:a7 brd ff:ff:ff:ff:ff:ff link-netns out

@@ -1,0 +1,53 @@
+== live-demo.sh old, no machine can be created
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json, sys; d = json.load(sys.stdin); print(d["id"])
+                          ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+cannot run: no machine free
+exit 2
+vx --json network create --name sentry-demo-3164702
+vx --json disk from-image mirror.gcr.io/library/python:3.14-alpine --name sentry-demo-3164702-free
+vx disk wait dsk1
+vx --json machine create dsk1 --name sentry-demo-3164702-free --net eth0=net1 --memory 512M --egress eth0=all --wait --command /bin/sleep -- infinity
+vx network remove net1
+== live-demo.sh new, no machine can be created
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json, sys; d = json.load(sys.stdin); print(d["id"])
+                          ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+cannot run: no machine free
+exit 2
+vx --json network create --name sentry-demo-3164729
+vx --json disk from-image mirror.gcr.io/library/python:3.14-alpine --name sentry-demo-3164729-free
+vx disk wait dsk1
+vx --json machine create dsk1 --name sentry-demo-3164729-free --net eth0=net1 --memory 512M --egress eth0=all --wait --command /bin/sleep -- infinity
+vx disk remove dsk1
+vx network remove net1

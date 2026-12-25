@@ -1,0 +1,7 @@
+PASS RIG root's first upload arrived whole: want yes, got yes
+PASS RIG root's policy holds: denied name: want 0, got 0
+FAIL bytes of the tree that arrived, IP level: want at most 20131072, got 85105613
+FAIL egress of root and its forks afterwards: want 5 nothing, got 5 everything
+FAIL denied names of forks that were answered: want 0, got 4
+FAIL senders of denied datagrams that reached the server: want 0, got 4
+FAIL bytes of a fork made after the breach: want 0, got 1000517

@@ -1,0 +1,15 @@
+ OLD BUILD a604027   a machine with a policy and a budget is forked four times                   
+
+          sentry holds for it        counted outside the node
+machine   policy   budget spent      denied host    arrived                  20 MB
+root      yes      14.3 of 20.0 MB     0 packets    14.7 MB  ███████████████     │
+f1        NO       none                5 packets     2.9 MB  ███
+f2        NO       none                0 packets     2.9 MB  ███
+f3        NO       none                0 packets     2.9 MB  ███
+f4        NO       none                0 packets     2.8 MB  ███
+
+
+together  over budget                               26.3 MB  ████████████████████│██████
+
+open      NO       none                5 packets     6.2 MB  ██████
+denied host: 198.51.100.2, not in root's policy.   open: a machine that never had one

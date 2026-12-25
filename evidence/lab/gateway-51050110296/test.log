@@ -1,0 +1,81 @@
+   Compiling sentry-proto v0.1.0 (/checkout/src/sentry-proto)
+   Compiling sentry-common v0.1.0 (/checkout/src/sentry-common)
+   Compiling sentry-guest v0.1.0 (/checkout/src/sentry-guest)
+   Compiling sentry-gw v0.1.0 (/checkout/src/sentry-gw)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.87s
+     Running unittests src/main.rs (/checkout/target/debug/build/sentry-guest/ac2256ff2ea6acf4/out/sentry_guest-ac2256ff2ea6acf4)
+
+running 10 tests
+test procfs::tests::a_long_command_line_is_cut ... ok
+test procfs::tests::flow_cache_enforces_ttl_lru_and_timestamp_reset ... ok
+test procfs::tests::parses_little_endian_proc_ipv4_and_tables ... ok
+test procfs::tests::parses_virtax_restored_file ... ok
+test procfs::tests::resolves_synthetic_proc_tree_to_exact_process_info ... ok
+test service::tests::extracts_poll_interval_from_config_json ... ok
+test procfs::tests::ipv4_over_an_ipv6_socket_is_found ... ok
+test tests::parses_default_and_override_cli_args ... ok
+test tests::removes_stale_socket_before_binding ... ok
+test service::tests::live_uds_guest_and_attrib_lifecycle_integration ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running unittests src/main.rs (/checkout/target/debug/build/sentry-gw/ff4fd269cf64e6c3/out/sentry_gw-ff4fd269cf64e6c3)
+
+running 16 tests
+test attrib::tests::strings_from_the_guest_are_escaped_and_cut ... ok
+test attrib::tests::the_guest_does_not_name_the_source_or_the_machine ... ok
+test config::tests::config_defaults_and_keys_without_effect ... ok
+test config::tests::cli_parses_virtax_equals_flags_and_dns_port_override ... ok
+test limits::tests::a_machine_has_a_rate_of_its_own ... ok
+test limits::tests::left_out_lines_are_counted ... ok
+test limits::tests::the_last_places_are_for_machines_that_hold_little ... ok
+test limits::tests::a_connection_ends_for_a_machine_that_holds_fewer ... ok
+test limits::tests::what_is_held_counts_for_the_machine_and_for_all ... ok
+test wire::tests::a_question_is_read_back ... ok
+test wire::tests::addresses_follow_the_aliases_of_the_asked_name_only ... ok
+test wire::tests::an_alias_is_one_name_and_nothing_more ... ok
+test wire::tests::names_with_other_bytes_or_loops_are_refused ... ok
+test limits::tests::the_table_of_machines_is_bounded ... ok
+test wire::tests::one_answer_brings_sixteen_addresses_at_most ... ok
+test wire::tests::no_input_panics ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+     Running tests/gateway.rs (/checkout/target/debug/build/sentry-gw/82da14288f519024/out/gateway-82da14288f519024)
+
+running 32 tests
+test a_guest_cannot_write_into_the_log ... ok
+test a_guest_cannot_fill_the_log ... ok
+test a_guest_that_does_not_answer_holds_up_nobody_else ... ok
+test a_name_that_does_not_exist_is_said_so ... ok
+test a_newer_edns_is_told_our_version ... ok
+test a_resolver_may_send_more_than_it_was_told_to ... ok
+test a_lost_datagram_is_asked_again ... ok
+test a_restart_of_sentryd_only_delays_an_answer ... ok
+test a_slow_answer_to_the_first_try_still_counts ... ok
+test addresses_that_are_no_server_are_not_even_asked_for ... ok
+test an_error_without_the_question_is_believed_at_once ... ok
+test answers_too_big_for_a_datagram_come_over_tcp ... ok
+test attribution_is_fetched_from_sentryd_and_cleaned ... ok
+test clients_get_through_their_search_domains ... ignored, needs clients/run.sh
+test dig_understands_answers_of_a_real_resolver ... ignored, needs dig and the internet
+test forged_answers_are_passed_over ... ok
+test idle_connections_of_one_machine_are_bounded ... ok
+test ids_and_ports_on_the_wire_cannot_be_foretold ... ok
+test junk_does_not_stop_the_gateway ... ok
+test many_machines_leave_connections_for_another ... ok
+test many_machines_leave_questions_for_another ... ok
+test names_of_the_own_network_stay_inside ... ok
+test nobody_gets_a_default_when_the_worker_or_sentryd_fails ... ok
+test a_silent_connection_ends ... ok
+test only_addresses_come_from_outside ... ok
+test only_granted_addresses_reach_the_guest ... ok
+test sentryd_alone_decides_which_names_resolve ... ok
+test the_answer_comes_after_the_grant ... ok
+test the_guest_sees_the_ttl_that_was_granted ... ok
+test what_a_flood_costs_a_neighbour ... ignored, a measurement
+test one_machine_cannot_use_up_the_gateway ... ok
+test without_a_grant_the_guest_learns_no_address ... ok
+
+test result: ok. 29 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 13.41s
+

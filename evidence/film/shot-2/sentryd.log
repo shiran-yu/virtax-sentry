@@ -1,0 +1,12 @@
+Dec 22 11:56:35.111008 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:56:35.258752 runnervmee2he sentryd[6674]: 2026-12-22T11:56:35.258695Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=0
+Dec 22 11:56:35.261849 runnervmee2he sentryd[6674]: 2026-12-22T11:56:35.261313Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 11:56:35.261849 runnervmee2he sentryd[6674]: 2026-12-22T11:56:35.261369Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:56:35.261849 runnervmee2he sentryd[6674]: 2026-12-22T11:56:35.261774Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 22 11:56:44.018842 runnervmee2he sentryd[6674]: 2026-12-22T11:56:44.018660Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#251", "at_the_machine#195"] egress=["sentry_egress#252"]
+Dec 22 11:56:44.025836 runnervmee2he sentryd[6674]: 2026-12-22T11:56:44.025363Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#251", "at_the_machine#195"] egress=["sentry_egress#252"]
+Dec 22 11:57:01.519007 runnervmee2he sentryd[6674]: 2026-12-22T11:57:01.518934Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#251", "at_the_machine#195"] egress=["sentry_egress#252"]
+Dec 22 11:57:01.527031 runnervmee2he sentryd[6674]: 2026-12-22T11:57:01.526963Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=13 ip=10.64.0.5 ingress=["sentry_ingress#251", "at_the_machine#195"] egress=["sentry_egress#252"]
+Dec 22 11:57:01.537845 runnervmee2he sentryd[6674]: 2026-12-22T11:57:01.536014Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=12 ip=10.64.0.6 ingress=["sentry_ingress#251", "at_the_machine#195"] egress=["sentry_egress#252"]
+Dec 22 11:57:01.768981 runnervmee2he sentryd[6674]: 2026-12-22T11:57:01.768916Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=14 ip=10.64.0.7 ingress=["sentry_ingress#251", "at_the_machine#195"] egress=["sentry_egress#252"]
+Dec 22 11:57:17.439873 runnervmee2he sentryd[6674]: 2026-12-22T11:57:17.439235Z  INFO sentryd::virtax_api: enforced Machine/Egress(NOTHING) machine="mch_20dc3103a6350cd31dcd" net="eth0"

@@ -1,0 +1,23 @@
+
+# The reference of the bench, twice, from a registry of its own, as install.sh takes port 5000: the same program, relaying with splice(2) and by copying.
+[[cluster.host_services]]
+name = "bench-splice"
+at = "10.64.255.252"
+image = "<WORKER_HOST_IP>:5001/virtax-sentry/bench-splice:0.1.0"
+command = ["/bin/bench-splice"]
+
+[cluster.host_services.config]
+allow = ["example.com", "load.example.com"]
+upstream_dns = "198.51.100.53:53"
+relay = "splice"
+
+[[cluster.host_services]]
+name = "bench-copy"
+at = "10.64.255.251"
+image = "<WORKER_HOST_IP>:5001/virtax-sentry/bench-splice:0.1.0"
+command = ["/bin/bench-splice"]
+
+[cluster.host_services.config]
+allow = ["example.com", "load.example.com"]
+upstream_dns = "198.51.100.53:53"
+relay = "copy"

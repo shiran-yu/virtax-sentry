@@ -1,0 +1,59 @@
+shellcheck ok
+   Compiling sentryd v0.1.0 (/checkout/src/sentryd)
+    Finished `release` profile [optimized] target(s) in 31.84s
+== install
+ok   refuses without root
+ok   refuses without binaries, changing nothing
+ok   nothing changed
+ok   installs
+ok   no restart was needed
+ok   the TAP has sentry's program
+CapBnd:	0000000000200001
+NoNewPrivs:	1
+Seccomp:	2
+Max open files            65536                65536                files     
+→ Overall exposure level for sentryd.service: 2.6 OK 🙂
+ok   ctrl.sock is for root and sentry-gw
+ok   the key is for root
+ok   nothing was denied
+ok   the registry serves the image
+ok   the registry is not root
+== upgrade and kill
+ok   installs again
+ok   keeps the policy file
+ok   the programs stay on the TAP
+ok   sentryd is back
+ok   waits for virtax's maps
+ok   starts once they are there
+tries in 5 s after 14 s of failing: 4
+ok   the pause between tries stays near 1 s
+ok   sentryd is back again
+== vx under sudo
+ok   sudo sentryctl arm
+ok   vx ran as the caller, from their home
+sentryctl: mch_1/lan is armed, but it is not known whether its egress in virtax is open now: vx machine egress failed: nothing proves who is calling. See it with: vx machine get -- mch_1. Sign in with vx login, or run it yourself, without sudo: vx machine egress --all -- mch_1 lan
+ok   without a session it says what to do
+== uninstall
+ok   refuses while it cannot know what is armed
+ok   refuses with an armed machine beside a watched one
+ok   refuses with an armed machine that lost a program
+ok   refuses with an armed machine that is not known now
+ok   refuses with an unknown machine, which is dropped now
+ok   refuses with an old sentryd's rows
+ok   refuses with an armed machine that is hibernated
+ok   that changed nothing, and without sentryd the TAP stays guarded
+ok   sentryd runs
+ok   uninstalls beside a running sentryd, without --force
+ok   no program of sentry is left
+ok   nothing is on the TAP
+ok   no user is left
+ok   no file is left
+== uninstall --force
+ok   installs once more
+ok   uninstalls armed machines with --force
+ok   no program of sentry is left
+ok   nothing is on the TAP
+ok   no user is left
+ok   no file is left
+ok   a second time is no error
+ALL OK

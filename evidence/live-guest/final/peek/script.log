@@ -1,0 +1,118 @@
+
+== 21:50:29 build 4314ccee32e4ab23bced7e94ecf21d611ebfbc5f kernel 7.0.0-1024-azure script peek at f02315cc95a0728e0d1b8f3f14b9cf871b1ffaa0
+│ Creating machine mch_909502fae6139f01ebcf
+│ Creating machine mch_041ebd72d7cd59ab2eba
+│ Creating machine mch_a714577b06848e789cd2
+│ Creating machine mch_8448c5510d246d7fc825
+srv=mch_909502fae6139f01ebcf 10.64.0.2 cli=mch_041ebd72d7cd59ab2eba 10.64.0.3 big=mch_a714577b06848e789cd2 10.64.0.4 held=mch_8448c5510d246d7fc825 10.64.0.5
+virtax-mch_8448c5510d246d7fc825 region=region-4 size=536870912 taken=true
+virtax-mch_a714577b06848e789cd2 region=region-3 size=4294967296 taken=true
+virtax-mch_041ebd72d7cd59ab2eba region=region-2 size=536870912 taken=true
+virtax-mch_909502fae6139f01ebcf region=region-1 size=536870912 taken=true
+
+== 21:50:55 a) 512 MiB, one processor
+udp-framed               right      1
+udp-framer-gone          right      1
+udp-mapped-v6            right      1
+udp-port-reused          right      1
+udp-reuseport            right      1
+udp-source-chosen        right      1
+udp-unanswered           right      10
+udp-unconnected          right      10
+udp-with-v6only          right      1
+one lookup, us: median 4394, max 9265, n 270
+tasks: guest lists 104 then 104, steady 103, ours 103 there and 52 above, steady but missing or different 0, other exe 0, only in ours 0
+wrong answers: 0  right: 270  unknown: 0  port taken: 0
+PASS a): check.py ends with: want 0, got 0
+PASS a): wrong answers: want 0, got 0
+PASS a) RIG: cases the guest told: want 270, got 270
+PASS a) RIG: processes compared with the guest's own list, at least 90: want yes, got yes
+
+== 21:51:08 b) 4 GiB: memory above the device hole
+udp-framed               right      1
+udp-framer-gone          right      1
+udp-mapped-v6            right      1
+udp-port-reused          right      1
+udp-reuseport            right      1
+udp-source-chosen        right      1
+udp-unanswered           right      10
+udp-unconnected          right      10
+udp-with-v6only          right      1
+one lookup, us: median 5248, max 8578, n 270
+tasks: guest lists 104 then 104, steady 103, ours 103 there and 66 above, steady but missing or different 0, other exe 0, only in ours 0
+wrong answers: 0  right: 270  unknown: 0  port taken: 0
+PASS b): check.py ends with: want 0, got 0
+PASS b): wrong answers: want 0, got 0
+PASS b) RIG: cases the guest told: want 270, got 270
+PASS b) RIG: processes compared with the guest's own list, at least 90: want yes, got yes
+
+== 21:51:23 c) while processes come and go
+udp-connected-elsewhere  right      1
+udp-framed               right      1
+udp-framer-gone          right      1
+udp-mapped-v6            right      1
+udp-port-reused          right      1
+udp-reuseport            right      1
+udp-source-chosen        right      1
+udp-unanswered           right      10
+udp-unconnected          right      10
+udp-with-v6only          right      1
+one lookup, us: median 10514, max 51545, n 270
+wrong answers: 0  right: 269  unknown: 1  port taken: 0
+PASS c): check.py ends with: want 0, got 0
+PASS c): wrong answers: want 0, got 0
+PASS c) RIG: processes that came and went, at least 1000: want yes, got yes
+
+== 21:52:03 d) with 2,000 more processes and 20,000 more sockets
+udp-connected-elsewhere  right      1
+udp-framed               right      1
+udp-framer-gone          right      1
+udp-mapped-v6            right      1
+udp-port-reused          right      1
+udp-reuseport            right      1
+udp-source-chosen        right      1
+udp-unanswered           right      10
+udp-unconnected          right      10
+udp-with-v6only          right      1
+one lookup, us: median 49032, max 132794, n 270
+wrong answers: 0  right: 269  unknown: 0  port taken: 1
+PASS d): check.py ends with: want 0, got 0
+PASS d): wrong answers: want 0, got 0
+
+== 21:52:27 e) the senders behind sentry's own events, by the ends the event names
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#279","at_the_machine#380"]}
+20 processes whose packets nobody should get, 20 different connections in the events
+PASS e) RIG: TCP connections in the events, at least 10: want yes, got yes
+PASS e) RIG: UDP in the events, at least 10: want yes, got yes
+right   case drop-fqdn_not_granted tcp 10.64.0.5:51028 192.0.2.10:443 4 
+    held state=2 match=connection sockets=1 unheld=0 holders=1
+  pid=67/4 ppid=62 uid=0 kernel=false started_ns=93806195325 namespace=first name=denied-0 exe=/usr/local/bin/python3.14
+right   case dns_bypass-direct_dns_bypass udp 10.64.0.5:60982 192.0.2.30:53 5 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=68/5 ppid=62 uid=0 kernel=false started_ns=93807624527 namespace=first name=asks-0 exe=/usr/local/bin/python3.14
+dns_bypass-direct_dns_bypass right      10
+drop-fqdn_not_granted    right      10
+one lookup, us: median 1640, max 2159, n 20
+wrong answers: 0  right: 20  unknown: 0  port taken: 0
+PASS e): check.py ends with: want 0, got 0
+PASS e): wrong answers: want 0, got 0
+
+== 21:52:34 checks
+PASS a): check.py ends with: want 0, got 0
+PASS a): wrong answers: want 0, got 0
+PASS a) RIG: cases the guest told: want 270, got 270
+PASS a) RIG: processes compared with the guest's own list, at least 90: want yes, got yes
+PASS b): check.py ends with: want 0, got 0
+PASS b): wrong answers: want 0, got 0
+PASS b) RIG: cases the guest told: want 270, got 270
+PASS b) RIG: processes compared with the guest's own list, at least 90: want yes, got yes
+PASS c): check.py ends with: want 0, got 0
+PASS c): wrong answers: want 0, got 0
+PASS c) RIG: processes that came and went, at least 1000: want yes, got yes
+PASS d): check.py ends with: want 0, got 0
+PASS d): wrong answers: want 0, got 0
+PASS e) RIG: TCP connections in the events, at least 10: want yes, got yes
+PASS e) RIG: UDP in the events, at least 10: want yes, got yes
+PASS e): check.py ends with: want 0, got 0
+PASS e): wrong answers: want 0, got 0
+17 passed, 0 failed

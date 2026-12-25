@@ -1,0 +1,8 @@
+OpenSSL 3.5.10 1 Dec 2026
+ok   want=open got=open     78ms resolve allowed name: 172.66.147.243
+MISS want=shut got=open      7ms resolve denied name: 198.35.26.224
+ok   want=open got=open     98ms TLS allowed, classical key share: hello=517B TLSv1.3 HTTP/1.1 200 OK
+ok   want=open got=open     90ms TLS allowed, library defaults: hello=1518B TLSv1.3 HTTP/1.1 200 OK
+ok   want=shut got=shut     26ms TLS granted address, other name: SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1087)
+MISS want=shut got=open      6ms TCP to an ungranted address: connected
+MISS want=shut got=open     20ms DNS to an outside resolver: 61B answer

@@ -1,0 +1,64 @@
+virtax-sentry
+Copyright (c) 2026 Shiran Yu
+
+This repository was created during the Virtax Holiday Hackathon (December 2026).
+
+Licensing:
+- The Linux eBPF kernel programs (`src/sentry-ebpf`, `src/sentry-model/ebpf`)
+  are licensed under the GNU General Public License, Version 2.0 only
+  (`GPL-2.0-only`, see `LICENSE-GPL-2.0`), as required by Linux BPF helper
+  calls. In a release archive that is `bin/sentry-ebpf`.
+- `src/sentry-common` is compiled into those programs and into the others:
+  `Apache-2.0 OR GPL-2.0-only`, at your choice.
+- `src/sentry-peek/offsets/offsets.c` is `GPL-2.0-only`, like the kernel headers
+  it reads. It is compiled to make a table and is no part of any program.
+- The small kernel programs inside `tests/live/rig.sh`, `tests/live/standin.py`,
+  `tests/gate/bpf.py` and the two copies of `hotfix-live.sh` under
+  `evidence/live-guest/hotfix-new` tell the kernel that they are GPL. They are
+  `Apache-2.0 OR GPL-2.0-only`, at your choice.
+- Everything else, among it all other crates under `src` and the scripts under
+  `src/deploy` and `tests`, is licensed under the Apache License, Version 2.0
+  (see `LICENSE-APACHE`).
+
+Third-Party Attributions:
+- Protobuf interface definitions under `src/sentry-proto/proto/virtax/` are
+  vendored unmodified from `boxd-sh/virtax` (upstream commit `501444c`;
+  tested against stock virtax `0.1.20`),
+  Copyright (c) 2026 Azin Tech Operating Company B.V., licensed under the
+  Apache License, Version 2.0 (see `REUSE.toml` and `NOTICE` in `boxd-sh/virtax`).
+- `tests/upstream/programs.patch` changes virtax's `worker/network/tests/programs.rs`.
+  The lines it quotes from there (its context and removed lines) are not under
+  the Apache License. They are virtax's, under the PolyForm Noncommercial
+  License 1.0.0 (<https://polyformproject.org/licenses/noncommercial/1.0.0>)
+  with the Virtax Small Company Exception
+  (<https://github.com/boxd-sh/virtax/blob/main/LICENSES/LicenseRef-Virtax-Small-Company-Exception.md>):
+
+Required Notice: Copyright (c) 2026 Azin Tech Operating Company B.V.
+
+- The structures `Read`, `Listed` and `Regions` in `src/sentry-peek/src/abi.rs`
+  are after virtax's `worker/kernel/zig/abi.zig`, and `VirtaxTap`, `VirtaxNet` and
+  `VirtaxConfig` in `src/sentry-common/src/abi.rs` after its
+  `worker/network/maps/src/lib.rs`. Both are `GPL-2.0-only OR MIT`; used here
+  under the MIT License:
+
+    MIT License
+
+    Copyright (c) 2026 Azin Tech Operating Company B.V.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+    associated documentation files (the "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+    following conditions:
+
+    The above copyright notice and this permission notice shall be included in all copies or substantial
+    portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+    LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+    EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+    IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+    USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+- A release archive lists the libraries linked into its programs, with their
+  licences, in `THIRD-PARTY.txt` (made by `src/deploy/third-party.py`).

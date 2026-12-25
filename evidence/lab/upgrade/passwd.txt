@@ -1,0 +1,9 @@
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin$
+bin:x:2:2:bin:/bin:/usr/sbin/nologin$
+none: gw_uids=[999]
++::::::$
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin$
++: gw_uids=[]
+$
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin$
+empty: gw_uids=[]

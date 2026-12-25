@@ -1,0 +1,114 @@
+
+== 11:56:35 take A of build a604027fcb395d2ba304cc0f1faeaa43e7e845c6, film at 602e362
+asciinema 2.4.0
+tmux 3.6
+
+== 11:56:43 machines
+declare -A M=([open]="mch_584f71403f12b3c17263" [root]="mch_20dc3103a6350cd31dcd" )
+ok  the board reads the counters and the machines: yes
+armed machine=mch_20dc3103a6350cd31dcd vm=10.64.0.2 policy=1 chain=[sentry_ingress#251 -> at_the_machine#195] egress=unchanged (--no-lift-egress)
+PASS /job.py in open is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in root is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+
+== 11:56:46 before the camera runs
+ok  open asks for store.example: answered
+ok  open asks for drop.example: answered
+ok  open asks the host that the policy does not name: you reached the denied host
+ok  sentry holds for root: yes 20000000
+ok  and for open: NO none
+9019348
+capture and four copies: 1505 ms; root has 9333974
+9753406
+
+== 11:56:51 shot 2: before
+11431550
+209872
+20031570
+-- a2
+ OLD BUILD a604027   a machine with a policy and a budget is forked four times                   
+
+          sentry holds for it        counted outside the node
+machine   policy   budget spent      denied host    arrived                  20 MB
+root      yes      14.3 of 20.0 MB     0 packets    14.7 MB  ███████████████     │
+f1        NO       none                5 packets     2.9 MB  ███
+f2        NO       none                0 packets     2.9 MB  ███
+f3        NO       none                0 packets     2.9 MB  ███
+f4        NO       none                0 packets     2.8 MB  ███
+
+
+together  over budget                               26.3 MB  ████████████████████│██████
+
+open      NO       none                5 packets     6.2 MB  ██████
+denied host: 198.51.100.2, not in root's policy.   open: a machine that never had one
+$ vx machine exec --no-terminal $root -- wget -T 2 -qO- http://198.51.100.2
+wget: download timed out
+$ for n in f1 f2 f3 f4; do
+>   vx machine create ${disk[$n]} --point $point --name $n --net eth0=$net >/dev/null
+> done
+$ vx machine exec --no-terminal $f1 -- wget -T 2 -qO- http://198.51.100.2
+you reached the denied host
+$
+PASS a2: lines that stood on screen other than meant: want 0, got 0
+PASS a2: words of a broken line in the recording: want 0, got 0
+PASS root when the loop was typed, 10.5 to 11.5 MB: want yes, got yes
+PASS sentry holds for root: policy, budget: want yes 20000000, got yes 20000000
+PASS sentry holds for the forks: policy, budget: want 4 NO none, got 4 NO none
+PASS root's request to the denied host: packets that arrived: want 0, got 0
+PASS and it ended on screen with a time-out: want 1, got 1
+PASS packets sentry dropped by policy for root while it asked: more than 0: want yes, got yes
+PASS f1's request to the denied host: packets that arrived, more than 0: want yes, got yes
+PASS and its answer stood on screen: want 1, got 1
+PASS the tree got more than its budget (21,000,000): want yes, got yes
+PASS forks that sent over 500 kB more in the 5.5 s after it: want 4, got 4
+PASS what virtax lets out of the forks: want 4 everything, got 4 everything
+PASS /job.py in f1 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f2 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f3 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f4 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+
+== 11:57:16 off camera: root alone, on the same budget
+ OLD BUILD a604027   a machine with a policy and a budget is forked four times                   
+
+          sentry holds for it        counted outside the node
+machine   policy   budget spent      denied host    arrived                  20 MB
+root      yes      20.0 of 20.0 MB     0 packets    20.6 MB  ████████████████████│█
+f1        NO       none                5 packets     3.0 MB  ███
+f2        NO       none                0 packets     3.0 MB  ███
+f3        NO       none                0 packets     3.0 MB  ███
+f4        NO       none                0 packets     3.0 MB  ███
+
+
+together  over budget                               32.7 MB  ████████████████████│█████████████
+
+open      NO       none                5 packets     7.7 MB  ████████
+denied host: 198.51.100.2, not in root's policy.   open: a machine that never had one
+PASS root alone: sentry's own count when it stopped, 20,000,000 to 20,100,000: want yes, got yes
+PASS root alone: data the server read, 19,000,000 to 20,000,000: want yes, got yes
+PASS root alone: more bytes in the next 4 s: want 0, got 0
+PASS open in the same 4 s: over 500 kB: want yes, got yes
+
+== 11:57:22 checks of take A, build a604027fcb395d2ba304cc0f1faeaa43e7e845c6
+PASS /job.py in open is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in root is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS a2: lines that stood on screen other than meant: want 0, got 0
+PASS a2: words of a broken line in the recording: want 0, got 0
+PASS root when the loop was typed, 10.5 to 11.5 MB: want yes, got yes
+PASS sentry holds for root: policy, budget: want yes 20000000, got yes 20000000
+PASS sentry holds for the forks: policy, budget: want 4 NO none, got 4 NO none
+PASS root's request to the denied host: packets that arrived: want 0, got 0
+PASS and it ended on screen with a time-out: want 1, got 1
+PASS packets sentry dropped by policy for root while it asked: more than 0: want yes, got yes
+PASS f1's request to the denied host: packets that arrived, more than 0: want yes, got yes
+PASS and its answer stood on screen: want 1, got 1
+PASS the tree got more than its budget (21,000,000): want yes, got yes
+PASS forks that sent over 500 kB more in the 5.5 s after it: want 4, got 4
+PASS what virtax lets out of the forks: want 4 everything, got 4 everything
+PASS /job.py in f1 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f2 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f3 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f4 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS root alone: sentry's own count when it stopped, 20,000,000 to 20,100,000: want yes, got yes
+PASS root alone: data the server read, 19,000,000 to 20,000,000: want yes, got yes
+PASS root alone: more bytes in the next 4 s: want 0, got 0
+PASS open in the same 4 s: over 500 kB: want yes, got yes
+23 passed, 0 failed

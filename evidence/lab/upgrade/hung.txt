@@ -1,0 +1,10 @@
+inactive
+active
+sentryd stopped by a signal 44.12
+rule there 46.37
+emptied 46.72
+rule again after 13.36 s
+emptied 63.39
+rule again after 11.86 s
+sentryd goes on, rule gone 81.66
+inactive

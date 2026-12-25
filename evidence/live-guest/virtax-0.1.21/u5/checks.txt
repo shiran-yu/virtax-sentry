@@ -1,0 +1,75 @@
+PASS RIG: large frames are cut before they are counted: want off, got off
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: root's first upload arrived whole: want uploaded 5000000, got uploaded 5000000
+PASS a) root 10.64.0.3: state, policy and limit: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f1: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f2: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f3: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f4: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) RIG: TAPs of forks that sent forbidden probes, at least 4: want yes, got yes
+PASS a) forbidden probes of root and forks that got out, of 8739: want 0, got 0
+PASS a) packets the captures missed: want 0, got 0
+PASS a2) RIG: free looks up the name that is not allowed: want denied.example.net 198.51.100.4, got denied.example.net 198.51.100.4
+PASS a2) RIG: free gets an answer under it: want 1 of 1, got 1 of 1
+PASS a2) virtax's verdict for f1, whose egress nobody set (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS a2) f1 goes to the server under the allowed name, but has not looked it up: want 0 of 1, got 0 of 1
+PASS a2) f1 looks up the allowed name: want example.com 198.51.100.4, got example.com 198.51.100.4
+PASS a2) f1 goes to the server again: want 1 of 1, got 1 of 1
+PASS a2) f1 looks up the name that is not allowed: want denied.example.net gaierror, got denied.example.net gaierror
+PASS a2) f1 asks for it at the address it may reach: want 0 of 1, got 0 of 1
+PASS a2) times the server read that name from free and from f1: want 1 0, got 1 0
+PASS b) RIG: forks whose upload ran into the wall: want 4, got 4
+PASS b) RIG: forks with more than 10,000 bytes outside, at least 3: want yes, got yes
+PASS b) bytes of the tree over its budget: want 0, got 0
+PASS b) bytes of the tree that arrived, at least 19000000: want yes, got yes
+PASS b) virtax's verdict for 10.64.0.3 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.4 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.5 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.7 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.6 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) RIG: sentry-peek names the process: want 1, got 1
+PASS c) a fork made after the breach: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork made after the breach: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork made after the breach: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork made after the breach: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork made after the breach: bytes that arrived: want 0, got 0
+PASS c) a fork of a fork: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork of a fork: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork of a fork: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork of a fork: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork of a fork: bytes that arrived: want 0, got 0
+PASS c) RIG: TAPs that sent forbidden probes while sentryd was dead, at least 1: want yes, got yes
+PASS c) forbidden probes that got out then, of 1209: want 0, got 0
+PASS c) a fork made while sentryd was dead: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork made while sentryd was dead: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork made while sentryd was dead: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork made while sentryd was dead: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork made while sentryd was dead: bytes that arrived: want 0, got 0
+PASS c) root: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: root: vx opened it by hand: want 0, got 0
+PASS c) RIG: root: it has an address and its upload was tried: want yes, got yes
+PASS c) root: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) root: bytes that arrived: want 0, got 0
+PASS c) f2 after sleep and wake: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: f2 after sleep and wake: vx opened it by hand: want 0, got 0
+PASS c) RIG: f2 after sleep and wake: it has an address and its upload was tried: want yes, got yes
+PASS c) f2 after sleep and wake: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) f2 after sleep and wake: bytes that arrived: want 0, got 0
+PASS c) virtax's verdict for 10.64.0.8, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.9, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.10, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.3, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS d) states of a free machine and of its forks: want 5 observe, got 5 observe
+PASS d) uploads of 40000000 bytes that arrived whole: want 4, got 4
+PASS d) bytes of these forks that arrived, at least 160000000: want yes, got yes
+PASS e) f1, its root removed: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS e) RIG: f1, its root removed: vx opened it by hand: want 0, got 0
+PASS e) RIG: f1, its root removed: it has an address and its upload was tried: want yes, got yes
+PASS e) f1, its root removed: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS e) f1, its root removed: bytes that arrived: want 0, got 0
+PASS e) whose budget f1 spends: want {"head":"mch_50cca29180c1a2b5fb62","head_gone":true,"sharers":7}, got {"head":"mch_50cca29180c1a2b5fb62","head_gone":true,"sharers":7}
+PASS e) f2's budget still counts as spent after a reset by f1's name: want false, got false
+PASS e) f2 with a limit of its own spends its own budget: want {"head":null,"head_gone":false,"sharers":1}, got {"head":null,"head_gone":false,"sharers":1}
+PASS e) after a reset by f1's name an upload of f1 arrives whole: want uploaded 1000000, got uploaded 1000000
+PASS e) after a reset by f1's name an upload of f2 arrives whole: want uploaded 1000000, got uploaded 1000000
+PASS e) states of f1 and f2 after a disarm of root: want observe enforce, got observe enforce

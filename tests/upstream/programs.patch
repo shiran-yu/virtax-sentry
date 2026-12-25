@@ -1,0 +1,289 @@
+virtax's own packet tests with sentry's programs around the machine's, as on a TAP. For virtax at
+501444c136d27c0c6f71014220f33bbe13d23a20 (git apply programs.patch), root, Linux 6.6 or later:
+
+  T=$(cargo test -p virtax-network --test programs --no-run 2>&1 | sed -n 's/.*(\(.*\))$/\1/p')
+  sudo systemd-run -q --wait --pipe -p MemoryMax=1G -p MemorySwapMax=0 --setenv=SENTRY_OBJECT=/path/sentry-ebpf \
+    --setenv=SENTRY_POLICY=off "$T" --ignored --test-threads=1
+  One test at a time: every one loads all maps again, side by side they ran a 3 GB machine out of memory.
+  SENTRY_OBJECT=none     virtax alone. Left out, every test fails: sudo and systemd-run drop variables set in front of
+                         them, and without sentry the tests pass just as well.
+  SENTRY_POLICY=on       a policy without any site. Tests in which the machine gets a frame through may fail then, and
+                         tests that want virtax to count a drop: sentry drops it first. "left: 7, right: 2" would be bad,
+                         a frame that virtax drops and that got through.
+  The line "SENTRY: ..." in the output is the tested object's sha256 and the policy.
+
+diff --git a/worker/network/tests/programs.rs b/worker/network/tests/programs.rs
+index 3d681b5..9a3847c 100644
+--- a/worker/network/tests/programs.rs
++++ b/worker/network/tests/programs.rs
+@@ -171,6 +171,7 @@ struct Run {
+ 
+ struct Kernel {
+     ebpf: Ebpf,
++    sentry: Option<Ebpf>,
+     _pins: Pins,
+ }
+ 
+@@ -220,7 +221,12 @@ impl Kernel {
+                 .expect("the program is a classifier");
+             classifier.load().expect("the verifier accepts the program");
+         }
+-        let mut kernel = Self { ebpf, _pins: pins };
++        let sentry = sentry::load(pins.directory.path());
++        let mut kernel = Self {
++            ebpf,
++            sentry,
++            _pins: pins,
++        };
+         kernel.fill();
+         kernel
+     }
+@@ -360,6 +366,10 @@ impl Kernel {
+             ifindex: LOOPBACK,
+             ..SkBuff::default()
+         };
++        let packet = &match self.through_sentry("sentry_ingress", packet) {
++            Ok(packet) => packet,
++            Err(dropped) => return dropped,
++        };
+         self.run(Program::AtTheMachine, packet, &context)
+     }
+ 
+@@ -367,7 +377,8 @@ impl Kernel {
+         let mut context = SkBuff::default();
+         context.cb[0] = u32::from_be_bytes(wrapper);
+         context.cb[1] = wrapping;
+-        self.run(Program::FromOtherHosts, packet, &context)
++        let run = self.run(Program::FromOtherHosts, packet, &context);
++        self.told_to_sentry(run)
+     }
+ 
+     /// A packet another worker sent on, naming the ingress node it came
+@@ -381,7 +392,35 @@ impl Kernel {
+     }
+ 
+     fn sent_by_this_host(&mut self, packet: &[u8]) -> Run {
+-        self.run(Program::FromThisHost, packet, &SkBuff::default())
++        let run = self.run(Program::FromThisHost, packet, &SkBuff::default());
++        self.told_to_sentry(run)
++    }
++
++    /// The packet as sentry's program on the machine's tap leaves it, or a
++    /// drop as [`Program::AtTheMachine`] never saw it.
++    fn through_sentry(&mut self, program: &str, packet: &[u8]) -> Result<Vec<u8>, Run> {
++        let Some(sentry) = &self.sentry else {
++            return Ok(packet.to_vec());
++        };
++        match sentry::run(sentry, program, packet) {
++            (DROPPED, packet) => Err(Run {
++                action: DROPPED,
++                packet,
++                trace: UNTOUCHED,
++            }),
++            (_, packet) => Ok(packet),
++        }
++    }
++
++    /// What is handed to the sender's tap passes sentry's program there.
++    fn told_to_sentry(&mut self, run: Run) -> Run {
++        if run.action != REDIRECTED || run.trace.ifindex != LOOPBACK {
++            return run;
++        }
++        match self.through_sentry("sentry_egress", &run.packet) {
++            Ok(packet) => Run { packet, ..run },
++            Err(dropped) => dropped,
++        }
+     }
+ 
+     fn run(&mut self, program: Program, packet: &[u8], context: &SkBuff) -> Run {
+@@ -440,6 +479,165 @@ impl Kernel {
+     }
+ }
+ 
++/// virtax-sentry's programs around the machine's own, from the object that
++/// SENTRY_OBJECT names, or none at all if that says "none". SENTRY_POLICY=on
++/// enforces a policy that names no site; with "off" sentry only looks on.
++mod sentry {
++    use super::*;
++
++    const MACHINE: u32 = 1;
++    /// The size of sentry's Counters, and where its drops begin.
++    const COUNTERS: usize = 1096;
++    const DROPS: std::ops::Range<usize> = 48..560;
++
++    /// The object, and whether it enforces. Panics if the variables do not
++    /// say: sudo and systemd-run drop them, and a run without sentry passes
++    /// just as well.
++    fn asked() -> Option<(String, bool)> {
++        let object = std::env::var("SENTRY_OBJECT")
++            .expect("SENTRY_OBJECT must name sentry's object, or say none");
++        let policy = std::env::var("SENTRY_POLICY").ok();
++        match (object.as_str(), policy.as_deref()) {
++            ("none", None) => None,
++            ("none", Some(_)) => panic!("SENTRY_POLICY without an object"),
++            (_, Some("on")) => Some((object, true)),
++            (_, Some("off")) => Some((object, false)),
++            _ => panic!("SENTRY_POLICY must be on or off, not {policy:?}"),
++        }
++    }
++
++    /// Says on the terminal, past the test runner's capture, what was tested.
++    pub fn say() {
++        let what = match asked() {
++            None => "none".to_owned(),
++            Some((object, on)) => {
++                let sum = Command::new("sha256sum")
++                    .arg(&object)
++                    .output()
++                    .expect("sha256sum runs");
++                assert!(sum.status.success(), "sha256sum {object}");
++                let sum = String::from_utf8_lossy(&sum.stdout).trim().to_owned();
++                format!("{sum}, policy {}", if on { "on" } else { "off" })
++            }
++        };
++        use std::io::Write;
++        writeln!(std::io::stderr(), "SENTRY: {what}").expect("the terminal");
++    }
++
++    /// Frames of the machine that sentry's own program let through, and dropped.
++    pub fn judged(sentry: &Ebpf) -> (u64, u64) {
++        let map = aya::maps::PerCpuHashMap::<_, u32, [u8; COUNTERS]>::try_from(
++            sentry.map("SENTRY_COUNTERS").expect("sentry has the map"),
++        )
++        .expect("a hash per processor");
++        let word = |of: &[u8]| u64::from_ne_bytes(of.try_into().expect("eight bytes"));
++        let (mut passed, mut dropped) = (0, 0);
++        for each in map.get(&MACHINE, 0).expect("the counters").iter() {
++            passed += word(&each[16..24]);
++            dropped += each[DROPS].chunks(8).map(word).sum::<u64>();
++        }
++        (passed, dropped)
++    }
++
++    fn set<K: Pod, V: Pod>(ebpf: &mut Ebpf, name: &str, key: K, value: V) {
++        HashMap::try_from(ebpf.map_mut(name).expect("sentry has the map"))
++            .expect("a hash")
++            .insert(&key, &value, 0)
++            .unwrap_or_else(|error| panic!("{name}: {error}"));
++    }
++
++    pub fn load(pins: &std::path::Path) -> Option<Ebpf> {
++        let (object, on) = asked()?;
++        let object = std::fs::read(object).expect("sentry's object");
++        let mut ebpf = EbpfLoader::new()
++            .default_map_pin_directory(pins)
++            .load(&object)
++            .expect("sentry's programs load");
++        for (_, program) in ebpf.programs_mut() {
++            let program: &mut SchedClassifier = program.try_into().expect("a classifier");
++            program.load().expect("the verifier accepts sentry");
++        }
++        let hello = ebpf.program("sentry_hello").map(|program| {
++            let program: &SchedClassifier = program.try_into().expect("a classifier");
++            program
++                .fd()
++                .expect("loaded")
++                .try_clone()
++                .expect("a descriptor")
++        });
++        if let Some(hello) = hello {
++            let jump = ebpf.map_mut("SENTRY_JUMP").expect("sentry has the map");
++            aya::maps::ProgramArray::try_from(jump)
++                .and_then(|mut jump| jump.set(0, &hello, 0))
++                .expect("the tail call");
++        }
++        // The layouts are those of sentry_common::v2.
++        let words = |of: &[u32]| of.iter().flat_map(|w| w.to_ne_bytes()).collect::<Vec<u8>>();
++        let mut node = [0u8; 40];
++        node[..12].copy_from_slice(&words(&[
++            u32::from_be_bytes(GATEWAY),
++            u32::from_be_bytes(SERVICE),
++            0xffc0_0000,
++        ]));
++        node[20..24].copy_from_slice(&u32::from(!on).to_ne_bytes());
++        Array::<_, [u8; 40]>::try_from(ebpf.map_mut("SENTRY_NODE").expect("sentry has the map"))
++            .and_then(|mut map| map.set(0, &node, 0))
++            .expect("the node");
++        let mut tap = [0u8; 32];
++        let sender = u32::from_be_bytes(SENDER);
++        let flags = if on { 0b1_1011 } else { 0 };
++        tap[..20].copy_from_slice(&words(&[MACHINE, sender, flags, 1, MACHINE]));
++        tap[20..22].copy_from_slice(&[if on { 2 } else { 1 }, 1]);
++        set(&mut ebpf, "SENTRY_TAPS_V2", LOOPBACK, tap);
++        set(&mut ebpf, "SENTRY_FLOWS_MADE", MACHINE, 0u64);
++        set(&mut ebpf, "SENTRY_FLOWS_GONE", MACHINE, 0u64);
++        set(&mut ebpf, "SENTRY_BUDGET", MACHINE, [0u8; 24]);
++        set(&mut ebpf, "SENTRY_SPENT", MACHINE, [0u8; 24]);
++        set(&mut ebpf, "SENTRY_RATE_V2", MACHINE, [0u8; 32]);
++        let processors = aya::util::nr_cpus().expect("the processors").get() as usize;
++        let nothing = aya::maps::PerCpuValues::try_from(vec![[0u8; COUNTERS]; processors])
++            .expect("one for each");
++        aya::maps::PerCpuHashMap::try_from(
++            ebpf.map_mut("SENTRY_COUNTERS").expect("sentry has the map"),
++        )
++        .and_then(|mut map| map.insert(&MACHINE, nothing, 0))
++        .expect("the counters");
++        Some(ebpf)
++    }
++
++    pub fn run(ebpf: &Ebpf, program: &str, packet: &[u8]) -> (i32, Vec<u8>) {
++        let program: &SchedClassifier = ebpf
++            .program(program)
++            .expect("sentry has the program")
++            .try_into()
++            .expect("a classifier");
++        let context = SkBuff {
++            ifindex: LOOPBACK,
++            ..SkBuff::default()
++        };
++        let mut out = vec![0u8; 4096];
++        let mut attr = TestRun {
++            program: u32::try_from(program.fd().expect("loaded").as_fd().as_raw_fd())
++                .expect("a descriptor"),
++            size_in: u32::try_from(packet.len()).expect("a packet size"),
++            size_out: u32::try_from(out.len()).expect("a buffer size"),
++            data_in: packet.as_ptr() as u64,
++            data_out: out.as_mut_ptr() as u64,
++            repeat: 1,
++            context_size_in: u32::try_from(size_of::<SkBuff>()).expect("a context size"),
++            context_in: (&raw const context) as u64,
++            ..TestRun::default()
++        };
++        // SAFETY: attr is a BPF_PROG_TEST_RUN request whose pointers address live buffers of the sizes it gives.
++        let ran =
++            unsafe { libc::syscall(libc::SYS_bpf, TEST_RUN, &raw mut attr, size_of::<TestRun>()) };
++        assert_eq!(ran, 0, "sentry: {}", std::io::Error::last_os_error());
++        out.truncate(usize::try_from(attr.size_out).expect("a packet size"));
++        // TCX_NEXT is -1.
++        (attr.retval as i32, out)
++    }
++}
++
+ fn here(network: u64, tap: u32) -> Net {
+     Net {
+         network,
+@@ -665,6 +863,24 @@ fn delivered_as_from_the_gateway(run: &Run, sent: &[u8], receiver: Address) {
+     assert_eq!(run.packet[12..], sent[12..]);
+ }
+ 
++/// Every other test would pass just as well if sentry were not there.
++#[test]
++#[ignore = "needs CAP_BPF: ./check runs it with sudo"]
++fn sentry_is_there_and_judges_unless_told_to_stay_away() {
++    sentry::say();
++    let mut kernel = Kernel::new();
++    let _ = kernel.sent_by_the_machine(&tcp_from_sender(SERVICE, 53));
++    let _ = kernel.sent_by_the_machine(&tcp_from_sender(OUTSIDE, 443));
++    if let Some(sentry) = &kernel.sentry {
++        let on = std::env::var("SENTRY_POLICY").is_ok_and(|policy| policy == "on");
++        let (passed, dropped) = sentry::judged(sentry);
++        assert!(
++            if on { dropped > 0 } else { passed == 2 },
++            "sentry let {passed} frames of 2 through and counted {dropped} drops"
++        );
++    }
++}
++
+ #[test]
+ #[ignore = "needs CAP_BPF: ./check runs it with sudo"]
+ fn an_arp_request_is_answered_with_the_gateway() {

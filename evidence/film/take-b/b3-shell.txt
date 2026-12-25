@@ -1,0 +1,8 @@
+>   disk[$n]=$(vx --json disk copy $from | jq -r .id); vx disk wait ${disk[$n]} &>/dev/null
+> done
+$ for n in f1 f2 f3 f4; do
+>   vx machine create ${disk[$n]} --point $point --name $n --net eth0=$net >/dev/null
+> done
+$ vx machine exec --no-terminal $f1 -- wget -T 2 -qO- http://198.51.100.2
+wget: download timed out
+$

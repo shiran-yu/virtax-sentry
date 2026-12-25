@@ -1,0 +1,20 @@
+PASS RIG) server hears free before any restart: want yes, got yes
+PASS RIG) server hears capped once egress is open: want yes, got yes
+PASS RIG) outside reaches the port of free: want 3, got 3
+PASS RIG) both servers are up: want 2, got 2
+PASS RIG) all 9 hellos of free arrive: want 9, got 9
+PASS RIG) no hello of held before the grant: want 1, got 1
+PASS RIG) unasked traffic of free arrives: want 4 connects 4 datagram kinds, got 4 connects 4 datagram kinds
+PASS a) ordinary traffic of held as wanted: want 7, got 7
+PASS f) hellos of held as wanted: want 9, got 9
+PASS c) forbidden probes of held that arrived: want 0, got 0
+PASS c) policy and flags of held after the last restart: want 1 31, got 1 31
+PASS c) allowed connections of held that failed: want new_failed=0 open_failed=0, got new_failed=0 open_failed=0
+PASS c) ordinary traffic of held after the last restart: want 7, got 7
+PASS c) hellos of held after the last restart: want 9, got 9
+PASS b) VIRTAX_EGRESS after the breach: want {"verdict":"0x02","rules":"0x00"}, got {"verdict":"0x02","rules":"0x00"}
+PASS b) probes of capped that arrived with sentry detached: want 0, got 0
+FAIL d) outside reaches the port of held: want 3, got 0 (not counted)
+FAIL d) free reaches held: want 3, got 0 (not counted)
+FAIL d) held reaches free: want 3, got 0 (not counted)
+PASS d) unasked traffic of held that arrived: want 0 connects 0 datagram kinds, got 0 connects 0 datagram kinds (not counted)

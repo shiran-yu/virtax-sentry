@@ -1,0 +1,38 @@
+== links
+vx-ing(4) tcx/ingress from_the_ingress prog_id 158 link_id 11 
+virtax-net-tun(5) tcx/ingress sentry_gate_tun prog_id 312 link_id 14 
+virtax-net-tun(5) tcx/ingress from_other_hosts prog_id 245 link_id 12 
+virtax-net-tun(5) tcx/egress sentry_gate_out prog_id 314 link_id 17 
+virtax-net0(6) tcx/ingress sentry_gate_in prog_id 309 link_id 15 
+virtax-net0(6) tcx/egress from_this_host prog_id 246 link_id 13 
+vx-ing0(2) tcx/ingress sentry_gate_in prog_id 309 link_id 16 
+== ordinary traffic, gate on
+│ Waiting for the disk dsk_de15b56c69731d2c571b…
+│ Creating machine mch_ae9a0d2e4682aed9b3b0
+│ Waiting for the disk dsk_97f3d78b1fc478c0449e…
+│ Creating machine mch_ff9b6cf03ee79d9833b8
+plain=mch_ae9a0d2e4682aed9b3b0 10.64.0.2 peer=mch_ff9b6cf03ee79d9833b8 10.64.0.3
+ok   DNS and HTTP to the outside: 
+ok   HTTPS, larger answer: 577 bytes
+ok   HTTP to a machine on the same network: hello
+ok   the node's own published port, from a machine: hello
+ok   no frame of served machines was unstamped
+== a machine starts while sentryd is stopped
+│ Waiting for the disk dsk_a1a3b6a2302003bd3170…
+│ Creating machine mch_304bbc7eac535d5526d1
+late=mch_304bbc7eac535d5526d1 10.64.0.4
+ok   sentryd stopped: 0 frames left, unstamped +152
+ok   sentryd back: 144 frames left, unstamped +0
+late's link: if_9
+== its link goes
+ok   link gone: 0 frames left, unstamped +151
+   {"status":"ok","message":"mode=0 gate_off=1"}
+ok   gate off: 144 frames left, unstamped +0
+   {"status":"ok","message":"mode=0 gate_off=0"}
+ok   gate on: 0 frames left, unstamped +150
+   {"status":"ok","message":"mode=1 gate_off=0"}
+ok   observe: 144 frames left, unstamped +150
+   {"status":"ok","message":"mode=0 gate_off=0"}
+ok   enforce: 0 frames left, unstamped +150
+0
+bad=0

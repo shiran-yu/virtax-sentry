@@ -1,0 +1,119 @@
+Thu Dec 24 21:51:50 UTC 2026
+7.0.0-48-generic
+178965e13812a25bb6e8c0d24be67313b9471d1918d3ffce86f039df08aeb60d  rep-node/bin/sentry-ebpf
+214519dacfcf91ab050cfaf73caa1c7036072e5640e3b16952b4233a50c5547f  rep-node/bin/sentry-gw
+21b9b8b5f3e4f5117315fd0f6f840c7f6af0f94d9d4ec2e44aa2f6c1d4fbc9f1  rep-node/bin/sentry-peek
+2881340ea23b4564d66c28eeea263fe06a9a2027df744bb1b8c38d54510be39e  rep-node/bin/sentry-proof
+bc4cbfcaf08960e7ebcdfc263c67daf0b27b61fc2517013706fea0a4917265ab  rep-node/bin/sentryctl
+8231a65960e60b71f0867946b12ab8aec9f1abdd3e609b30b159fc594f8fa9c0  rep-node/bin/sentryd
+== in the box: PID 1 is systemd, starting
+virtax-sentry/sentry-gw:0.1.0@sha256:90a0c1e8115c542513cfcdc172144b01e33fc1750e65f8229a896f5147a3c5c8
+== install
+ok   refuses without root
+ok   refuses without binaries, changing nothing
+ok   refuses an address that is not on this host
+ok   refuses without nft
+ok   nothing changed
+ok   is cut off before a unit runs
+ok   sentryd does not run yet
+ok   does not say installed while the port is taken
+ok   the registry never gives up
+virtax-sentry OCI registry serving http://127.0.0.1:5000/v2/
+ok   nor with somebody else's image on it
+ok   installs after all that
+ok   no restart was needed
+ok   the TAP has sentry's program
+CapBnd:	0000000000200001
+NoNewPrivs:	1
+Seccomp:	2
+Max open files            65536                65536                files     
+→ Overall exposure level for sentryd.service: 2.6 OK 🙂
+ok   ctrl.sock is for root and sentry-gw
+ok   the key is for root
+ok   nothing was denied
+ok   the registry serves the image
+ok   the registry is not root
+== upgrade and kill
+virtax-sentry OCI registry serving http://127.0.0.1:5000/v2/
+ok   an upgrade fails with somebody else on the port
+ok   the old gateway runs on
+ok   an upgrade is cut off with the old image gone
+ok   sentryd runs on
+ok   the old gateway too
+ok   installs again
+ok   the old gateway has ended
+ok   another user's program of that name has not
+ok   the new image is served
+ok   keeps the policy file
+ok   installs without a policy file
+ok   brings no example in place of a deleted one
+ok   the programs stay on the TAP
+ok   sentryd is back
+ok   waits for virtax's maps
+ok   starts once they are there
+tries in 5 s after 14 s of failing: 4
+ok   the pause between tries stays near 1 s
+ok   sentryd is back again
+== vx under sudo
+ok   sudo sentryctl arm
+ok   vx ran as the caller, from their home
+sentryctl: mch_1/lan is armed, but it is not known whether its egress in virtax is open now: vx machine egress failed: nothing proves who is calling. See it with: vx machine get -- mch_1. Sign in with vx login, or run it yourself, without sudo: vx machine egress --all -- mch_1 lan
+ok   without a session it says what to do
+== uninstall
+ok   refuses while it cannot know what is armed
+ok   refuses with an armed machine beside a watched one
+ok   refuses with an armed machine that lost a program
+ok   refuses with an armed machine that is not known now
+ok   refuses with an unknown machine, which is dropped now
+ok   refuses with an old sentryd's rows
+ok   refuses with an armed machine that is hibernated
+ok   that changed nothing, and without sentryd the TAP stays guarded
+ok   sentryd runs
+ok   uninstalls beside a running sentryd and a routed network, without --force
+ok   no program of sentry is left
+ok   nothing is on the TAP
+ok   no user is left
+ok   no file is left
+== uninstall --force
+ok   installs once more
+ok   uninstalls armed machines with --force
+ok   no program of sentry is left
+ok   nothing is on the TAP
+ok   no user is left
+ok   no file is left
+ok   a second time is no error
+ALL OK
+test-install ends with 0
+== boot unit under systemd systemd 259 (259.9-0ubuntu0.1)
+/usr/sbin/nft
+before: unit inactive success, tables 0, questions to the host answered 3 of 3
+started: unit active success, tables 1, questions to the host answered 0 of 3
+table taken away, 0.7 s later: unit active success, tables 1, questions to the host answered 0 of 3
+stopped: unit inactive success, tables 0, questions to the host answered 3 of 3
+gate stands: unit inactive success, tables 0, questions to the host answered 3 of 3
+loop killed, 1 s later: unit active success, tables 1, questions to the host answered 0 of 3
+then the gate stands: unit inactive success, tables 0, questions to the host answered 3 of 3
+killed again, then stopped by hand: unit inactive success, tables 0, questions to the host answered 3 of 3
+Starting virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate stands...
+Started virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate stands.
+virtax-sentry-boot.service: Sent signal SIGKILL to main process 3211 (sh) on client request.
+virtax-sentry-boot.service: Killed unit cgroup '/system.slice/virtax-sentry-boot.service' with SIGKILL on client request.
+virtax-sentry-boot.service: Main process exited, code=killed, status=9/KILL
+virtax-sentry-boot.service: Failed with result 'signal'.
+virtax-sentry-boot.service: Scheduled restart job, restart counter is at 1.
+Starting virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate stands...
+Started virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate stands.
+Stopping virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate stands...
+virtax-sentry-boot.service: Deactivated successfully.
+Stopped virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate stands.
+Failed to reset failed state of unit virtax-sentry-boot.service: Unit virtax-sentry-boot.service not loaded.
+before the host goes down: unit active success, tables 1, questions to the host answered 0 of 3
+boot-vm ends with 0
+== how long an ended program started through sudo is still listed: 30 rounds, right after pkill
+     30 state '', gone after 0 x 10 ms
+Failed to set wall message, ignoring: Unit dbus-org.freedesktop.login1.service failed to load properly, please adjust/correct and reload service manager: File exists
+Call to PowerOff failed: Unit dbus-org.freedesktop.login1.service failed to load properly, please adjust/correct and reload service manager: File exists
+host goes down, after the boot unit has ended: tables 1
+box ends with 0
+all rc 0
+Thu Dec 24 21:53:39 UTC 2026

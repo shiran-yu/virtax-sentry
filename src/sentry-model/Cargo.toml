@@ -1,0 +1,13 @@
+[package]
+name = "sentry-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+sentry-common = { path = "../sentry-common" }
+
+[dev-dependencies]
+# Only its ClientHello reader, as a parser written by somebody else.
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }

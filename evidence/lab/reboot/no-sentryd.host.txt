@@ -1,0 +1,45 @@
+up 0 minutes
+inactive
+active
+active
+active
+sentryctl: cannot reach sentryd at /run/virtax-sentry/ctrl.sock (it answers root only: use sudo): No such file or directory (os error 2)
+table inet virtax-sentry-boot {
+	chain in {
+		type filter hook prerouting priority -20; policy accept;
+		iifname "virtax-net0" counter packets 7368 bytes 456816 drop
+	}
+}
+table ip virtax-single-node {
+	chain out {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s2" ip saddr 10.255.255.248/29 meta l4proto { tcp, udp } masquerade to :32768-65535
+		oifname "enp0s2" ip saddr 10.255.255.248/29 masquerade
+	}
+}
+table ip virtax-net {
+	set nets {
+		type ipv4_addr
+		elements = { 10.64.0.2 }
+	}
+
+	chain out {
+		type nat hook postrouting priority srcnat; policy accept;
+		oifname "enp0s2" ip saddr @nets meta l4proto { tcp, udp } masquerade to :32768-65535
+		oifname "enp0s2" ip saddr @nets masquerade
+	}
+}
+net.ipv4.ip_forward = 1
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.virtax-net0.rp_filter = 2
+default via 10.0.2.2 dev enp0s2 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s2 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s2 proto dhcp scope link src 10.0.2.15 metric 100 
+10.0.2.3 dev enp0s2 proto dhcp scope link src 10.0.2.15 metric 100 
+10.64.0.2 dev virtax-net0 proto 157 scope link src 10.255.255.249 
+10.255.255.248/29 dev vx-ing proto kernel scope link src 10.255.255.249 
+[    6.515069] virtax-dev systemd[1]: Started probe2.service - probe.
+[    7.236082] virtax-dev systemd[1]: Starting virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate stands...
+[    7.340039] virtax-dev systemd[1]: Started virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate stands.
+[    8.234597] virtax-dev systemd[1]: Starting virtax-worker.service - Virtax worker node...
+[    8.293345] virtax-dev systemd[1]: Started virtax-worker.service - Virtax worker node.

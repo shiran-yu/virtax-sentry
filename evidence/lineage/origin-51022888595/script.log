@@ -1,0 +1,290 @@
+vx 0.1.17, built from 8257df1452b1a319fff4d8ae78135dc0499abeaa.
+inactive
+[  1.007] == machines
+[ 17.417] root is mch_85540a8f1c70199ea2e4
+[ 19.821] == how long `from` is there: forks one after another, then with a guest service, then four at once
+[ 24.676] TIMING plain {"machine": "mch_43ef47f1d43c057f267d", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 3.8, "event_lag_ms": 0.7, "first_get_ms": 3.9, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 110.2, "first_get_empty_ms": 116.0, "phase_when_empty": 1, "gets": 127, "newlink_ms": 35.1, "held_json_ms": 41.6, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 130.5, "error": null}
+[ 25.530] TIMING plain {"machine": "mch_941d9c92376271af322c", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 1.7, "event_lag_ms": 0.4, "first_get_ms": 4.0, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 118.1, "first_get_empty_ms": 119.9, "phase_when_empty": 1, "gets": 183, "newlink_ms": 53.5, "held_json_ms": 66.2, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 143.1, "error": null}
+[ 26.352] TIMING plain {"machine": "mch_e0b0d40a718c5ea0d6bf", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 2.4, "event_lag_ms": 0.7, "first_get_ms": 4.2, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 98.7, "first_get_empty_ms": 99.3, "phase_when_empty": 1, "gets": 116, "newlink_ms": 35.4, "held_json_ms": 45.6, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 122.8, "error": null}
+[ 27.193] TIMING plain {"machine": "mch_927867953c603a9e01d1", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 4.9, "event_lag_ms": 0.5, "first_get_ms": 3.5, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 115.9, "first_get_empty_ms": 120.6, "phase_when_empty": 1, "gets": 171, "newlink_ms": 34.7, "held_json_ms": 46.3, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 139.2, "error": null}
+[ 28.192] TIMING plain {"machine": "mch_64962ea58ba91c246bfa", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 3.0, "event_lag_ms": 1.6, "first_get_ms": 3.5, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 116.4, "first_get_empty_ms": 121.0, "phase_when_empty": 1, "gets": 137, "newlink_ms": 38.7, "held_json_ms": 48.4, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 126.2, "error": null}
+[ 29.003] TIMING plain {"machine": "mch_b7a989568f448b444bb8", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 2.1, "event_lag_ms": 0.4, "first_get_ms": 3.2, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 98.7, "first_get_empty_ms": 100.4, "phase_when_empty": 1, "gets": 112, "newlink_ms": 32.1, "held_json_ms": 42.5, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 120.5, "error": null}
+[ 29.820] TIMING plain {"machine": "mch_fe67a7c85680881c9c07", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 3.1, "event_lag_ms": 0.2, "first_get_ms": 5.1, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 94.8, "first_get_empty_ms": 95.8, "phase_when_empty": 1, "gets": 106, "newlink_ms": 30.7, "held_json_ms": 36.9, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 118.4, "error": null}
+[ 30.679] TIMING plain {"machine": "mch_a8b376ceccec18902e6b", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 2.1, "event_lag_ms": 0.2, "first_get_ms": 3.9, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 134.5, "first_get_empty_ms": 136.6, "phase_when_empty": 1, "gets": 156, "newlink_ms": 41.4, "held_json_ms": 51.4, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 125.0, "error": null}
+[ 31.548] TIMING plain {"machine": "mch_fa882ad97448b17bc49c", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 4.9, "event_lag_ms": 2.6, "first_get_ms": 7.4, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 107.4, "first_get_empty_ms": 109.1, "phase_when_empty": 1, "gets": 139, "newlink_ms": 46.4, "held_json_ms": 54.6, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 131.5, "error": null}
+[ 32.372] TIMING plain {"machine": "mch_d4f588b5707c5d7d1f5f", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 2.3, "event_lag_ms": 0.8, "first_get_ms": 4.2, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 98.2, "first_get_empty_ms": 101.1, "phase_when_empty": 1, "gets": 133, "newlink_ms": 33.5, "held_json_ms": 44.0, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 127.1, "error": null}
+[ 33.199] TIMING plain {"machine": "mch_c843c2fbfc3e674595ec", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 2.9, "event_lag_ms": 0.8, "first_get_ms": 3.2, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 106.5, "first_get_empty_ms": 108.5, "phase_when_empty": 1, "gets": 156, "newlink_ms": 35.0, "held_json_ms": 45.8, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 131.2, "error": null}
+[ 34.032] TIMING plain {"machine": "mch_dacca69141fb59d89153", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 3.5, "event_lag_ms": 0.4, "first_get_ms": 5.3, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 113.7, "first_get_empty_ms": 115.2, "phase_when_empty": 1, "gets": 106, "newlink_ms": 42.2, "held_json_ms": 56.2, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 137.9, "error": null}
+[ 35.103] TIMING guest-service {"machine": "mch_43186174324218af8e5b", "create_answer_from": "pnt_d0f6174ebbe9e5536257", "event_after_create_ms": 2.9, "event_lag_ms": 0.3, "first_get_ms": 5.1, "first_get_from": "pnt_d0f6174ebbe9e5536257", "last_get_with_from_ms": 344.9, "first_get_empty_ms": 346.9, "phase_when_empty": 1, "gets": 569, "newlink_ms": 38.8, "held_json_ms": 52.5, "held_under": ["mch_56bb5aa7fcbf7cff510c.18f389bc0850f561"], "first_frame_ms": 235.6, "error": null}
+[ 36.170] TIMING guest-service {"machine": "mch_9f585d2f957aba9abd90", "create_answer_from": "pnt_d0f6174ebbe9e5536257", "event_after_create_ms": 4.7, "event_lag_ms": 1.6, "first_get_ms": 3.6, "first_get_from": "pnt_d0f6174ebbe9e5536257", "last_get_with_from_ms": 333.0, "first_get_empty_ms": 338.0, "phase_when_empty": 1, "gets": 538, "newlink_ms": 44.3, "held_json_ms": 53.6, "held_under": ["mch_56bb5aa7fcbf7cff510c.18f389bc0850f561"], "first_frame_ms": 235.0, "error": null}
+[ 37.254] TIMING guest-service {"machine": "mch_f82453028c816dd55b9e", "create_answer_from": "pnt_d0f6174ebbe9e5536257", "event_after_create_ms": 2.5, "event_lag_ms": 0.7, "first_get_ms": 4.5, "first_get_from": "pnt_d0f6174ebbe9e5536257", "last_get_with_from_ms": 350.6, "first_get_empty_ms": 353.2, "phase_when_empty": 1, "gets": 623, "newlink_ms": 33.5, "held_json_ms": 46.8, "held_under": ["mch_56bb5aa7fcbf7cff510c.18f389bc0850f561"], "first_frame_ms": 235.9, "error": null}
+[ 38.515] TIMING four at once {"machine": "mch_dca867bef46f1abd44b5", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 5.5, "event_lag_ms": 2.9, "first_get_ms": 16.0, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 324.8, "first_get_empty_ms": 327.0, "phase_when_empty": 1, "gets": 118, "newlink_ms": 41.7, "held_json_ms": 55.1, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 485.7, "error": null}
+[ 38.515] TIMING four at once {"machine": "mch_364778c8c91eb935e07c", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 10.6, "event_lag_ms": 8.3, "first_get_ms": 4.8, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 295.9, "first_get_empty_ms": 302.8, "phase_when_empty": 1, "gets": 126, "newlink_ms": 82.8, "held_json_ms": 47.4, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 482.4, "error": null}
+[ 38.515] TIMING four at once {"machine": "mch_d1b5a236daa99f4e8634", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 11.4, "event_lag_ms": 7.6, "first_get_ms": 3.7, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 373.2, "first_get_empty_ms": 383.9, "phase_when_empty": 1, "gets": 155, "newlink_ms": 138.0, "held_json_ms": 115.9, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 478.6, "error": null}
+[ 38.515] TIMING four at once {"machine": "mch_aa784d7c692d3fa50e89", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 12.1, "event_lag_ms": 6.1, "first_get_ms": 8.3, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 314.6, "first_get_empty_ms": 318.2, "phase_when_empty": 1, "gets": 123, "newlink_ms": 98.5, "held_json_ms": 92.7, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 384.0, "error": null}
+[ 40.116] TIMING four at once {"machine": "mch_da9d00f41e1784341577", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 3.9, "event_lag_ms": 1.7, "first_get_ms": 10.5, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 344.8, "first_get_empty_ms": 348.5, "phase_when_empty": 1, "gets": 134, "newlink_ms": 123.4, "held_json_ms": 90.2, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 497.7, "error": null}
+[ 40.116] TIMING four at once {"machine": "mch_65d8c3658b7e5e737368", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 4.6, "event_lag_ms": 1.7, "first_get_ms": 10.6, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 382.5, "first_get_empty_ms": 388.1, "phase_when_empty": 1, "gets": 149, "newlink_ms": 74.1, "held_json_ms": 62.0, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 428.1, "error": null}
+[ 40.116] TIMING four at once {"machine": "mch_9bc800d7f6e05386011b", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 10.5, "event_lag_ms": 6.2, "first_get_ms": 7.8, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 299.8, "first_get_empty_ms": 306.3, "phase_when_empty": 1, "gets": 121, "newlink_ms": 49.7, "held_json_ms": 57.5, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 352.6, "error": null}
+[ 40.116] TIMING four at once {"machine": "mch_952f3b3e28fd1252e6b4", "create_answer_from": "pnt_137efb8751803fea28cc", "event_after_create_ms": 7.6, "event_lag_ms": 3.6, "first_get_ms": 12.1, "first_get_from": "pnt_137efb8751803fea28cc", "last_get_with_from_ms": 470.1, "first_get_empty_ms": 476.6, "phase_when_empty": 1, "gets": 223, "newlink_ms": 140.5, "held_json_ms": 123.5, "held_under": ["mch_85540a8f1c70199ea2e4.18f389ba32890bed"], "first_frame_ms": 560.2, "error": null}
+[ 40.625] == forks that stay
+[ 42.162] ===== 1. after the forks; f2 was given a label of its own
+[ 42.167]   root   mch_85540a8f1c70199ea2e4 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 42.168]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_85540a8f1c70199ea2e4.18f389bb255d67f7 unsure=False
+[ 42.168]          layers of dsk_15d4f76fae4834af1273: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_0c77f88143028ec2eccf:live']
+[ 42.168]   plain  mch_ae684e32a65858ab6a0a phase=1 from=None labels={} tags=[]
+[ 42.168]          held.json: at=0 under=[] own=mch_ae684e32a65858ab6a0a.18f389bae255193e unsure=False
+[ 42.168]          layers of dsk_9b176a44834a48de052f: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_65462d95f738c71a2e8d:live']
+[ 42.170]   copied mch_4195dd3937b913cc8a34 phase=1 from=None labels={} tags=[]
+[ 42.170]          held.json: at=0 under=[] own=mch_4195dd3937b913cc8a34.18f389bb71dca879 unsure=False
+[ 42.170]          layers of dsk_ce76dbf7b8764a2c98e9: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_1974d46797d687e815b0:live']
+[ 42.170]   f1     mch_fec889ae711d849484d7 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 42.170]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_fec889ae711d849484d7.18f389c08dded53e unsure=False
+[ 42.170]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:live']
+[ 42.171]   f2     mch_22821bba8ef512032fce phase=1 from=None labels={'x': 'y'} tags=['t1']
+[ 42.171]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_22821bba8ef512032fce.18f389c0901c6188 unsure=False
+[ 42.171]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:live']
+[ 42.171]   f3     mch_d89be17506857fea3b50 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 42.171]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_d89be17506857fea3b50.18f389c096c9db75 unsure=False
+[ 42.171]          layers of dsk_3400da9188b269f73562: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_86300b8136df72f4b3db:live']
+[ 42.172]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 42.172]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_39026f5fd934d4ce2baf.18f389c09172f07c unsure=False
+[ 42.172]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:live']
+[ 42.173]   points: [('pnt_137efb8751803fea28cc', 'of', 'root'), ('pnt_d0f6174ebbe9e5536257', 'of', 'hooked')]
+[ 42.174]   Disk/Get of f1's boot disk: {"id": "dsk_34e661c433017e655126", "size": "10737418240", "ready": true, "made": "2026-12-22T09:35:36.324300297Z", "architecture": "ARCHITECTURE_X86_64"}
+[ 42.174]   host module's list (region, own layer, memory):
+[ 42.174]     region-31 mch_d89be17506857fea3b50.18f389c096c9db75 virtax-mch_d89be17506857fea3b50
+[ 42.174]     region-30 mch_39026f5fd934d4ce2baf.18f389c09172f07c virtax-mch_39026f5fd934d4ce2baf
+[ 42.174]     region-29 mch_22821bba8ef512032fce.18f389c0901c6188 virtax-mch_22821bba8ef512032fce
+[ 42.174]     region-28 mch_fec889ae711d849484d7.18f389c08dded53e virtax-mch_fec889ae711d849484d7
+[ 42.174]     region-3 mch_4195dd3937b913cc8a34.18f389bb71dca879 virtax-mch_4195dd3937b913cc8a34
+[ 42.174]     region-2 mch_ae684e32a65858ab6a0a.18f389bae255193e virtax-mch_ae684e32a65858ab6a0a
+[ 42.174]     region-1 mch_85540a8f1c70199ea2e4.18f389bb255d67f7 virtax-mch_85540a8f1c70199ea2e4
+[ 42.174]   /var/lib/virtax/worker/held.json: mode 644 uid 0 3261 bytes
+[ 42.174]   /etc/virtax/control.toml: mode 600 uid 0 2248 bytes
+[ 42.212]   read with the capabilities of sentryd's unit: ['3261', '33']
+[ 42.216]   `virtax-control layers` takes 4 ms
+[ 42.216]   processes of the vmms: what names the machine or its origin
+[ 42.222]    vmm root: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389b1ea88387c.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/net/tun', '/dev/null', '/dev/vhost-net', '/dev/virtax-memory', '/memfd:virtax-inflight (deleted)', '/run/virtax/assets/seen/NfNfNcNecadeNfNfNcNbNeNfNcaNbNcNdbaNfNbNeNaNa.assets', '/run/virtax/vmm/vmm.NfNbNeaNc.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:kvm-vcpu:N', 'anon_inode:kvm-vm', 'socket:[N]'] root's id in /proc: False, in its log: True, any machine id in /proc: [], in its log: ['mch_85540a8f1c70199ea2e4']
+[ 42.225]    vmm plain: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389ba3b719784.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/net/tun', '/dev/null', '/dev/vhost-net', '/dev/virtax-memory', '/memfd:virtax-inflight (deleted)', '/run/virtax/assets/seen/NfNfNcNecadeNfNfNcNbNeNfNcaNbNcNdbaNfNbNeNaNa.assets', '/run/virtax/vmm/vmm.NfNbaNbN.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:kvm-vcpu:N', 'anon_inode:kvm-vm', 'socket:[N]'] root's id in /proc: False, in its log: False, any machine id in /proc: [], in its log: []
+[ 42.227]    vmm copied: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389bae430ff01.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/net/tun', '/dev/null', '/dev/vhost-net', '/dev/virtax-memory', '/memfd:virtax-inflight (deleted)', '/run/virtax/assets/seen/NfNfNcNecadeNfNfNcNbNeNfNcaNbNcNdbaNfNbNeNaNa.assets', '/run/virtax/vmm/vmm.NfNbaeNffN.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:kvm-vcpu:N', 'anon_inode:kvm-vm', 'socket:[N]'] root's id in /proc: False, in its log: False, any machine id in /proc: [], in its log: []
+[ 42.230]    vmm f2: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389c0381fde7d.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/net/tun', '/dev/null', '/dev/vhost-net', '/dev/virtax-memory', '/memfd:virtax-inflight (deleted)', '/run/virtax/assets/seen/NfNfNcNecadeNfNfNcNbNeNfNcaNbNcNdbaNfNbNeNaNa.assets', '/run/virtax/vmm/vmm.NfNcNfdeNd.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:kvm-vcpu:N', 'anon_inode:kvm-vm', 'socket:[N]'] root's id in /proc: False, in its log: False, any machine id in /proc: [], in its log: []
+[ 42.232]    vmm f1: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389c03b76e39c.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/net/tun', '/dev/null', '/dev/vhost-net', '/dev/virtax-memory', '/memfd:virtax-inflight (deleted)', '/run/virtax/assets/seen/NfNfNcNecadeNfNfNcNbNeNfNcaNbNcNdbaNfNbNeNaNa.assets', '/run/virtax/vmm/vmm.NfNcNbNeNc.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:kvm-vcpu:N', 'anon_inode:kvm-vm', 'socket:[N]'] root's id in /proc: False, in its log: False, any machine id in /proc: [], in its log: []
+[ 42.235]    vmm f3: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389c093c2ae77.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/net/tun', '/dev/null', '/dev/vhost-net', '/dev/virtax-memory', '/memfd:virtax-inflight (deleted)', '/run/virtax/assets/seen/NfNfNcNecadeNfNfNcNbNeNfNcaNbNcNdbaNfNbNeNaNa.assets', '/run/virtax/vmm/vmm.NfNcNcNaeN.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:kvm-vcpu:N', 'anon_inode:kvm-vm', 'socket:[N]'] root's id in /proc: False, in its log: False, any machine id in /proc: [], in its log: []
+[ 42.238]    vmm f4: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389c095f4225e.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/net/tun', '/dev/null', '/dev/vhost-net', '/dev/virtax-memory', '/memfd:virtax-inflight (deleted)', '/run/virtax/assets/seen/NfNfNcNecadeNfNfNcNbNeNfNcaNbNcNdbaNfNbNeNaNa.assets', '/run/virtax/vmm/vmm.NfNcNfNe.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'anon_inode:kvm-vcpu:N', 'anon_inode:kvm-vm', 'socket:[N]'] root's id in /proc: False, in its log: False, any machine id in /proc: [], in its log: []
+[ 42.239]    vmm spare: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389c0971f0771.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/null', '/run/virtax/vmm/vmm.NfNcNfN.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'socket:[N]'] root's id in /proc: False, in its log: False, any machine id in /proc: [], in its log: []
+[ 42.239]    vmm spare: cmdline=/usr/local/bin/virtax-vmm --orders /run/virtax/vmm/vmm.18f389c09a572e87.sock --storage /run/virtax/storage/blocks.sock cgroup=0::/system.slice/virtax-worker.service files=['/dev/null', '/run/virtax/vmm/vmm.NfNcNaNeN.log', 'anon_inode:[eventfd]', 'anon_inode:[eventpoll]', 'socket:[N]'] root's id in /proc: False, in its log: False, any machine id in /proc: [], in its log: []
+[ 42.688]   files that hold root's id: ['/run/virtax/vmm/vmm.N.log', '/var/lib/virtax/control/log/0.jnl', '/var/lib/virtax/control/state.rows/0.jnl', '/var/lib/virtax/ingress/log/0.jnl', '/var/lib/virtax/ingress/state.rows/0.jnl', '/var/lib/virtax/worker/held.json', '/var/lib/virtax/worker/log/0.jnl', '/var/lib/virtax/worker/state.rows/0.jnl']
+[ 43.088]   files that hold f1's id: ['/var/lib/virtax/control/log/0.jnl', '/var/lib/virtax/control/state.rows/0.jnl', '/var/lib/virtax/ingress/log/0.jnl', '/var/lib/virtax/ingress/state.rows/0.jnl', '/var/lib/virtax/worker/held.json', '/var/lib/virtax/worker/log/0.jnl', '/var/lib/virtax/worker/state.rows/0.jnl']
+[ 43.137]   boot_id inside root: 687cfe87-8462-42ab-aeee-611a7e0ef3b0
+[ 43.177]   boot_id inside f1: f9cb0af3-9366-4835-980c-74b1010c384f
+[ 43.222]   boot_id inside f2: bbdbf75a-3572-4de7-a4a3-1bc192a7b281
+[ 43.236]   boot_id inside copied: b7d0b72b-703c-42af-85f4-00414d7d7d59
+[ 43.249]   boot_id inside plain: a96ae18b-8c36-413c-94e9-d229e6ffdcc2
+[ 43.301]   f4 forges it: 00000000-0000-4000-8000-000000000000
+[ 43.301] == 2. a fork of a fork
+[ 43.532]   Create's answer: from pnt_e523169007aafff8268a
+[ 44.663] ===== 2. fork of f1
+[ 44.668]   f1     mch_fec889ae711d849484d7 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 44.668]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e'] own=mch_fec889ae711d849484d7.18f389c12c232423 unsure=False
+[ 44.668]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:live']
+[ 44.669]   grand  mch_cad0d28021a4c808fe86 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 44.669]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e'] own=mch_cad0d28021a4c808fe86.18f389c13a409f81 unsure=False
+[ 44.669]          layers of dsk_b14bdd35c2efa5e6645d: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_a4aed0224162ace33f0a:live']
+[ 44.670]   points: [('pnt_137efb8751803fea28cc', 'of', 'root'), ('pnt_d0f6174ebbe9e5536257', 'of', 'hooked'), ('pnt_e523169007aafff8268a', 'of', 'f1')]
+[ 44.670] == 3. hibernate f1, capture it asleep, fork that, wake f1
+[ 45.104] ===== 3a. f1 hibernated
+[ 45.112]   f1     mch_fec889ae711d849484d7 phase=3 from=mch_fec889ae711d849484d7.18f389c17d849605 labels={'sentry.policy': 'strict'} tags=['t1']
+[ 45.112]          held.json: no entry
+[ 45.112]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'dsk_34e661c433017e655126.18f389c17d84aafd:live']
+[ 45.119]   point of the sleeping f1: pnt_ee85942a4b502aa5cbee of f1
+[ 45.129]   Create's answer: from mch_fec889ae711d849484d7.18f389c17d849605 machine mch_d0dd0e906069daffaa8d
+[ 46.682] ===== 3b. f1 woken, `asleep` is the fork of the sleeping f1
+[ 46.686]   root   mch_85540a8f1c70199ea2e4 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 46.686]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_85540a8f1c70199ea2e4.18f389bb255d67f7 unsure=False
+[ 46.686]          layers of dsk_15d4f76fae4834af1273: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_0c77f88143028ec2eccf:live']
+[ 46.687]   f1     mch_fec889ae711d849484d7 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 46.687]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_fec889ae711d849484d7.18f389c1b4aa4fcc unsure=False
+[ 46.687]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_cb3bad5c5a3c7123c8c2:live']
+[ 46.687]   f2     mch_22821bba8ef512032fce phase=1 from=None labels={'x': 'y'} tags=['t1']
+[ 46.687]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_22821bba8ef512032fce.18f389c0901c6188 unsure=False
+[ 46.687]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:live']
+[ 46.688]   f3     mch_d89be17506857fea3b50 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 46.688]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_d89be17506857fea3b50.18f389c096c9db75 unsure=False
+[ 46.688]          layers of dsk_3400da9188b269f73562: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_86300b8136df72f4b3db:live']
+[ 46.688]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 46.688]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_39026f5fd934d4ce2baf.18f389c09172f07c unsure=False
+[ 46.688]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:live']
+[ 46.689]   grand  mch_cad0d28021a4c808fe86 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 46.689]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e'] own=mch_cad0d28021a4c808fe86.18f389c13a409f81 unsure=False
+[ 46.689]          layers of dsk_b14bdd35c2efa5e6645d: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_a4aed0224162ace33f0a:live']
+[ 46.689]   asleep mch_d0dd0e906069daffaa8d phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 46.689]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_d0dd0e906069daffaa8d.18f389c199940435 unsure=False
+[ 46.689]          layers of dsk_c23f5cc6f8d52cc297eb: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_2386b49a4139e746f1fc:live']
+[ 46.689] == 4. the points go
+[ 46.701]   points: [('pnt_d0f6174ebbe9e5536257', 'of', 'hooked')]
+[ 47.701] ===== 4. no point left
+[ 47.708]   root   mch_85540a8f1c70199ea2e4 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 47.708]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_85540a8f1c70199ea2e4.18f389bb255d67f7 unsure=False
+[ 47.708]          layers of dsk_15d4f76fae4834af1273: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_0c77f88143028ec2eccf:live']
+[ 47.709]   f1     mch_fec889ae711d849484d7 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 47.709]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_fec889ae711d849484d7.18f389c1b4aa4fcc unsure=False
+[ 47.709]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_cb3bad5c5a3c7123c8c2:live']
+[ 47.710]   f2     mch_22821bba8ef512032fce phase=1 from=None labels={'x': 'y'} tags=['t1']
+[ 47.710]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_22821bba8ef512032fce.18f389c0901c6188 unsure=False
+[ 47.710]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:live']
+[ 47.710]   f3     mch_d89be17506857fea3b50 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 47.710]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_d89be17506857fea3b50.18f389c096c9db75 unsure=False
+[ 47.710]          layers of dsk_3400da9188b269f73562: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_86300b8136df72f4b3db:live']
+[ 47.711]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 47.711]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_39026f5fd934d4ce2baf.18f389c09172f07c unsure=False
+[ 47.711]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:live']
+[ 47.712]   grand  mch_cad0d28021a4c808fe86 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 47.712]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e'] own=mch_cad0d28021a4c808fe86.18f389c13a409f81 unsure=False
+[ 47.712]          layers of dsk_b14bdd35c2efa5e6645d: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_a4aed0224162ace33f0a:live']
+[ 47.713]   asleep mch_d0dd0e906069daffaa8d phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 47.713]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_d0dd0e906069daffaa8d.18f389c199940435 unsure=False
+[ 47.713]          layers of dsk_c23f5cc6f8d52cc297eb: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_2386b49a4139e746f1fc:live']
+[ 47.713] == 5. root goes, then its disk
+[ 48.901] ===== 5a. root removed
+[ 48.905]   f1     mch_fec889ae711d849484d7 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 48.905]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_fec889ae711d849484d7.18f389c1b4aa4fcc unsure=False
+[ 48.905]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_cb3bad5c5a3c7123c8c2:live']
+[ 48.906]   f2     mch_22821bba8ef512032fce phase=1 from=None labels={'x': 'y'} tags=['t1']
+[ 48.906]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_22821bba8ef512032fce.18f389c0901c6188 unsure=False
+[ 48.906]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:live']
+[ 48.906]   f3     mch_d89be17506857fea3b50 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 48.906]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_d89be17506857fea3b50.18f389c096c9db75 unsure=False
+[ 48.906]          layers of dsk_3400da9188b269f73562: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_86300b8136df72f4b3db:live']
+[ 48.907]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 48.907]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_39026f5fd934d4ce2baf.18f389c09172f07c unsure=False
+[ 48.907]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:live']
+[ 48.907]   grand  mch_cad0d28021a4c808fe86 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 48.907]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e'] own=mch_cad0d28021a4c808fe86.18f389c13a409f81 unsure=False
+[ 48.907]          layers of dsk_b14bdd35c2efa5e6645d: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_a4aed0224162ace33f0a:live']
+[ 48.908]   asleep mch_d0dd0e906069daffaa8d phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 48.908]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_d0dd0e906069daffaa8d.18f389c199940435 unsure=False
+[ 48.908]          layers of dsk_c23f5cc6f8d52cc297eb: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_2386b49a4139e746f1fc:live']
+[ 49.910] ===== 5b. root's disk removed
+[ 49.915]   f1     mch_fec889ae711d849484d7 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 49.915]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_fec889ae711d849484d7.18f389c1b4aa4fcc unsure=False
+[ 49.915]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_cb3bad5c5a3c7123c8c2:live']
+[ 49.916]   f2     mch_22821bba8ef512032fce phase=1 from=None labels={'x': 'y'} tags=['t1']
+[ 49.916]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_22821bba8ef512032fce.18f389c0901c6188 unsure=False
+[ 49.916]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:live']
+[ 49.917]   f3     mch_d89be17506857fea3b50 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 49.917]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_d89be17506857fea3b50.18f389c096c9db75 unsure=False
+[ 49.917]          layers of dsk_3400da9188b269f73562: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_86300b8136df72f4b3db:live']
+[ 49.918]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 49.918]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_39026f5fd934d4ce2baf.18f389c09172f07c unsure=False
+[ 49.918]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:live']
+[ 49.919]   grand  mch_cad0d28021a4c808fe86 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 49.919]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e'] own=mch_cad0d28021a4c808fe86.18f389c13a409f81 unsure=False
+[ 49.919]          layers of dsk_b14bdd35c2efa5e6645d: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_a4aed0224162ace33f0a:live']
+[ 49.919]   asleep mch_d0dd0e906069daffaa8d phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 49.919]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_d0dd0e906069daffaa8d.18f389c199940435 unsure=False
+[ 49.919]          layers of dsk_c23f5cc6f8d52cc297eb: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_2386b49a4139e746f1fc:live']
+[ 50.438]   files that hold root's id: ['/run/virtax/vmm/vmm.N.log', '/var/lib/virtax/control/log/0.jnl', '/var/lib/virtax/control/state.rows/0.jnl', '/var/lib/virtax/ingress/log/0.jnl', '/var/lib/virtax/ingress/state.rows/0.jnl', '/var/lib/virtax/worker/held.json', '/var/lib/virtax/worker/log/0.jnl', '/var/lib/virtax/worker/state.rows/0.jnl']
+[ 50.438] == 6. worker restarted, then control
+[ 56.683] ===== 6. after a restart of virtax-worker
+[ 56.687]   f1     mch_fec889ae711d849484d7 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 56.687]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_fec889ae711d849484d7.18f389c1b4aa4fcc unsure=False
+[ 56.687]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_cb3bad5c5a3c7123c8c2:live']
+[ 56.688]   f2     mch_22821bba8ef512032fce phase=1 from=None labels={'x': 'y'} tags=['t1']
+[ 56.688]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_22821bba8ef512032fce.18f389c0901c6188 unsure=False
+[ 56.688]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:live']
+[ 56.688]   f3     mch_d89be17506857fea3b50 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 56.689]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_d89be17506857fea3b50.18f389c096c9db75 unsure=False
+[ 56.689]          layers of dsk_3400da9188b269f73562: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_86300b8136df72f4b3db:live']
+[ 56.689]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 56.689]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_39026f5fd934d4ce2baf.18f389c09172f07c unsure=False
+[ 56.689]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:live']
+[ 56.690]   grand  mch_cad0d28021a4c808fe86 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 56.690]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e'] own=mch_cad0d28021a4c808fe86.18f389c13a409f81 unsure=False
+[ 56.690]          layers of dsk_b14bdd35c2efa5e6645d: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_a4aed0224162ace33f0a:live']
+[ 56.690]   asleep mch_d0dd0e906069daffaa8d phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 56.690]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_d0dd0e906069daffaa8d.18f389c199940435 unsure=False
+[ 56.690]          layers of dsk_c23f5cc6f8d52cc297eb: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_2386b49a4139e746f1fc:live']
+[ 62.732] ===== 6. after a restart of virtax-control
+[ 62.737]   f1     mch_fec889ae711d849484d7 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 62.737]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_fec889ae711d849484d7.18f389c1b4aa4fcc unsure=False
+[ 62.737]          layers of dsk_34e661c433017e655126: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_cb3bad5c5a3c7123c8c2:live']
+[ 62.738]   f2     mch_22821bba8ef512032fce phase=1 from=None labels={'x': 'y'} tags=['t1']
+[ 62.738]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_22821bba8ef512032fce.18f389c0901c6188 unsure=False
+[ 62.738]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:live']
+[ 62.738]   f3     mch_d89be17506857fea3b50 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 62.738]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_d89be17506857fea3b50.18f389c096c9db75 unsure=False
+[ 62.738]          layers of dsk_3400da9188b269f73562: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_86300b8136df72f4b3db:live']
+[ 62.739]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 62.739]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_39026f5fd934d4ce2baf.18f389c09172f07c unsure=False
+[ 62.739]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:live']
+[ 62.740]   grand  mch_cad0d28021a4c808fe86 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 62.740]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e'] own=mch_cad0d28021a4c808fe86.18f389c13a409f81 unsure=False
+[ 62.740]          layers of dsk_b14bdd35c2efa5e6645d: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_a4aed0224162ace33f0a:live']
+[ 62.741]   asleep mch_d0dd0e906069daffaa8d phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 62.741]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_fec889ae711d849484d7.18f389c08dded53e', 'mch_fec889ae711d849484d7.18f389c12c232423'] own=mch_d0dd0e906069daffaa8d.18f389c199940435 unsure=False
+[ 62.741]          layers of dsk_c23f5cc6f8d52cc297eb: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_fc0002504397f7faaafc:frozen', 'lyr_b39d82facd48ccb5c70f:frozen', 'lyr_2386b49a4139e746f1fc:live']
+[ 62.741] == 7. the guest of f3 restarts itself
+[ 62.781]   before: 0e2e008b-2b0f-4954-be55-6b7fe2143584
+25.25 23.98
+[ 62.802]   reboot -f: 
+[ 67.818]   after: ad43350a-f02b-4dd2-bd2e-1b2271be6529
+4.48 4.00
+[ 67.818] ===== 7. f3 after its own reboot
+[ 67.823]   f3     mch_d89be17506857fea3b50 phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 67.823]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed'] own=mch_d89be17506857fea3b50.18f389c096c9db75 unsure=False
+[ 67.823]          layers of dsk_3400da9188b269f73562: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_86300b8136df72f4b3db:live']
+[ 67.823] == 8. f2 stopped and started
+[ 67.951] ===== 8a. f2 stopped
+[ 67.958]   f2     mch_22821bba8ef512032fce phase=0 from=None labels={'x': 'y'} tags=['t1']
+[ 67.958]          held.json: no entry
+[ 67.958]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:frozen', 'dsk_7f5403b3871fd2205b59.18f389c6e56eec37:live']
+[ 70.289] ===== 8b. f2 started again
+[ 70.294]   f2     mch_22821bba8ef512032fce phase=1 from=None labels={'x': 'y'} tags=['t1']
+[ 70.294]          held.json: at=0 under=[] own=mch_22821bba8ef512032fce.18f389c6ea8df7c2 unsure=False
+[ 70.294]          layers of dsk_7f5403b3871fd2205b59: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_346b8e2e536c5a4ff0ed:frozen', 'dsk_7f5403b3871fd2205b59.18f389c6e56eec37:live']
+[ 70.295]   copied mch_4195dd3937b913cc8a34 phase=1 from=None labels={} tags=[]
+[ 70.295]          held.json: at=0 under=[] own=mch_4195dd3937b913cc8a34.18f389bb71dca879 unsure=False
+[ 70.295]          layers of dsk_ce76dbf7b8764a2c98e9: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_1974d46797d687e815b0:live']
+[ 70.296]   plain  mch_ae684e32a65858ab6a0a phase=1 from=None labels={} tags=[]
+[ 70.296]          held.json: at=0 under=[] own=mch_ae684e32a65858ab6a0a.18f389bae255193e unsure=False
+[ 70.296]          layers of dsk_9b176a44834a48de052f: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_65462d95f738c71a2e8d:live']
+[ 70.296] == 9. f4 hibernates and wakes many times, with its relatives there
+[ 71.392]   cycle 1: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c09172f07c']
+[ 72.516]   cycle 2: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c09172f07c', 'mch_39026f5fd934d4ce2baf.18f389c7877ab1ca']
+[ 73.600]   cycle 3: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c09172f07c', 'mch_39026f5fd934d4ce2baf.18f389c7877ab1ca', 'mch_39026f5fd934d4ce2baf.18f389c7ca837f73']
+[ 74.733]   cycle 4: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c09172f07c', 'mch_39026f5fd934d4ce2baf.18f389c7877ab1ca', 'mch_39026f5fd934d4ce2baf.18f389c7ca837f73', 'mch_39026f5fd934d4ce2baf.18f389c80b58958e']
+[ 75.955]   cycle 5: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c09172f07c', 'mch_39026f5fd934d4ce2baf.18f389c7877ab1ca', 'mch_39026f5fd934d4ce2baf.18f389c7ca837f73', 'mch_39026f5fd934d4ce2baf.18f389c80b58958e', 'mch_39026f5fd934d4ce2baf.18f389c84ec29e11']
+[ 77.351]   cycle 6: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c09172f07c', 'mch_39026f5fd934d4ce2baf.18f389c7877ab1ca', 'mch_39026f5fd934d4ce2baf.18f389c7ca837f73', 'mch_39026f5fd934d4ce2baf.18f389c80b58958e', 'mch_39026f5fd934d4ce2baf.18f389c84ec29e11', 'mch_39026f5fd934d4ce2baf.18f389c896dfa018']
+[ 78.677]   cycle 7: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c93ec1b998']
+[ 79.736]   cycle 8: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c93ec1b998', 'mch_39026f5fd934d4ce2baf.18f389c93995c2bd']
+[ 80.893]   cycle 9: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c93ec1b998', 'mch_39026f5fd934d4ce2baf.18f389c93995c2bd', 'mch_39026f5fd934d4ce2baf.18f389c978f04178']
+[ 83.893] ===== 9a. f4
+[ 83.898]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[ 83.898]          held.json: at=0 under=['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c93ec1b998', 'mch_39026f5fd934d4ce2baf.18f389c93995c2bd', 'mch_39026f5fd934d4ce2baf.18f389c978f04178'] own=mch_39026f5fd934d4ce2baf.18f389c9bc738b92 unsure=False
+[ 83.898]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c774df89f5:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c7b67cef11:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c7f938e89f:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c839aa6fc6:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c883a4794e:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c8c619ff03:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c923fd41a6:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c9684e5de4:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c9a761acd6:live']
+[ 84.557]    the same with every relative removed
+[ 85.733]   alone, cycle 1: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c93ec1b998', 'mch_39026f5fd934d4ce2baf.18f389c93995c2bd', 'mch_39026f5fd934d4ce2baf.18f389c978f04178', 'mch_39026f5fd934d4ce2baf.18f389c9bc738b92']
+[ 86.911]   alone, cycle 2: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c93ec1b998', 'mch_39026f5fd934d4ce2baf.18f389c93995c2bd', 'mch_39026f5fd934d4ce2baf.18f389c978f04178', 'mch_39026f5fd934d4ce2baf.18f389c9bc738b92', 'mch_39026f5fd934d4ce2baf.18f389cadf154885']
+[ 88.085]   alone, cycle 3: under= ['mch_85540a8f1c70199ea2e4.18f389ba32890bed', 'mch_39026f5fd934d4ce2baf.18f389c93ec1b998', 'mch_39026f5fd934d4ce2baf.18f389c93995c2bd', 'mch_39026f5fd934d4ce2baf.18f389c978f04178', 'mch_39026f5fd934d4ce2baf.18f389c9bc738b92', 'mch_39026f5fd934d4ce2baf.18f389cadf154885', 'mch_39026f5fd934d4ce2baf.18f389cb245591c5']
+[ 89.276]   alone, cycle 4: under= ['mch_39026f5fd934d4ce2baf.18f389cbb64b898f']
+[ 90.858]   alone, cycle 5: under= ['mch_39026f5fd934d4ce2baf.18f389cbb64b898f', 'mch_39026f5fd934d4ce2baf.18f389cbb1b00c42']
+[ 92.001]   alone, cycle 6: under= ['mch_39026f5fd934d4ce2baf.18f389cbb64b898f', 'mch_39026f5fd934d4ce2baf.18f389cbb1b00c42', 'mch_39026f5fd934d4ce2baf.18f389cc0faae2c4']
+[ 93.094]   alone, cycle 7: under= ['mch_39026f5fd934d4ce2baf.18f389cbb64b898f', 'mch_39026f5fd934d4ce2baf.18f389cbb1b00c42', 'mch_39026f5fd934d4ce2baf.18f389cc0faae2c4', 'mch_39026f5fd934d4ce2baf.18f389cc54277969']
+[ 94.257]   alone, cycle 8: under= ['mch_39026f5fd934d4ce2baf.18f389cbb64b898f', 'mch_39026f5fd934d4ce2baf.18f389cbb1b00c42', 'mch_39026f5fd934d4ce2baf.18f389cc0faae2c4', 'mch_39026f5fd934d4ce2baf.18f389cc54277969', 'mch_39026f5fd934d4ce2baf.18f389cc95545bff']
+[ 95.402]   alone, cycle 9: under= ['mch_39026f5fd934d4ce2baf.18f389cbb64b898f', 'mch_39026f5fd934d4ce2baf.18f389cbb1b00c42', 'mch_39026f5fd934d4ce2baf.18f389cc0faae2c4', 'mch_39026f5fd934d4ce2baf.18f389cc54277969', 'mch_39026f5fd934d4ce2baf.18f389cc95545bff', 'mch_39026f5fd934d4ce2baf.18f389ccdaa281e3']
+[100.402] ===== 9b. f4 alone
+[100.407]   f4     mch_39026f5fd934d4ce2baf phase=1 from=None labels={'sentry.policy': 'strict'} tags=['t1']
+[100.407]          held.json: at=0 under=['mch_39026f5fd934d4ce2baf.18f389cbb64b898f', 'mch_39026f5fd934d4ce2baf.18f389cbb1b00c42', 'mch_39026f5fd934d4ce2baf.18f389cc0faae2c4', 'mch_39026f5fd934d4ce2baf.18f389cc54277969', 'mch_39026f5fd934d4ce2baf.18f389cc95545bff', 'mch_39026f5fd934d4ce2baf.18f389ccdaa281e3'] own=mch_39026f5fd934d4ce2baf.18f389cd1ecaeff5 unsure=False
+[100.407]          layers of dsk_eef90e4db66b931a7fa3: ['image-4f79a90d95a1db6161796422-n1:frozen', 'lyr_f671ab973fb6d85a8521:frozen', 'lyr_55f59b8343c802a19fd8:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c774df89f5:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c7b67cef11:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c7f938e89f:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c839aa6fc6:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c883a4794e:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c8c619ff03:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c923fd41a6:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c9684e5de4:frozen', 'dsk_eef90e4db66b931a7fa3.18f389c9a761acd6:frozen', 'dsk_eef90e4db66b931a7fa3.18f389cac74550a1:frozen', 'dsk_eef90e4db66b931a7fa3.18f389cb0cdc2ada:frozen', 'dsk_eef90e4db66b931a7fa3.18f389cb5303fcbb:frozen', 'dsk_eef90e4db66b931a7fa3.18f389cb99018a45:frozen', 'dsk_eef90e4db66b931a7fa3.18f389cbfcaa36e0:frozen', 'dsk_eef90e4db66b931a7fa3.18f389cc3e40dfdc:frozen', 'dsk_eef90e4db66b931a7fa3.18f389cc826e79b5:frozen', 'dsk_eef90e4db66b931a7fa3.18f389ccc37fbc22:frozen', 'dsk_eef90e4db66b931a7fa3.18f389cd08f23581:live']
+[100.741]   files that hold root's id: ['/run/virtax/vmm/vmm.N.log', '/var/lib/virtax/control/log/0.jnl', '/var/lib/virtax/control/state.rows/0.jnl', '/var/lib/virtax/ingress/log/0.jnl', '/var/lib/virtax/ingress/state.rows/0.jnl', '/var/lib/virtax/worker/log/0.jnl', '/var/lib/virtax/worker/state.rows/0.jnl']
+rc=0
+== the worker's journal: what it says of forks and merges
+Dec 22 09:35:13.149747 virtax-worker[6594]: virtax_worker::work: captured point=pnt_137efb8751803fea28cc machine=mch_85540a8f1c70199ea2e4
+Dec 22 09:35:18.259785 virtax-worker[6594]: virtax_worker::work: captured point=pnt_d0f6174ebbe9e5536257 machine=mch_56bb5aa7fcbf7cff510c
+Dec 22 09:35:19.666948 virtax-worker[6594]: virtax.machine{otel.name="virtax.machine.carry_on" virtax.machine.id=mch_43ef47f1d43c057f267d virtax.point.id=pnt_137efb8751803fea28cc virtax.raft.position=73}: virtax_worker::link: ordering the storage server order=Fetch { point: PointId("pnt_137efb8751803fea28cc"), seen: false }
+Dec 22 09:35:29.860957 virtax-worker[6594]: virtax.machine{otel.name="virtax.machine.carry_on" virtax.machine.id=mch_43186174324218af8e5b virtax.point.id=pnt_d0f6174ebbe9e5536257 virtax.raft.position=203}: virtax_worker::link: ordering the storage server order=Fetch { point: PointId("pnt_d0f6174ebbe9e5536257"), seen: false }
+Dec 22 09:35:39.037857 virtax-worker[6594]: virtax_worker::work: captured point=pnt_e523169007aafff8268a machine=mch_fec889ae711d849484d7
+Dec 22 09:35:39.238881 virtax-worker[6594]: virtax.machine{otel.name="virtax.machine.carry_on" virtax.machine.id=mch_cad0d28021a4c808fe86 virtax.point.id=pnt_e523169007aafff8268a virtax.raft.position=354}: virtax_worker::link: ordering the storage server order=Fetch { point: PointId("pnt_e523169007aafff8268a"), seen: false }
+Dec 22 09:36:03.132518 virtax-worker[9490]: virtax_worker::work: the machine restarted itself; init is told everything again id=mch_d89be17506857fea3b50 boots=2
+Dec 22 09:36:13.691364 virtax-worker[9490]: virtax_worker::work: layers of the machine's memory are merged into one id=mch_39026f5fd934d4ce2baf region=region-42 merged=mch_39026f5fd934d4ce2baf.18f389c93ec1b998 layers=7
+Dec 22 09:36:24.300060 virtax-worker[9490]: virtax_worker::work: layers of the machine's memory are merged into one id=mch_39026f5fd934d4ce2baf region=region-48 merged=mch_39026f5fd934d4ce2baf.18f389cbb64b898f layers=8

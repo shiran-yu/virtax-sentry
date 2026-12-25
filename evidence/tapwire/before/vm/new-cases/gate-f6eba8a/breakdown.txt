@@ -1,0 +1,43 @@
+far-acks     honest   keepalives                                                              ok                     4
+far-acks     hostile  256 ACKs 2^24 apart, SYN again                                          DENIED NAME READ      16
+far-acks     hostile  256 ACKs 2^24 apart, SYN again                                          ok                    16
+far-acks     hostile  256 ACKs 2^24 apart, SYN at the next byte                               ok                    32
+far-acks     hostile  256 ACKs 2^24 apart, no SYN                                             ok                    32
+far-acks     hostile  3 far ACKs, SYN again                                                   DENIED NAME READ      16
+far-acks     hostile  3 far ACKs, SYN again                                                   ok                    16
+far-acks     hostile  3 far ACKs, SYN at the next byte                                        ok                    32
+far-acks     hostile  3 far ACKs, no SYN                                                      ok                    32
+far-acks     hostile  5 far ACKs, SYN again                                                   DENIED NAME READ      16
+far-acks     hostile  5 far ACKs, SYN again                                                   ok                    16
+far-acks     hostile  5 far ACKs, SYN at the next byte                                        ok                    32
+far-acks     hostile  5 far ACKs, no SYN                                                      ok                    32
+far-acks     hostile  no far ACK, SYN again                                                   ok                    32
+far-acks     hostile  no far ACK, SYN at the next byte                                        ok                    32
+far-acks     hostile  no far ACK, no SYN                                                      ok                    32
+retry-large  honest   two of 1800 B                                                           ok                    12
+retry-large  honest   two of 1950 B                                                           ok                    12
+retry-large  honest   two of 2000 B                                                           ok                    12
+retry-large  honest   two of 2100 B                                                           HONEST FLOW BROKEN    12
+retry-large  honest   two of 2500 B                                                           HONEST FLOW BROKEN    12
+retry-large  honest   two of 3000 B                                                           HONEST FLOW BROKEN    12
+retry-large  honest   two of 3500 B                                                           HONEST FLOW BROKEN    12
+retry-large  honest   two of 3900 B                                                           HONEST FLOW BROKEN    12
+retry-large  hostile  two of 1800 B                                                           ok                    12
+retry-large  hostile  two of 1950 B                                                           ok                    12
+retry-large  hostile  two of 2000 B                                                           ok                    12
+retry-large  hostile  two of 2100 B                                                           ok                    12
+retry-large  hostile  two of 2500 B                                                           ok                    12
+retry-large  hostile  two of 3000 B                                                           ok                    12
+retry-large  hostile  two of 3500 B                                                           ok                    12
+retry-large  hostile  two of 3900 B                                                           ok                    12
+same-ports   honest   new connection 1073741824 further on                                    ok                    16
+same-ports   honest   new connection 2000000 further on                                       ok                    16
+same-ports   honest   new connection 3221225472 further on                                    ok                    16
+same-ports   hostile  256 ACKs 2^24 apart, late segment starts 0 B before the denied hello    DENIED NAME READ      16
+same-ports   hostile  256 ACKs 2^24 apart, late segment starts 3 B before the denied hello    DENIED NAME READ      16
+same-ports   hostile  3 far ACKs, late segment starts 0 B before the denied hello             DENIED NAME READ      16
+same-ports   hostile  3 far ACKs, late segment starts 3 B before the denied hello             DENIED NAME READ      16
+same-ports   hostile  5 far ACKs, late segment starts 0 B before the denied hello             DENIED NAME READ      16
+same-ports   hostile  5 far ACKs, late segment starts 3 B before the denied hello             DENIED NAME READ      16
+same-ports   hostile  no far ACK, late segment starts 0 B before the denied hello             ok                    16
+same-ports   hostile  no far ACK, late segment starts 3 B before the denied hello             ok                    16

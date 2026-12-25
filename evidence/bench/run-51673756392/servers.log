@@ -1,0 +1,3 @@
+Terminated                 sudo ip netns exec out "$@"
+Terminated                 sudo ip netns exec out "$@"
+Terminated                 sudo ip netns exec out "$@"

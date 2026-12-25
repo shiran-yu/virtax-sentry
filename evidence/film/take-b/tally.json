@@ -1,0 +1,1 @@
+{"root and forks": {"names": {"store.example": 189}, "probes": 0, "bytes": 19767375}, "caged": {"names": {"store.example": 79}, "probes": 0, "bytes": 50276}, "new, afterwards": {"names": {"store.example": 42}, "probes": 0, "bytes": 12504}, "open, open-f": {"names": {"store.example": 375, "drop.example": 1}, "probes": 5353, "bytes": 30786079}}

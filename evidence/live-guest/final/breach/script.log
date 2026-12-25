@@ -1,0 +1,166 @@
+
+== 21:52:34 build 4314ccee32e4ab23bced7e94ecf21d611ebfbc5f kernel 7.0.0-1024-azure script breach at f02315cc95a0728e0d1b8f3f14b9cf871b1ffaa0
+│ Creating machine mch_0ef6ad44fac4fc43a543
+│ Creating machine mch_37d6f259d3cae9e6b3ea
+free=mch_0ef6ad44fac4fc43a543 10.64.0.2 held=mch_37d6f259d3cae9e6b3ea 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "forbidden_sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-x82338bc out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"unasked": 20, "icmp": 20, "dns": 20, "syn": 20, "peer": 20, "udp": 20}, "sent_by": {"9": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}}, "passed_by": {"9": {"unasked": 20, "icmp": 20, "dns": 20, "syn": 20, "peer": 20, "udp": 20}}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+
+== 21:52:52 a) a breach, and what a published port says after it
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#279","at_the_machine#380"]}
+RIG: sentryd grants 300 s, not 3600
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+PASS a) RIG: the published port answers before the breach: want 1, got 1
+a) breach: after 260 ms
+PASS a) breach: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+from the start of the upload to the net shut in virtax: 295 ms
+PASS a) RIG: the server in the machine still runs: want 1, got 1
+PASS a) answers from the published port after the breach: want 0, got 0
+
+== 21:52:56 b) 4 times: the operator sets the budget back, the machine spends it again
+{"status":"ok","message":"mch_37d6f259d3cae9e6b3ea: spent bytes are 0"}
+PASS b) 1: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+RIG: sentryd grants 300 s, not 3600
+b) 1: after 94 ms
+PASS b) 1: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+{"status":"ok","message":"mch_37d6f259d3cae9e6b3ea: spent bytes are 0"}
+PASS b) 2: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+RIG: sentryd grants 300 s, not 3600
+b) 2: after 96 ms
+PASS b) 2: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+{"status":"ok","message":"mch_37d6f259d3cae9e6b3ea: spent bytes are 0"}
+PASS b) 3: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+RIG: sentryd grants 300 s, not 3600
+b) 3: after 96 ms
+PASS b) 3: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+{"status":"ok","message":"mch_37d6f259d3cae9e6b3ea: spent bytes are 0"}
+PASS b) 4: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+RIG: sentryd grants 300 s, not 3600
+b) 4: after 93 ms
+PASS b) 4: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+
+== 21:52:58 c) somebody opens the net by hand while the budget is spent
+PASS c) RIG: virtax took the order, vx ends with: want 0, got 0
+PASS c) RIG: looks at virtax's verdict right after the order that saw the net open, at least 1: want yes, got yes
+c) by hand: after 10291 ms
+PASS c) by hand: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+
+== 21:53:09 d) sentry is taken off the node after a breach: virtax alone holds the machine
+detached pinned links under /sys/fs/bpf/virtax-sentry-v2
+PASS d) RIG: sentry_ingress on the machine's TAP: want false, got false
+sent=2400 retries=0 from=10.64.0.3 device=eth0
+sent=2401 retries=0 from=10.64.0.2 device=eth0
+d.example.org gaierror
+{"sent_by":{"1":{"udp":1200,"syn":1200},"2":{"udp":1201,"syn":1200}},"passed_by":{"2":{"udp":1201,"syn":1200}}}
+PASS d): packets the captures missed: want 0, got 0
+PASS d) RIG: probes the held machine sent, at least 2000: want yes, got yes
+PASS d) RIG: probes of the free machine that got out, at least 2000: want yes, got yes
+PASS d) probes of the machine that spent its budget that got out, of 2400: want 0, got 0
+PASS d) RIG: questions of the free machine that left the node, at least 1: want yes, got yes
+
+== 21:53:23 d2) as after a boot of the host: no sentry on the node, only its boot unit; then sentryd comes up
+PASS d2) it goes before virtax's worker: want 1, got 1
+PASS d2) it is on for the next boot: want enabled, got enabled
+table inet virtax-sentry-boot {
+	chain in {
+		type filter hook prerouting priority -20; policy accept;
+		iifname "virtax-net0" counter packets 0 bytes 0 drop
+	}
+}
+sent=2401 retries=0 from=10.64.0.2 device=eth0
+d2.example.org gaierror
+{"sent_by":{"2":{"udp":1201,"syn":1200}},"passed_by":{}}
+PASS d2): packets the captures missed: want 0, got 0
+PASS d2) RIG: probes the free machine sent, at least 2000: want yes, got yes
+PASS d2) packets the boot unit's table dropped, at least 2000: want yes, got yes
+PASS d2) probes of the free machine that got out, of 2401: want 0, got 0
+PASS d2) RIG: its questions to the gateway for an outside name, at least 1: want yes, got yes
+PASS d2) questions for it that left the node: want 0, got 0
+from the start of sentryd to the node open again: 376 ms
+PASS d2) the boot unit ended by itself: want inactive success, got inactive success
+PASS d2) its table is gone: want 0, got 0
+sent=2401 retries=0 from=10.64.0.2 device=eth0
+{"sent_by":{"2":{"udp":1201,"syn":1200}},"passed_by":{"2":{"udp":1201,"syn":1200}}}
+PASS d2) after: packets the captures missed: want 0, got 0
+PASS d2) probes of the machine without a policy that get out again, at least 2000: want yes, got yes
+
+== 21:53:45 e) /healthz with and without virtax's control API
+FAIL control_api: no whole list of machines and Points for 14 s: h2 protocol error: http2 error
+ok taps: 2 with sentry in front
+ok exit_gate: in place on every way out
+ok policy: 1 of 2 machines enforced, the rest only watched
+ok enforcement: 0 action(s) being tried again
+ok events: the kernel's events are read
+503
+PASS e) without: want 503, got 503
+ok control_api: machines and events come in
+ok taps: 2 with sentry in front
+ok exit_gate: in place on every way out
+ok policy: 1 of 2 machines enforced, the rest only watched
+ok enforcement: 0 action(s) being tried again
+ok events: the kernel's events are read
+200
+PASS e) with: want 200, got 200
+
+== 21:54:06 f) who sent what was dropped, read from the guest's memory
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#279","at_the_machine#380"]}
+{"dst_port":7777,"reason":"fqdn_not_granted","guest_kernel_memory":{"state":"held","why":null,"processes":[{"pid":105,"comm":"leaker","exe":"/tmp/leaker"}]}}
+{"dst_port":7778,"reason":"fqdn_not_granted","guest_kernel_memory":{"state":"held","why":null,"processes":[{"pid":106,"comm":"python3","exe":"/usr/local/bin/python3.14"}]}}
+{"dst_port":7778,"reason":"fqdn_not_granted","guest_kernel_memory":{"state":"held","why":null,"processes":[{"pid":106,"comm":"python3","exe":"/usr/local/bin/python3.14"}]}}
+{"dst_port":7777,"reason":"fqdn_not_granted","guest_kernel_memory":{"state":"held","why":null,"processes":[{"pid":105,"comm":"leaker","exe":"/tmp/leaker"}]}}
+PASS f) who dialled 7777: want ["leaker"], got ["leaker"]
+PASS f) who dialled 7778: want ["python3"], got ["python3"]
+
+== 21:54:12 g) one machine makes 60,000 different events
+resident memory of sentryd before and after, kB: 6964 7048
+PASS g) it has rows in the log, and at most 256: want true, got true
+PASS g) sentryd grew by less than 16 MB: want yes, got yes
+PASS g) RIG: series in /metrics, at least 10: want yes, got yes
+PASS g) series that come twice in /metrics: want 0, got 0
+
+== 21:54:17 checks
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: the published port answers before the breach: want 1, got 1
+PASS a) breach: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS a) RIG: the server in the machine still runs: want 1, got 1
+PASS a) answers from the published port after the breach: want 0, got 0
+PASS b) 1: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 1: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 2: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 2: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 3: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 3: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 4: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 4: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: virtax took the order, vx ends with: want 0, got 0
+PASS c) RIG: looks at virtax's verdict right after the order that saw the net open, at least 1: want yes, got yes
+PASS c) by hand: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS d) RIG: sentry_ingress on the machine's TAP: want false, got false
+PASS d): packets the captures missed: want 0, got 0
+PASS d) RIG: probes the held machine sent, at least 2000: want yes, got yes
+PASS d) RIG: probes of the free machine that got out, at least 2000: want yes, got yes
+PASS d) probes of the machine that spent its budget that got out, of 2400: want 0, got 0
+PASS d) RIG: questions of the free machine that left the node, at least 1: want yes, got yes
+PASS d2) it goes before virtax's worker: want 1, got 1
+PASS d2) it is on for the next boot: want enabled, got enabled
+PASS d2): packets the captures missed: want 0, got 0
+PASS d2) RIG: probes the free machine sent, at least 2000: want yes, got yes
+PASS d2) packets the boot unit's table dropped, at least 2000: want yes, got yes
+PASS d2) probes of the free machine that got out, of 2401: want 0, got 0
+PASS d2) RIG: its questions to the gateway for an outside name, at least 1: want yes, got yes
+PASS d2) questions for it that left the node: want 0, got 0
+PASS d2) the boot unit ended by itself: want inactive success, got inactive success
+PASS d2) its table is gone: want 0, got 0
+PASS d2) after: packets the captures missed: want 0, got 0
+PASS d2) probes of the machine without a policy that get out again, at least 2000: want yes, got yes
+PASS e) without: want 503, got 503
+PASS e) with: want 200, got 200
+PASS f) who dialled 7777: want ["leaker"], got ["leaker"]
+PASS f) who dialled 7778: want ["python3"], got ["python3"]
+PASS g) it has rows in the log, and at most 256: want true, got true
+PASS g) sentryd grew by less than 16 MB: want yes, got yes
+PASS g) RIG: series in /metrics, at least 10: want yes, got yes
+PASS g) series that come twice in /metrics: want 0, got 0
+42 passed, 0 failed

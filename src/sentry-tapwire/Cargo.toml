@@ -1,0 +1,17 @@
+[package]
+name = "sentry-tapwire"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# No sentry crate here: the oracle must not share code with what it judges,
+# and one binary has to drive both ABI versions.
+[dependencies]
+anyhow.workspace = true
+aya.workspace = true
+clap.workspace = true
+libc = "0.2"
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+serde.workspace = true
+serde_json.workspace = true
+tls-parser = "0.12"

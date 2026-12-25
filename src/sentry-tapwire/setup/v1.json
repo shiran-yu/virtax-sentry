@@ -1,0 +1,23 @@
+{
+  "ingress": "sentry_ingress",
+  "egress": "sentry_egress",
+  "tail_calls": [],
+  "userspace_rules": "v1",
+  "vm": "10.64.0.2",
+  "gateway": "10.64.0.1",
+  "sentry_gw": "10.64.255.253",
+  "grants": { "198.51.100.10": ["good.tapwire.test"] },
+  "writes": [
+    { "map": "SENTRY_HASH_KEY", "key": ["0u32"], "value": ["hash_key"] },
+    { "map": "SENTRY_METRICS", "key": ["vm"], "value": ["..."] },
+    { "map": "SENTRY_DNS_CONFIG", "key": ["0u32"], "value": ["gateway", "sentry_gw", "1u32", "..."] },
+    { "map": "SENTRY_ALLOWED_FQDNS", "each": "name", "key": ["1u32", "0u32", "hash"], "value": ["1u8"] },
+    { "map": "SENTRY_FQDN_ALLOW", "each": "address", "key": ["vm", "address"],
+      "value": ["hash0", "hash1", "hash2", "hash3", "18446744073709551615u64"] },
+    { "map": "SENTRY_TAPS", "key": ["ifindex"], "value": ["vm", "1u32", "31u32", "..."] }
+  ],
+  "flush": [],
+  "reset": [],
+  "drops": { "map": "SENTRY_METRICS", "key": ["vm"], "from": 32, "to": 64 },
+  "events": { "map": "SENTRY_EVENTS", "reason_at": 22 }
+}

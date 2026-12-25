@@ -1,0 +1,29 @@
+{
+  "ingress": "sentry_ingress",
+  "egress": "sentry_egress",
+  "tail_calls": [["SENTRY_JUMP", 0, "sentry_hello"]],
+  "vm": "10.64.0.2",
+  "gateway": "10.64.0.1",
+  "sentry_gw": "10.64.255.253",
+  "grants": { "198.51.100.10": ["good.tapwire.test"] },
+  "writes": [
+    { "map": "SENTRY_HASH_KEY", "key": ["0u32"], "value": ["hash_key"] },
+    { "map": "SENTRY_NODE", "key": ["0u32"],
+      "value": ["gateway", "sentry_gw", "4294901760u32", "1577058304u32", "4278190080u32", "0u32", "0u32", "skb_at"] },
+    { "map": "SENTRY_COUNTERS", "key": ["1u32"], "value": ["..."] },
+    { "map": "SENTRY_BUDGET", "key": ["1u32"], "value": ["..."] },
+    { "map": "SENTRY_SPENT", "key": ["1u32"], "value": ["..."] },
+    { "map": "SENTRY_RATE_V2", "key": ["1u32"], "value": ["..."] },
+    { "map": "SENTRY_GRANTS", "each": "address", "key": ["1u32", "address"],
+      "value": ["hash0", "18446744073709551615u64", "..."] },
+    { "map": "SENTRY_TAPS_V2", "key": ["ifindex"], "value": ["1u32", "vm", "31u32", "1u32", "1u32", "2u8", "..."] }
+  ],
+  "flush": ["SENTRY_FLOWS", "SENTRY_CALLS", "SENTRY_HELLO"],
+  "since": { "map": "SENTRY_FLOWS", "at": 28 },
+  "reset": [
+    { "map": "SENTRY_FLOWS_MADE", "key": ["1u32"], "value": ["..."] },
+    { "map": "SENTRY_FLOWS_GONE", "key": ["1u32"], "value": ["..."] }
+  ],
+  "drops": { "map": "SENTRY_COUNTERS", "key": ["1u32"], "from": 48, "to": 560 },
+  "events": { "map": "SENTRY_EVENTS", "reason_at": 22 }
+}

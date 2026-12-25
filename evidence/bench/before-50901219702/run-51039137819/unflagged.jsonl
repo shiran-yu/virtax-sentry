@@ -1,0 +1,6 @@
+{"egress_flag":"given","got":"shut TimeoutError","net":{"address":"10.64.0.6","egress":false,"kind":"net","name":"eth0","names":[],"network":"net_9fb5b1bfc5b1688d0b59"}}
+{"egress_flag":"left-out","got":"shut TimeoutError","net":{"address":"10.64.0.6","egress":true,"kind":"net","name":"eth0","names":[],"network":"net_9fb5b1bfc5b1688d0b59"}}
+{"egress_flag":"given","got":"shut TimeoutError","net":{"address":"10.64.0.6","egress":false,"kind":"net","name":"eth0","names":[],"network":"net_9fb5b1bfc5b1688d0b59"}}
+{"egress_flag":"left-out","got":"shut TimeoutError","net":{"address":"10.64.0.6","egress":true,"kind":"net","name":"eth0","names":[],"network":"net_9fb5b1bfc5b1688d0b59"}}
+{"egress_flag":"given","got":"shut TimeoutError","net":{"address":"10.64.0.6","egress":false,"kind":"net","name":"eth0","names":[],"network":"net_9fb5b1bfc5b1688d0b59"}}
+{"egress_flag":"left-out","got":"shut TimeoutError","net":{"address":"10.64.0.6","egress":true,"kind":"net","name":"eth0","names":[],"network":"net_9fb5b1bfc5b1688d0b59"}}

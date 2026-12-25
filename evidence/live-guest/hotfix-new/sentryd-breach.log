@@ -1,0 +1,1 @@
+Dec 21 21:50:52.260255 runnervmee2he sentryd[8056]: 2026-12-21T21:50:52.259725Z  INFO sentryd: sentry audit event vm=10.64.0.4 dst=198.51.100.2 port=9000 kind=quota_breach reason=tx_byte_quota

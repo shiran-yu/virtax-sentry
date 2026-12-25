@@ -1,0 +1,6 @@
+2
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+Hypervisor vendor:                       Microsoft
+               total        used        free      shared  buff/cache   available
+Mem:            7930        1685        2462          49        4138        6245
+Swap:           3071           0        3071

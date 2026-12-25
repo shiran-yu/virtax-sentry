@@ -1,0 +1,16 @@
+[package]
+name = "sentry-common"
+version.workspace = true
+edition.workspace = true
+license = "Apache-2.0 OR GPL-2.0-only"  # compiled into the GPL-2.0-only kernel programs too
+
+[features]
+default = []
+user = ["aya", "serde"]
+
+[dependencies]
+aya = { version = "0.16", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true

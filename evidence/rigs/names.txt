@@ -1,0 +1,5 @@
+$ getent ahostsv4 denied.example.net
+exit 2
+$ getent ahostsv4 example.org
+104.20.26.136   STREAM example.org
+exit 0

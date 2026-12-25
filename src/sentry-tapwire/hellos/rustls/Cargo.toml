@@ -1,0 +1,12 @@
+# Kept out of the workspace: only the generator needs a crypto provider.
+[workspace]
+
+[package]
+name = "tapwire-rustls-client"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "aws_lc_rs", "prefer-post-quantum"] }

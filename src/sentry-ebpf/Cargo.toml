@@ -1,0 +1,31 @@
+[workspace]
+
+[package]
+name = "sentry-ebpf"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-2.0-only"
+publish = false
+
+[dependencies]
+aya-ebpf = "0.3"
+sentry-common = { path = "../sentry-common" }
+
+[[bin]]
+name = "sentry-ebpf"
+path = "src/main.rs"
+test = false
+bench = false
+
+[profile.release]
+debug = 2
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+panic = "abort"
+
+# Both come from what the macros of aya expand to.
+[lints.clippy]
+not_unsafe_ptr_arg_deref = "allow"
+let_unit_value = "allow"

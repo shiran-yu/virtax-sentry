@@ -1,0 +1,130 @@
+right   case syn-sent tcp 10.64.0.4:49562 192.0.2.11:443 27 
+    held state=2 match=connection sockets=1 unheld=0 holders=1
+  pid=105/27 ppid=80 uid=0 kernel=false started_ns=19326612094 namespace=first name=denied-1 exe=/usr/local/bin/python3.14
+right   case udp-unanswered udp 10.64.0.4:57932 192.0.2.30:53 26 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=104/26 ppid=80 uid=0 kernel=false started_ns=19307533508 namespace=first name=asks-0 exe=/usr/local/bin/python3.14
+right   case udp-framed udp 10.64.0.4:49633 192.0.2.60:5300 45,47 
+    held state=0 match=port sockets=2 unheld=0 holders=2
+  pid=123/45 ppid=80 uid=0 kernel=false started_ns=19645457498 namespace=first name=python3 exe=/usr/local/bin/python3.14
+  pid=125/47 ppid=123 uid=1000 kernel=false started_ns=19662545604 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-framer-gone udp 10.64.0.4:48486 192.0.2.61:5300 46 
+    held state=1 match=port sockets=1 unheld=0 holders=1
+  pid=124/46 ppid=80 uid=0 kernel=false started_ns=19646902002 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-connected-elsewhere udp 10.64.0.4:37298 192.0.2.63:5300 50 
+    held state=1 match=port sockets=1 unheld=0 holders=1
+  pid=128/50 ppid=80 uid=1000 kernel=false started_ns=19675791591 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-source-chosen udp 10.64.0.4:40402 192.0.2.64:5300 51 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=129/51 ppid=80 uid=1000 kernel=false started_ns=19683387219 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-beside-v6only udp 10.64.0.4:54933 192.0.2.62:5300 52 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=130/52 ppid=127 uid=1000 kernel=false started_ns=19685479324 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-bound-to-lo udp 10.64.0.4:59291 192.0.2.65:5300 53 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=131/53 ppid=80 uid=1000 kernel=false started_ns=19699427433 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-with-v6only udp 10.64.0.4:42817 192.0.2.66:5300 54 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=132/54 ppid=80 uid=1000 kernel=false started_ns=19745495694 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-mapped-v6 udp 10.64.0.4:50254 192.0.2.67:5300 55 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=133/55 ppid=80 uid=1000 kernel=false started_ns=19757233530 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-reuseport udp 10.64.0.4:60105 192.0.2.68:5300 56 
+    held state=7 match=port sockets=2 unheld=0 holders=1
+  pid=134/56 ppid=80 uid=1000 kernel=false started_ns=19778046332 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case tcp-rebound tcp 10.64.0.4:48604 192.0.2.57:443 57 
+    held state=2 match=connection sockets=1 unheld=0 holders=1
+  pid=135/57 ppid=80 uid=1000 kernel=false started_ns=19814652130 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case own tcp 10.64.0.4:50962 10.64.0.2:9000 15 
+    held state=1 match=connection sockets=1 unheld=0 holders=1
+  pid=93/15 ppid=80 uid=0 kernel=false started_ns=19153367010 namespace=first name=agent-10 exe=/usr/local/bin/python3.14
+right   case hidden tcp 10.64.0.4:51066 10.64.0.2:9000 - 
+    unheld state=1 open=true
+right   case leader-exited tcp 10.64.0.4:52326 10.64.0.2:9000 60 
+    held state=1 match=connection sockets=1 unheld=0 holders=1
+  pid=139/60 ppid=80 uid=0 kernel=false started_ns=20540327416 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case exe-by-mount tcp 10.64.0.4:52690 10.64.0.2:9000 61 
+    held state=1 match=connection sockets=1 unheld=0 holders=1
+  pid=140/61 ppid=80 uid=1000 kernel=false started_ns=20553965377 namespace=own name=guest.py exe=/guest.py
+right   case udp-connected udp 10.64.0.4:45046 10.64.0.2:9000 69 
+    held state=1 match=port sockets=1 unheld=0 holders=1
+  pid=148/69 ppid=80 uid=0 kernel=false started_ns=20587126526 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-unconnected udp 10.64.0.4:45642 10.64.0.2:9000 70 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=149/70 ppid=80 uid=0 kernel=false started_ns=20587878748 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case shared tcp 10.64.0.4:52718 10.64.0.2:9000 63,77 
+    held state=1 match=connection sockets=1 unheld=0 holders=2
+  pid=142/63 ppid=80 uid=0 kernel=false started_ns=20567787552 namespace=first name=python3 exe=/usr/local/bin/python3.14
+  pid=156/77 ppid=142 uid=0 kernel=false started_ns=20611982083 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case closed tcp 10.64.0.4:52724 10.64.0.2:9000 - 
+    absent
+right   case thread-with-own-files tcp 10.64.0.4:52734 10.64.0.2:9000 64 
+    held state=1 match=connection sockets=1 unheld=0 holders=1
+  pid=143/64 ppid=80 uid=0 kernel=false started_ns=20570610973 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case renamed tcp 10.64.0.4:52750 10.64.0.2:9000 67 
+    held state=1 match=connection sockets=1 unheld=0 holders=1
+  pid=146/67 ppid=80 uid=0 kernel=false started_ns=20575643539 namespace=first name=a\x20exe=/bin/ls exe=/usr/local/bin/python3.14
+right   case nested-pid tcp 10.64.0.4:52758 10.64.0.2:9000 84 
+    held state=1 match=connection sockets=1 unheld=0 holders=1
+  pid=163/84/1 ppid=147 uid=0 kernel=false started_ns=20634086556 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case mapped-v6 tcp 10.64.0.4:52764 10.64.0.2:9000 91 
+    held state=1 match=connection sockets=1 unheld=0 holders=1
+  pid=170/91 ppid=80 uid=0 kernel=false started_ns=20659161175 namespace=first name=python3 exe=/usr/local/bin/python3.14
+port taken case udp-closed udp 10.64.0.4:55664 10.64.0.2:9000 - 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=206/118 ppid=76 uid=0 kernel=false started_ns=73495491327 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case udp-port-reused udp 10.64.0.4:45202 10.64.0.2:9000 98 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=177/98 ppid=172 uid=0 kernel=false started_ns=20675324237 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case liar-interface-alone tcp 10.64.0.4:45002 192.0.2.50:443 105 
+    held state=2 match=connection sockets=1 unheld=0 holders=1
+  pid=184/105 ppid=179 uid=1000 kernel=false started_ns=20703115327 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case liar-namespace udp 10.64.0.4:33801 10.64.0.2:9000 96 
+    held state=1 match=port sockets=1 unheld=0 holders=1
+  pid=175/96 ppid=80 uid=0 kernel=false started_ns=20670612509 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case liar-interface tcp 10.64.0.4:45001 192.0.2.50:443 99,104 
+    held state=2 match=connection sockets=2 unheld=0 holders=2
+  pid=178/99 ppid=80 uid=0 kernel=false started_ns=20682060734 namespace=first name=python3 exe=/usr/local/bin/python3.14
+  pid=183/104 ppid=178 uid=1000 kernel=false started_ns=20694793841 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case liar-namespace-alone udp 10.64.0.4:48511 10.64.0.2:9000 - 
+    absent
+right   case liar-same-interface tcp 10.64.0.4:45003 192.0.2.50:443 101,106 
+    held state=2 match=connection sockets=2 unheld=0 holders=2
+  pid=180/101 ppid=80 uid=0 kernel=false started_ns=20688695079 namespace=first name=python3 exe=/usr/local/bin/python3.14
+  pid=185/106 ppid=180 uid=1000 kernel=false started_ns=20707563747 namespace=first name=python3 exe=/usr/local/bin/python3.14
+right   case absent tcp 10.64.0.4:1 10.64.0.2:9000 - 
+    absent
+absent                   right      2
+closed                   right      1
+exe-by-mount             right      1
+hidden                   right      1
+leader-exited            right      1
+liar-interface           right      1
+liar-interface-alone     right      1
+liar-namespace           right      2
+liar-namespace-alone     right      2
+liar-same-interface      right      1
+mapped-v6                right      1
+nested-pid               right      1
+own                      right      200
+renamed                  right      1
+shared                   right      1
+syn-sent                 right      10
+tcp-rebound              right      1
+thread-with-own-files    right      1
+udp-beside-v6only        right      1
+udp-bound-to-lo          right      1
+udp-closed               port taken 1
+udp-connected            right      10
+udp-connected-elsewhere  right      1
+udp-framed               right      1
+udp-framer-gone          right      1
+udp-mapped-v6            right      1
+udp-port-reused          right      1
+udp-reuseport            right      1
+udp-source-chosen        right      1
+udp-unanswered           right      10
+udp-unconnected          right      10
+udp-with-v6only          right      1
+one lookup, us: median 49032, max 132794, n 270
+wrong answers: 0  right: 269  unknown: 0  port taken: 1

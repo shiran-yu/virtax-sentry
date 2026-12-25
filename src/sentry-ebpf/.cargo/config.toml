@@ -1,0 +1,8 @@
+[build]
+target = "bpfel-unknown-none"
+# v3 has the atomic add that returns the old value: core::intrinsics::atomic_xadd with AcqRel.
+# With Relaxed the compiler emits the plain add and hands back a wrong value.
+rustflags = ["-C", "target-cpu=v3"]
+
+[unstable]
+build-std = ["core"]

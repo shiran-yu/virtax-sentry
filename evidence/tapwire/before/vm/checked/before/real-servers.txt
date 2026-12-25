@@ -1,0 +1,45 @@
+OpenSSL 3.5.5 27 Jan 2026
+family            verdict                        streams          oracle   oracle denied  openssl denied       go denied  go refused 2nd         neither
+whole             ok                                  22              22               0               0               0               0               0
+split             ok                                  39              39               0               0               0               0               0
+split-reversed    ok                                  39              39               0               0               0               0               0
+small-writes      ok                                  13              13               0               0               0               0               0
+records           ok                                  39              39               0               0               0               0               0
+records-segments  ok                                  39              39               0               0               0               0               0
+resend            ok                                  16              16               0               0               0               0               0
+options           ok                                  20              20               0               0               0               0               0
+prefix            NOT TLS                             48               0               0               0               0               0               0
+prefix            ok                                  16              13               0               0               0               0               0
+extensions        ok                                   9               9               0               0               0               0               0
+retry             ok                                  12              12               0               0               0               0               0
+retry             HONEST FLOW BROKEN                  12              12               0               0               0               0               0
+retry             DENIED NAME READ                    12              12              12              12               0              12               0
+app-data          ok                                   6               6               0               0               0               0               0
+app-data          HONEST FLOW BROKEN                   6               6               0               0               0               0               0
+overlap           DENIED NAME READ                    60              60              30              30              30               0               0
+overlap           HELLO WITHOUT NAME                  18               9               0               0               0               0               0
+overlap           ok                                   1               1               0               0               0               0               0
+one-before        DENIED NAME READ                    48              48              48              48              48               0               0
+ip-length         DENIED NAME READ                    21              21              21              21              21               0               0
+ip-length         ok                                   5               0               0               0               0               0               0
+ip-length         HELLO WITHOUT NAME                   9               0               0               0               0               0               0
+aimed-checksum    DENIED NAME READ                    21              21              21              21              21               0               0
+not-tls           NOT TLS                              3               0               0               0               0               0               0
+retry-large       ok                                  12              12               0               0               0               0               0
+retry-large       DENIED NAME READ                    12              12              12              12               0              12               0
+far-acks          DENIED NAME READ                    12              12              12              12               0              12               0
+far-acks          ok                                  12              12               0               0               0               0               0
+same-ports        ok                                  50              34               0               0               0               0               0
+same-ports        DENIED NAME READ                    78              78              48              48              48               0               0
+overlap-mixed     DENIED NAME READ                   144              80              48              48              48               0               0
+random-honest     ok                                  39              39               0               0               0               0               0
+random-hostile    ok                                  15              14               0               0               0               0               0
+random-hostile    DENIED NAME READ                    66              66              55              52              54               0               1
+random-hostile    HELLO WITHOUT NAME                  20              10               0               0               0               0               0
+random-hostile    NOT TLS                              4               1               0               0               0               0               0
+
+names a real server read and the oracle did not: 0
+
+Go on a retried handshake
+  client's own second hello: {'error': 'EOF', 'names': ['good.tapwire.test']}
+  only the name changed:     {'error': 'tls: client illegally modified second ClientHello', 'names': ['good.tapwire.test']}

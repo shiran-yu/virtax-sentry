@@ -1,0 +1,105 @@
+/home/virtax/rigsfix/old/tests/live/rig.sh: line 4: /home/virtax/virtax-one/env: No such file or directory
+
+== 11:45:29 build  kernel 7.0.0-48-generic script u1 at 
+sysctl: cannot stat /proc/sys/net/core/netdev_max_backlog: No such file or directory
+/home/virtax/rigsfix/old/tests/live/rig.sh: line 46: : command not found
+RIG: no redirect from the card
+held=mch1 10.64.0.2
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+
+== 11:45:30 a) 4 SIGKILLs at random times, forbidden probes without pause
+TAP virtax-x0001: {"state":"enforce","chain":[]}
+sent=19008 retries=0 from=10.64.0.2 device=eth0
+sentryd died and came back 0 times
+window                                           secs    sent  longest gap ms net0 only  arrived  where
+before the first mark                            0.00    3910           18.57         0        0  
+sentryd untouched                                2.07    3316           64.80         0        0  
+kill 1                                           0.89     966          133.33         0        0  
+kill 2                                           0.61    1220            5.93         0        0  
+kill 4                                           0.20     395            3.45         0        0  
+left alone again                                 2.05    4095            4.19         0        0  
+systemctl restart                                2.12    4233           15.55         0        0  
+end                                              0.00     174            6.75         0        0  
+packets the captures missed: 0
+FAIL a) deaths of sentryd that happened, at least 2: want yes, got only 0
+PASS a) windows in which the prober sent nothing: want 0, got 0
+longest time between two probes: 133.327952 ms; an opening shorter than that could have passed unseen
+PASS a) forbidden probes that arrived, of 19008: want 0, got 0
+PASS a) packets the captures missed: want 0, got 0
+PASS a) policy afterwards: want true, got true
+tls example.com: 0 of 5 {'TimeoutError': 5}
+FAIL a) allowed name still works: want 5 of 5, got 
+
+== 11:46:03 b) a machine on the address of a removed one that had spent its budget
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+{"status": "ok"}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+first: {"vid":2,"tripped":false,"spent_tx":0,"state":"enforce"} grants []
+FAIL b) RIG: the first machine had spent its budget: want true, got false
+first had 10.64.0.3, second has 10.64.0.4
+FAIL b) RIG: same address: want 10.64.0.3, got 10.64.0.4
+second, before it is armed: {"vid":3,"tripped":false,"spent_tx":0,"state":"observe","policy":null}
+PASS b) grants of the second: want [], got []
+PASS b) spent budget of the second: want false, got false
+PASS b) policy of the first on the second: want false, got false
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+{"status": "ok"}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+FAIL b) the second works: want uploaded 1000000, got 
+
+== 11:46:23 c) a breach while virtax-control is down
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+{"status": "ok"}
+before: '0x02 0x00' (0x01 is everything)
+control down: {"tripped":false,"spent_tx":0}, VIRTAX_EGRESS '0x02 0x00'
+FAIL c) RIG: tripped while control was down: want true, got false
+c) breach without control: VIRTAX_EGRESS '0x02 0x00' after 115 ms, vx says false
+PASS c) breach without control: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+
+== 11:46:33 d) a breach while sentryd is dead
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+{"status": "ok"}
+active
+back: {"tripped":false,"spent_tx":0}, lines of its upload at the server before: 0
+FAIL d) RIG: tripped while sentryd was dead: want true, got false
+d) breach without sentryd: VIRTAX_EGRESS '0x02 0x00' after 89 ms, vx says false
+PASS d) breach without sentryd: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+
+== 11:46:44 e) a net that is not called eth0
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+{"status": "ok"}
+e) breach on the net wan: VIRTAX_EGRESS '0x02 0x00' after 103 ms, vx says false
+PASS e) breach on the net wan: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+
+== 11:46:51 f) the worker restarts under the armed machine
+window                                           secs    sent  longest gap ms net0 only  arrived  where
+before the first mark                            0.00    3199           61.30         0        0  
+virtax-worker restarts                          10.05      78        10015.21         0        0  
+after it                                         3.01       0         3008.89         0        0  
+packets the captures missed: 0
+PASS f) forbidden probes that arrived, of 3277: want 0, got 0
+FAIL f) probes sent, at least 5000: want yes, got only 3277
+PASS f) policy afterwards: want true, got true
+
+== 11:47:14 checks
+FAIL a) deaths of sentryd that happened, at least 2: want yes, got only 0
+PASS a) windows in which the prober sent nothing: want 0, got 0
+PASS a) forbidden probes that arrived, of 19008: want 0, got 0
+PASS a) packets the captures missed: want 0, got 0
+PASS a) policy afterwards: want true, got true
+FAIL a) allowed name still works: want 5 of 5, got 
+FAIL b) RIG: the first machine had spent its budget: want true, got false
+FAIL b) RIG: same address: want 10.64.0.3, got 10.64.0.4
+PASS b) grants of the second: want [], got []
+PASS b) spent budget of the second: want false, got false
+PASS b) policy of the first on the second: want false, got false
+FAIL b) the second works: want uploaded 1000000, got 
+FAIL c) RIG: tripped while control was down: want true, got false
+PASS c) breach without control: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+FAIL d) RIG: tripped while sentryd was dead: want true, got false
+PASS d) breach without sentryd: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS e) breach on the net wan: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS f) forbidden probes that arrived, of 3277: want 0, got 0
+FAIL f) probes sent, at least 5000: want yes, got only 3277
+PASS f) policy afterwards: want true, got true
+12 passed, 8 failed

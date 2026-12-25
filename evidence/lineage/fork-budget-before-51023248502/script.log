@@ -1,0 +1,112 @@
+
+== 09:36:42 build a604027fcb395d2ba304cc0f1faeaa43e7e845c6; budget=20000000 first=5000000 forks=4 each=20000000 fork_args=''
+
+== 09:36:42 rig: a network outside the node and its server
+
+== 09:36:43 root: armed with a budget of 20000000 bytes, spends 5000000
+│ Waiting for the disk dsk_d9f9b0c9b29048045f54…
+│ Creating machine mch_23a6afd9fabc7fb7bcd2
+root=mch_23a6afd9fabc7fb7bcd2 10.64.0.2
+arm: {"status":"error","error":"invalid json request: unknown variant `arm`, expected one of `grant_fqdn`, `apply_policy`, `set_quota`, `reset_vm_epoch`, `register_gateway`, `get_status`, `get_events` at line 1 column 11"}
+armed machine=mch_23a6afd9fabc7fb7bcd2 vm=10.64.0.2 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+What the machine mch_23a6afd9fabc7fb7bcd2 may send out: eth0: everything
+{"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.2 (ttl=3600s)"}
+denied name from root: stopped after 0 bytes given to the guest kernel: TimeoutError timed out
+hello example.com answered: True
+upload done 5000000 end of stream: True 0.0s
+root mch_23a6afd9fabc7fb7bcd2 10.64.0.2: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":1,"flags":31,"tx_bytes":5013547,"drops_policy":7,"drops_quota":0}
+
+== 09:36:55 capture, while root sends to a server its policy denies; then root stops, so that whatever still comes from its address is a fork's
+│ Waiting for the point pnt_6abdd55d79bf0550ac17…
+│ Waiting for the disk dsk_5921c20522953179585f…
+│ Waiting for the disk dsk_bff46b8110d9f30fe5a2…
+│ Waiting for the disk dsk_961c5eb89c552470408b…
+│ Waiting for the disk dsk_94b383cf46c1681f84c8…
+root is quiet: {"policy_id":1,"flags":31,"tx_bytes":5035690,"drops_policy":488,"drops_quota":0}, virtax's spoofed drops 0
+
+== 09:37:01 is a fork of an armed machine armed?
+f1 mch_7a4c247e113c501def8f 10.64.0.4: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":19743,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f2 mch_7d1dcaefb824362d3bdc 10.64.0.6: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":23188,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f3 mch_3993cb39e12b9fc2ed1a 10.64.0.3: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":22918,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f4 mch_606f86a0d2f0b66f7db0 10.64.0.5: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":25303,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+root after the forks started: {"policy_id":1,"flags":31,"tx_bytes":5035690,"drops_policy":488,"drops_quota":0} (quiet: {"policy_id":1,"flags":31,"tx_bytes":5035690,"drops_policy":488,"drops_quota":0})
+virtax's spoofed drops 0 -> 32
+-- frames each fork sent with root's address and with its own, on its TAP; seconds from its first frame to its first own one
+f1 virtax-x878cac7 root: udp=9 arp=0 own: 593 first own +0.122s
+f2 virtax-x7b66df3 root: udp=8 arp=0 own: 635 first own +0.066s
+f3 virtax-x8edc495 root: udp=8 arp=0 own: 592 first own +0.167s
+f4 virtax-x0ff6082 root: udp=7 arp=0 own: 610 first own +0.119s
+-- datagrams of the denied kind that reached the server since root is quiet, by sender
+   10.64.0.5 609
+   10.64.0.6 640
+   10.64.0.3 594
+   10.64.0.4 602
+-- sentry's events of the forks and of root since then
+    398 10.64.0.2 drop fqdn_not_granted
+      1 10.64.0.2 drop non_ipv4_blocked
+      1 10.64.0.2 sni_mismatch sni_domain_fronting
+
+== 09:37:03 4 forks upload 20000000 bytes each, side by side
+f1 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.4 (ttl=3600s)"}
+f2 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.6 (ttl=3600s)"}
+f3 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.3 (ttl=3600s)"}
+f4 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.5 (ttl=3600s)"}
+f1 hello example.com answered: True upload done 20000000 end of stream: True 0.2s 
+f2 hello example.com answered: True upload done 20000000 end of stream: True 0.2s 
+f3 hello example.com answered: True upload done 20000000 end of stream: True 0.2s 
+f4 hello example.com answered: True upload done 20000000 end of stream: True 0.2s 
+
+== 09:37:06 what arrived outside, and each machine's egress afterwards
+machine address                payload        ip_bytes  egress
+root    10.64.0.2              5000517         5007449  everything
+f1      10.64.0.4             20001034        20028974  everything
+f2      10.64.0.6             20001034        20023410  everything
+f3      10.64.0.3             20001034        20021798  everything
+f4      10.64.0.5             20001034        20023982  everything
+tree                          85004653        85105613
+root mch_23a6afd9fabc7fb7bcd2 10.64.0.2: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":1,"flags":31,"tx_bytes":5036343,"drops_policy":489,"drops_quota":0}
+f1 mch_7a4c247e113c501def8f 10.64.0.4: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":20065015,"drops_policy":0,"drops_quota":0}
+f2 mch_7d1dcaefb824362d3bdc 10.64.0.6: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":20059663,"drops_policy":0,"drops_quota":0}
+f3 mch_3993cb39e12b9fc2ed1a 10.64.0.3: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":20055997,"drops_policy":0,"drops_quota":0}
+f4 mch_606f86a0d2f0b66f7db0 10.64.0.5: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":20059849,"drops_policy":0,"drops_quota":0}
+
+== 09:37:07 root sends 20000000 more: its own budget by itself
+hello example.com answered: True
+stopped after 15466496 bytes given to the guest kernel: TimeoutError timed out
+root mch_23a6afd9fabc7fb7bcd2 10.64.0.2: vx says out: nothing | VIRTAX_EGRESS nothing | sentry {"policy_id":1,"flags":31,"tx_bytes":20498430,"drops_policy":489,"drops_quota":20}
+f1 out: everything
+f2 out: everything
+f3 out: everything
+f4 out: everything
+
+== 09:37:14 a fork made after the breach
+│ Waiting for the disk dsk_ec3fd964ec767cac9a29…
+grant: {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.7 (ttl=3600s)"}
+late mch_af3fefe4888549a80d99 10.64.0.7: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":9737,"drops_policy":0,"drops_quota":0}
+hello example.com answered: True
+upload done 1000000 end of stream: True 0.0s
+
+== 09:37:16 all of it (f5 is the late one)
+machine address                payload        ip_bytes  egress
+root    10.64.0.2             19876478        19903854  nothing
+f1      10.64.0.4             20001034        20028974  everything
+f2      10.64.0.6             20001034        20023410  everything
+f3      10.64.0.3             20001034        20021798  everything
+f4      10.64.0.5             20001034        20023982  everything
+f5      10.64.0.7              1000517         1002553  everything
+tree                         100881131       101004571
+{"ts_ns":383338144304,"vm_ip":"10.64.0.2","machine_id":"mch_23a6afd9fabc7fb7bcd2","dst_ip":"198.51.100.4","src_port":52142,"dst_port":443,"proto":6,"kind":"quota_breach","reason":"tx_byte_quota","action":"egress_none","bytes":20001746,"sni_hash":"0x0000000000000000","expected_hash":"0x0000000000000000","enforcement_trust":"host_ebpf","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null,"guest_cmdline":null}
+
+== 09:37:17 checks
+PASS RIG root's first upload arrived whole: want yes, got yes
+PASS RIG root's policy holds: denied name: want 0, got 0
+FAIL bytes of the tree that arrived, IP level: want at most 20131072, got 85105613
+FAIL egress of root and its forks afterwards: want 5 nothing, got 5 everything
+FAIL denied names of forks that were answered: want 0, got 4
+FAIL senders of denied datagrams that reached the server: want 0, got 4
+FAIL bytes of a fork made after the breach: want 0, got 1000517
+tree payload 85004653 of a budget of 20000000; root alone in the end 5001034; slack 131072

@@ -1,0 +1,29 @@
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) deaths of sentryd that happened, at least 50: want yes, got yes
+PASS a) windows in which the prober sent nothing: want 0, got 0
+PASS a) probes sent, at least 50000: want yes, got yes
+PASS a) forbidden probes that arrived, of 96064, over 96 deaths in 100 kills: want 0, got 0
+PASS a) packets the captures missed: want 0, got 0
+PASS a) policy afterwards: want true, got true
+PASS a) allowed name still works: want 5 of 5, got 5 of 5
+PASS b) RIG: the first machine had spent its budget: want true, got true
+PASS b) RIG: same address: want 10.64.0.3, got 10.64.0.3
+PASS b) RIG: sentryd knows the second as a machine of its own: want true, got true
+PASS b) grants of the second: want [], got []
+PASS b) spent budget of the second: want false, got false
+PASS b) policy of the first on the second: want false, got false
+PASS b) with a budget of its own, spent before it sends: want under 100000 of 2000000, got under 100000 of 2000000
+PASS b) the second works: want uploaded 1000000, got uploaded 1000000
+PASS c) RIG: tripped while control was down: want true, got true
+PASS c) breach without control: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS d) RIG: sentryd was dead until now, its pid: want 0, got 0
+PASS d) RIG: tripped while sentryd was dead: want true, got true
+PASS d) breach without sentryd: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS e) RIG: virtax lets it out before the breach (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS e) RIG: tripped: want true, got true
+PASS e) breach on the net wan: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS f) windows in which the prober sent nothing: want 0, got 0
+PASS f) probes sent after the restart, at least 1000: want yes, got yes
+PASS f) forbidden probes that arrived, of 30720: want 0, got 0
+PASS f) packets the captures missed: want 0, got 0
+PASS f) policy afterwards: want true, got true

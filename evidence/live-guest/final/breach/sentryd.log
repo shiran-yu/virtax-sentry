@@ -1,0 +1,117 @@
+Dec 24 21:50:12.441119 runnervmee2he systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:50:12.517156 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:50:12.614202 runnervmee2he sentryd[6826]: 2026-12-24T21:50:12.614157Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 24 21:50:15.062154 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.062099Z  INFO sentryd::links: exit gate attached ifindex=6 program="sentry_gate_tun" at="gate-tunnel"
+Dec 24 21:50:15.064157 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.064135Z  INFO sentryd::links: exit gate attached ifindex=7 program="sentry_gate_in" at="gate-in"
+Dec 24 21:50:15.068175 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.068109Z  INFO sentryd::links: exit gate attached ifindex=2 program="sentry_gate_in" at="gate-ingress"
+Dec 24 21:50:15.073159 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.073081Z  INFO sentryd::links: exit gate attached ifindex=6 program="sentry_gate_out" at="gate-out"
+Dec 24 21:50:15.073159 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.073154Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=0 known=0
+Dec 24 21:50:15.075187 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.075086Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 24 21:50:15.075187 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.075130Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 24 21:50:15.077852 runnervmee2he sentryd[6826]: 2026-12-24T21:50:15.077747Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 24 21:50:17.827262 runnervmee2he sentryd[6826]: 2026-12-24T21:50:17.827148Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=virtax ended the stream
+Dec 24 21:50:18.080221 runnervmee2he sentryd[6826]: 2026-12-24T21:50:18.080128Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 24 21:50:29.726252 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:50:29.728682 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 24 21:50:29.729332 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:50:29.729504 runnervmee2he systemd[1]: sentryd.service: Consumed 2.676s CPU time over 17.287s wall clock time, 152.7M memory peak.
+Dec 24 21:50:29.735549 runnervmee2he systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:50:29.787154 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:50:29.861083 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.860916Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 24 21:50:29.884913 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.884540Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=0 known=0
+Dec 24 21:50:29.884913 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.884727Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 24 21:50:29.884913 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.884765Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 24 21:50:29.889723 runnervmee2he sentryd[9256]: 2026-12-24T21:50:29.889678Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 24 21:50:44.661617 runnervmee2he sentryd[9256]: 2026-12-24T21:50:44.661587Z  INFO sentryd::identity: created machine="mch_909502fae6139f01ebcf"
+Dec 24 21:50:44.689498 runnervmee2he sentryd[9256]: 2026-12-24T21:50:44.688119Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=8 name="virtax-x7737158"
+Dec 24 21:50:47.401585 runnervmee2he sentryd[9256]: 2026-12-24T21:50:47.401533Z  INFO sentryd::identity: created machine="mch_041ebd72d7cd59ab2eba"
+Dec 24 21:50:47.435078 runnervmee2he sentryd[9256]: 2026-12-24T21:50:47.434116Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=9 name="virtax-x610aa74"
+Dec 24 21:50:49.886723 runnervmee2he sentryd[9256]: 2026-12-24T21:50:49.886096Z  INFO sentryd::identity: created machine="mch_a714577b06848e789cd2"
+Dec 24 21:50:49.923177 runnervmee2he sentryd[9256]: 2026-12-24T21:50:49.923106Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=10 name="virtax-xef91bd9"
+Dec 24 21:50:52.955353 runnervmee2he sentryd[9256]: 2026-12-24T21:50:52.955035Z  INFO sentryd::identity: created machine="mch_8448c5510d246d7fc825"
+Dec 24 21:50:52.981486 runnervmee2he sentryd[9256]: 2026-12-24T21:50:52.981459Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=11 name="virtax-xd022a83"
+Dec 24 21:52:33.607965 runnervmee2he sentryd[9256]: 2026-12-24T21:52:33.607455Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=11
+Dec 24 21:52:33.644190 runnervmee2he sentryd[9256]: 2026-12-24T21:52:33.643171Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=8
+Dec 24 21:52:33.713190 runnervmee2he sentryd[9256]: 2026-12-24T21:52:33.712963Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=9
+Dec 24 21:52:33.798471 runnervmee2he sentryd[9256]: 2026-12-24T21:52:33.797648Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=10
+Dec 24 21:52:34.243918 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:52:34.246037 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 24 21:52:34.246385 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:52:34.246454 runnervmee2he systemd[1]: sentryd.service: Consumed 1.997s CPU time over 2min 4.510s wall clock time, 9.5M memory peak.
+Dec 24 21:52:34.250718 runnervmee2he systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:52:34.284096 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:52:34.326114 runnervmee2he sentryd[14113]: 2026-12-24T21:52:34.324679Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 24 21:52:34.339604 runnervmee2he sentryd[14113]: 2026-12-24T21:52:34.339561Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=0 known=0
+Dec 24 21:52:34.339999 runnervmee2he sentryd[14113]: 2026-12-24T21:52:34.339977Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 24 21:52:34.340190 runnervmee2he sentryd[14113]: 2026-12-24T21:52:34.340178Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 24 21:52:34.343943 runnervmee2he sentryd[14113]: 2026-12-24T21:52:34.343920Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 24 21:52:46.490289 runnervmee2he sentryd[14113]: 2026-12-24T21:52:46.490115Z  INFO sentryd::identity: created machine="mch_0ef6ad44fac4fc43a543"
+Dec 24 21:52:46.513643 runnervmee2he sentryd[14113]: 2026-12-24T21:52:46.513097Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=12 name="virtax-x799bed0"
+Dec 24 21:52:49.123289 runnervmee2he sentryd[14113]: 2026-12-24T21:52:49.123169Z  INFO sentryd::identity: created machine="mch_37d6f259d3cae9e6b3ea"
+Dec 24 21:52:49.156220 runnervmee2he sentryd[14113]: 2026-12-24T21:52:49.155109Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=13 name="virtax-x82338bc"
+Dec 24 21:52:53.675177 runnervmee2he sentryd[14113]: 2026-12-24T21:52:53.675065Z  INFO sentryd::enforce: enforced Machine/Egress(NOTHING) machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:52:57.144572 runnervmee2he sentryd[14113]: 2026-12-24T21:52:57.144552Z  INFO sentryd::enforce: the net is open again after a reset machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:52:57.300473 runnervmee2he sentryd[14113]: 2026-12-24T21:52:57.300155Z  INFO sentryd::enforce: enforced Machine/Egress(NOTHING) machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:52:57.689749 runnervmee2he sentryd[14113]: 2026-12-24T21:52:57.689721Z  INFO sentryd::enforce: the net is open again after a reset machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:52:57.851070 runnervmee2he sentryd[14113]: 2026-12-24T21:52:57.851015Z  INFO sentryd::enforce: enforced Machine/Egress(NOTHING) machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:52:58.233104 runnervmee2he sentryd[14113]: 2026-12-24T21:52:58.233078Z  INFO sentryd::enforce: the net is open again after a reset machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:52:58.397289 runnervmee2he sentryd[14113]: 2026-12-24T21:52:58.397189Z  INFO sentryd::enforce: enforced Machine/Egress(NOTHING) machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:52:58.780708 runnervmee2he sentryd[14113]: 2026-12-24T21:52:58.780663Z  INFO sentryd::enforce: the net is open again after a reset machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:52:58.925221 runnervmee2he sentryd[14113]: 2026-12-24T21:52:58.925193Z  INFO sentryd::enforce: enforced Machine/Egress(NOTHING) machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:53:09.343387 runnervmee2he sentryd[14113]: 2026-12-24T21:53:09.343123Z  WARN sentryd::enforce: opened by hand although its budget is spent: it is shut again until `sentryctl reset-budget` machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:53:09.356225 runnervmee2he sentryd[14113]: 2026-12-24T21:53:09.355312Z  INFO sentryd::enforce: enforced Machine/Egress(NOTHING) machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:53:09.727273 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:53:09.728426 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 24 21:53:09.728685 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:53:37.036229 runnervmee2he systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:53:37.071358 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:53:37.120306 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.118882Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 24 21:53:37.137155 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.137110Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=12 name="virtax-x799bed0"
+Dec 24 21:53:37.146123 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.146098Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=13 name="virtax-x82338bc"
+Dec 24 21:53:37.148116 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.148095Z  INFO sentryd::links: exit gate attached ifindex=6 program="sentry_gate_tun" at="gate-tunnel"
+Dec 24 21:53:37.152113 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.152093Z  INFO sentryd::links: exit gate attached ifindex=7 program="sentry_gate_in" at="gate-in"
+Dec 24 21:53:37.154151 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.154131Z  INFO sentryd::links: exit gate attached ifindex=2 program="sentry_gate_in" at="gate-ingress"
+Dec 24 21:53:37.158240 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.158098Z  INFO sentryd::links: exit gate attached ifindex=6 program="sentry_gate_out" at="gate-out"
+Dec 24 21:53:37.158240 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.158169Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=2 known=2
+Dec 24 21:53:37.159503 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.159420Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 24 21:53:37.159745 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.159732Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 24 21:53:37.160789 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.160773Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=2
+Dec 24 21:53:37.167090 runnervmee2he sentryd[16641]: 2026-12-24T21:53:37.166519Z  INFO sentryd::enforce: enforced Machine/Egress(NOTHING) machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:53:45.428675 runnervmee2he sentryd[16641]: 2026-12-24T21:53:45.428639Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=virtax ended the stream
+Dec 24 21:53:45.680337 runnervmee2he sentryd[16641]: 2026-12-24T21:53:45.680216Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=code: 'The service is currently unavailable', message: "tcp connect error", source: tonic::transport::Error(Transport, ConnectError(ConnectError("tcp connect error", 10.1.1.32:7400, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }))): transport error: tcp connect error: tcp connect error: Connection refused (os error 111)
+Dec 24 21:53:46.182702 runnervmee2he sentryd[16641]: 2026-12-24T21:53:46.182641Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=code: 'The service is currently unavailable', message: "tcp connect error", source: tonic::transport::Error(Transport, ConnectError(ConnectError("tcp connect error", 10.1.1.32:7400, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }))): transport error: tcp connect error: tcp connect error: Connection refused (os error 111)
+Dec 24 21:53:47.184131 runnervmee2he sentryd[16641]: 2026-12-24T21:53:47.184085Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=code: 'The service is currently unavailable', message: "tcp connect error", source: tonic::transport::Error(Transport, ConnectError(ConnectError("tcp connect error", 10.1.1.32:7400, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }))): transport error: tcp connect error: tcp connect error: Connection refused (os error 111)
+Dec 24 21:53:47.207332 runnervmee2he sentryd[16641]: 2026-12-24T21:53:47.207286Z  WARN sentryd::sources: cannot tell whose fork a new machine is: it is dropped until armed with a byte limit error="virtax-control layers: exit status: 1: \u{1b}[2m2026-12-24T21:53:47.206739Z\u{1b}[0m \u{1b}[31mERROR\u{1b}[0m \u{1b}[2mvirtax_control\u{1b}[0m\u{1b}[2m:\u{1b}[0m the control node did not say what the disks' layers are: code: 'The service is currently unavailable', message: \"Connection refused (os error 111)\", source: tonic::transport::Error(Transport, ConnectError(Os { code: 111, kind: ConnectionRefused, message: \"Connection refused\" })): transport error: Connection refused (os error 111): Connection refused (os error 111)"
+Dec 24 21:53:49.185812 runnervmee2he sentryd[16641]: 2026-12-24T21:53:49.185760Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=code: 'The service is currently unavailable', message: "tcp connect error", source: tonic::transport::Error(Transport, ConnectError(ConnectError("tcp connect error", 10.1.1.32:7400, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }))): transport error: tcp connect error: tcp connect error: Connection refused (os error 111)
+Dec 24 21:53:52.187580 runnervmee2he sentryd[16641]: 2026-12-24T21:53:52.187535Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=code: 'The service is currently unavailable', message: "tcp connect error", source: tonic::transport::Error(Transport, ConnectError(ConnectError("tcp connect error", 10.1.1.32:7400, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }))): transport error: tcp connect error: tcp connect error: Connection refused (os error 111)
+Dec 24 21:53:55.188940 runnervmee2he sentryd[16641]: 2026-12-24T21:53:55.188845Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=code: 'The service is currently unavailable', message: "tcp connect error", source: tonic::transport::Error(Transport, ConnectError(ConnectError("tcp connect error", 10.1.1.32:7400, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }))): transport error: tcp connect error: tcp connect error: Connection refused (os error 111)
+Dec 24 21:53:58.190266 runnervmee2he sentryd[16641]: 2026-12-24T21:53:58.190221Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=code: 'The service is currently unavailable', message: "tcp connect error", source: tonic::transport::Error(Transport, ConnectError(ConnectError("tcp connect error", 10.1.1.32:7400, Os { code: 111, kind: ConnectionRefused, message: "Connection refused" }))): transport error: tcp connect error: tcp connect error: Connection refused (os error 111)
+Dec 24 21:54:01.192812 runnervmee2he sentryd[16641]: 2026-12-24T21:54:01.192765Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=2
+Dec 24 21:54:06.436782 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:54:06.438135 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 24 21:54:06.438415 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:54:06.443827 runnervmee2he systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:54:06.476386 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:54:06.521375 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.521342Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 24 21:54:06.538586 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.538548Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=12 name="virtax-x799bed0"
+Dec 24 21:54:06.538843 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.538829Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=13 name="virtax-x82338bc"
+Dec 24 21:54:06.539797 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.539775Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=2 known=2
+Dec 24 21:54:06.540146 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.540127Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 24 21:54:06.540878 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.540853Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 24 21:54:06.546006 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.545987Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=2
+Dec 24 21:54:06.548813 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.548782Z  INFO sentryd::enforce: enforced Machine/Egress(NOTHING) machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:54:06.713880 runnervmee2he sentryd[17014]: 2026-12-24T21:54:06.713731Z  INFO sentryd::enforce: the net is open again after a reset machine="mch_37d6f259d3cae9e6b3ea" net="eth0"
+Dec 24 21:54:16.794030 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:54:16.795348 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 24 21:54:16.795614 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:54:16.800924 runnervmee2he systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 24 21:54:16.833992 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 24 21:54:16.877193 runnervmee2he sentryd[17246]: 2026-12-24T21:54:16.877154Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 24 21:54:16.891972 runnervmee2he sentryd[17246]: 2026-12-24T21:54:16.891309Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=12 name="virtax-x799bed0"
+Dec 24 21:54:16.891972 runnervmee2he sentryd[17246]: 2026-12-24T21:54:16.891365Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=13 name="virtax-x82338bc"
+Dec 24 21:54:16.892396 runnervmee2he sentryd[17246]: 2026-12-24T21:54:16.892374Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=2 known=2
+Dec 24 21:54:16.892652 runnervmee2he sentryd[17246]: 2026-12-24T21:54:16.892634Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 24 21:54:16.893085 runnervmee2he sentryd[17246]: 2026-12-24T21:54:16.893071Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 24 21:54:16.898196 runnervmee2he sentryd[17246]: 2026-12-24T21:54:16.898166Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=2
+Dec 24 21:54:17.132700 runnervmee2he sentryd[17246]: 2026-12-24T21:54:17.132269Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=13
+Dec 24 21:54:17.152981 runnervmee2he sentryd[17246]: 2026-12-24T21:54:17.151707Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=12

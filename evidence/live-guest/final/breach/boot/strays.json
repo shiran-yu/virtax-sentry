@@ -1,0 +1,1 @@
+{"taps": 1, "new_taps": 0, "sent": 2401, "forbidden_sent": 2401, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 2401}, "sent_of": {"udp": 1201, "syn": 1200}, "passed_of": {}, "sent_by": {"2": {"udp": 1201, "syn": 1200}}, "passed_by": {}, "capture_lost": 0}

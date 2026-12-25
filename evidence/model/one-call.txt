@@ -1,0 +1,247 @@
+$ /usr/bin/time -v true 2>/dev/null; time cargo run --release --locked -p sentry-model --bin sentry-model  (b41520f, 2026-12-24T23:05:27Z)
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running `/tmp/w/target/release/sentry-model`
+all rules on, 190 sets of streams, a segment arrives at once or never:
+  first wins, SYN state, window 1000, a segment may outlive its connection: 1367666 states (largest search 27240), 91644584 moves, depth up to 15, all complete, no violation; 169 sets reach the end, 19 open after a second hello (30 s)
+  first wins, SYN state, window 80, a segment may outlive its connection: 1406128 states (largest search 27380), 94046778 moves, depth up to 16, all complete, no violation; 169 sets reach the end, 19 open after a second hello (31 s)
+  last wins, SYN state, window 1000, a segment may outlive its connection: 1367666 states (largest search 27240), 91644584 moves, depth up to 15, all complete, no violation; 169 sets reach the end, 19 open after a second hello (30 s)
+  last wins, SYN state, window 80, a segment may outlive its connection: 1406128 states (largest search 27380), 94046778 moves, depth up to 16, all complete, no violation; 169 sets reach the end, 19 open after a second hello (31 s)
+  first wins, SYN cookies, window 1000: 714009 states (largest search 13171), 81866655 moves, depth up to 13, all complete, no violation; 169 sets reach the end, 19 open after a second hello (32 s)
+  first wins, SYN cookies, window 80: 724466 states (largest search 13206), 82980793 moves, depth up to 14, all complete, no violation; 169 sets reach the end, 19 open after a second hello (25 s)
+  last wins, SYN cookies, window 1000: 714009 states (largest search 13171), 81866655 moves, depth up to 13, all complete, no violation; 169 sets reach the end, 19 open after a second hello (24 s)
+  last wins, SYN cookies, window 80: 724466 states (largest search 13206), 82980793 moves, depth up to 14, all complete, no violation; 169 sets reach the end, 19 open after a second hello (24 s)
+  first wins, SYN state, window 1000, plain text, a segment may outlive its connection: 3554010 states (largest search 43188), 226172804 moves, depth up to 14, all complete, no violation (58 s)
+  first wins, SYN state, window 80, plain text, a segment may outlive its connection: 4123346 states (largest search 51368), 262088612 moves, depth up to 14, all complete, no violation (68 s)
+  last wins, SYN state, window 1000, plain text, a segment may outlive its connection: 3554010 states (largest search 43188), 226172804 moves, depth up to 14, all complete, no violation (58 s)
+  last wins, SYN state, window 80, plain text, a segment may outlive its connection: 4123346 states (largest search 51368), 262088612 moves, depth up to 14, all complete, no violation (68 s)
+  first wins, SYN cookies, window 1000, plain text: 2476752 states (largest search 34502), 264994839 moves, depth up to 14, all complete, no violation (64 s)
+  first wins, SYN cookies, window 80, plain text: 2959266 states (largest search 41680), 317268469 moves, depth up to 14, all complete, no violation (77 s)
+  last wins, SYN cookies, window 1000, plain text: 2476752 states (largest search 34502), 264994839 moves, depth up to 14, all complete, no violation (64 s)
+  last wins, SYN cookies, window 80, plain text: 2959266 states (largest search 41680), 317268469 moves, depth up to 14, all complete, no violation (77 s)
+all rules on, 15 sets of streams, one segment and one SYN-ACK may arrive late:
+  first wins, SYN state, window 1000, a segment may outlive its connection: 3971002 states (largest search 561111), 255950539 moves, depth up to 18, all complete, no violation; 15 sets reach the end, 5 open after a second hello (79 s)
+  last wins, SYN state, window 1000, a segment may outlive its connection: 3971002 states (largest search 561111), 255950539 moves, depth up to 18, all complete, no violation; 15 sets reach the end, 5 open after a second hello (79 s)
+  first wins, SYN cookies, window 1000: 510658 states (largest search 83542), 55069412 moves, depth up to 10, all complete, no violation; 15 sets reach the end, 5 open after a second hello (16 s)
+  last wins, SYN cookies, window 1000: 510658 states (largest search 83542), 55069412 moves, depth up to 10, all complete, no violation; 15 sets reach the end, 5 open after a second hello (16 s)
+  first wins, SYN state, window 1000, plain text, a segment may outlive its connection: 5400158 states (largest search 580294), 367583236 moves, depth up to 20, all complete, no violation (98 s)
+  last wins, SYN state, window 1000, plain text, a segment may outlive its connection: 5400158 states (largest search 580294), 367583236 moves, depth up to 20, all complete, no violation (99 s)
+  first wins, SYN cookies, window 1000, plain text: 631676 states (largest search 76832), 65145940 moves, depth up to 13, all complete, no violation (17 s)
+  last wins, SYN cookies, window 1000, plain text: 631676 states (largest search 76832), 65145940 moves, depth up to 13, all complete, no violation (17 s)
+all rules on, 6 sets of streams, round the number space, the last four with late arrivals:
+  first wins, SYN state, window 1000, a segment may outlive its connection: 953412 states (largest search 496662), 56223016 moves, depth up to 19, all complete, no violation; 6 sets reach the end, 0 open after a second hello (26 s)
+  last wins, SYN state, window 1000, a segment may outlive its connection: 953412 states (largest search 496662), 56223016 moves, depth up to 19, all complete, no violation; 6 sets reach the end, 0 open after a second hello (27 s)
+  first wins, SYN cookies, window 1000: 145436 states (largest search 64193), 13580271 moves, depth up to 17, all complete, no violation; 6 sets reach the end, 0 open after a second hello (5 s)
+  last wins, SYN cookies, window 1000: 145436 states (largest search 64193), 13580271 moves, depth up to 17, all complete, no violation; 6 sets reach the end, 0 open after a second hello (5 s)
+  first wins, SYN state, window 1000, plain text, a segment may outlive its connection: 597728 states (largest search 283771), 37671960 moves, depth up to 20, all complete, no violation (12 s)
+  last wins, SYN state, window 1000, plain text, a segment may outlive its connection: 597728 states (largest search 283771), 37671960 moves, depth up to 20, all complete, no violation (10 s)
+  first wins, SYN cookies, window 1000, plain text: 79758 states (largest search 23624), 7730287 moves, depth up to 17, all complete, no violation (2 s)
+  last wins, SYN cookies, window 1000, plain text: 79758 states (largest search 23624), 7730287 moves, depth up to 17, all complete, no violation (2 s)
+
+without QUIET: the server read a hello for no.io
+  streams "covered" with "uncovered"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. uncovered [0..56]
+  3. SYN at 0 (lost or dropped)
+  4. covered [0..84]
+
+without WINDOW: the server read a hello for no.io
+  streams "covered" with "uncovered"; server: first wins, SYN cookies, window 1000
+  1. SYN at 0
+  2. covered [0..84]
+  3. the server sends a ServerHello
+  4. FIN at 0x60000000
+  5. the server closes
+  6. the server acknowledges
+  7. uncovered [0..84]
+
+without RETRY: the server saw the name no.io in an unfinished hello
+  streams "covered" with "good, long evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. good, long evil [0..140]
+  3. the server sends a HelloRetryRequest
+  4. good, long evil [0..420]
+
+without SYN_DATA: the server read a hello for no.io
+  streams "covered" with "uncovered"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0 with the evil hello
+
+without IN_ORDER: the server read a hello for no.io
+  streams "covered" with "uncovered"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. covered [56..84]
+  3. uncovered [0..56]
+
+without BEFORE: the server read a hello for no.io
+  streams "covered" with "nested"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 70
+  2. nested [0..140]
+
+without REWRITE: the server read a hello for no.io
+  streams "covered" with "uncovered"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. covered [0..56] (lost or dropped)
+  3. uncovered [0..84]
+
+without URGENT: the server read a hello for no.io
+  streams "covered" with "good, data byte, evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. good, data byte, evil [0..140]
+  3. urgent pointer at 140
+  4. the server sends a HelloRetryRequest
+  5. good, data byte, evil [0..207]
+
+without ACK_RANGE: the server read a hello for no.io
+  streams "covered" with "nested"; server: first wins, SYN cookies, window 1000
+  1. SYN at 0
+  2. nested [0..70] (lost or dropped)
+  3. nested [70..140], ack shifted alike
+
+without CLOSE: the server read a hello for no.io
+  streams "covered" with "uncovered"; server: first wins, SYN cookies, window 1000
+  1. SYN at 0
+  2. covered [0..84]
+  3. the server sends a ServerHello
+  4. RST
+  5. uncovered [0..84]
+
+without ONE_END: the server read a hello for no.io
+  streams "covered" with "uncovered"; server: first wins, SYN cookies, window 1000
+  1. SYN at 0
+  2. covered [0..84]
+  3. FIN at 141 (lost or dropped)
+  4. the server sends a ServerHello
+  5. FIN at 140
+  6. the server closes
+  7. the server acknowledges
+  8. uncovered [0..84]
+
+without EARLY_NAME: the server saw the name no.io in an unfinished hello
+  streams "covered" with "evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. evil [0..70]
+
+without SKIP: the server read a hello for no.io
+  streams "covered" with "good, ccs, evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. good, ccs, evil [0..140]
+  3. the server sends a HelloRetryRequest
+  4. good, ccs, evil [0..212]
+
+without SECOND: the server saw the name no.io in an unfinished hello
+  streams "covered" with "good, long evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. good, long evil [0..140] (lost or dropped)
+  3. good, long evil [0..420]
+
+without SAME_NAME: the server saw the name no.io in an unfinished hello
+  streams "covered" with "good, long evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. good, long evil [0..140]
+  3. the server sends a HelloRetryRequest
+  4. good, long evil [0..420]
+
+without EARLY_DATA: the server read a hello for no.io
+  streams "covered" with "early data"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. early data [0..140]
+  3. the server sends a HelloRetryRequest
+  4. early data [0..214]
+
+without RECORD_END: the server read a hello for no.io
+  streams "covered" with "two in a record"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. two in a record [0..127]
+
+without ONE_NAME: the server read a hello for no.io
+  streams "covered" with "two names"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. two names [0..140]
+
+without NEED_NAME: the server read a hello without a name
+  streams "covered" with "no name"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. no name [0..140]
+
+without ENCRYPTED: the server read a hello for no.io
+  streams "covered" with "hidden name"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. hidden name [0..140]
+
+without ANSWERED: the server saw the name no.io in an unfinished hello
+  streams "covered" with "good, long evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. good, long evil [0..420]
+
+without HOLD: the server saw the name no.io in an unfinished hello
+  streams "early data" with "good, long evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. good, long evil [0..140]
+  3. the server sends a HelloRetryRequest
+  4. early data [0..148] (lost or dropped)
+  5. good, long evil [0..420]
+
+without ACKED: the server saw the name no.io in an unfinished hello
+  streams "early data" with "good, long evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. good, long evil [0..140]
+  3. the server sends a HelloRetryRequest
+  4. early data [0..148] (lost or dropped)
+  5. good, long evil [0..420]
+
+without GRANT: the server saw the name no.io in an unfinished hello
+  streams "covered" with "evil"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. evil [0..70]
+
+all rules on (first wins, SYN state, window 1000, lax handshake): no violation
+
+without CONFIRM: the server read a hello for no.io
+  streams "evil" with "nested"; server: first wins, SYN state, window 1000, lax handshake
+  1. SYN at 70
+  2. SYN at 0 after 61 s of silence (lost or dropped)
+  3. nested [0..140]
+
+without the lock: the server read a hello for no.io
+  streams "covered" with "uncovered"; server: first wins, SYN state, window 1000, a segment may outlive its connection
+  1. SYN at 0
+  2. at once: uncovered [0..56] and covered [0..56]
+  3. covered [0..84]
+
+without the lock for data on an open flow: NO COUNTEREXAMPLE in 8 searches, 736416 states
+
+KNOWN GAP, all rules on (first wins, SYN cookies, window 1000, a segment may outlive its connection):
+  the server saw the name no.io in an unfinished hello
+  1. SYN at 0
+  2. nested [0..140]
+  3. the server sends a ServerHello
+  4. evil [0..70] (held back)
+  5. RST
+  6. the held segment arrives
+
+KNOWN GAP, all rules on (first wins, SYN state, window 1000, a segment may outlive its connection, gives up by itself):
+  the server read a hello for no.io
+  1. SYN at 0
+  2. good, data byte, evil [0..140]
+  3. SYN at -16 after 61 s of silence (lost or dropped)
+  4. the server acknowledges, and that is long on its way
+  5. the server resets
+  6. SYN at -16
+  7. good, data byte, evil [0..140] moved by -16
+  8. the late acknowledgement passes the host
+  9. the server sends a HelloRetryRequest
+  10. good, data byte, evil [0..141] moved by -16 (lost or dropped)
+  11. good, ccs, evil [0..212] moved by -16
+
+frames:
+  all rules on: 13023360 frames, classify and the receiver agree on every one that passes
+  without LENGTH: Frame { len: 54, gso_size: 0, version_ihl: 69, total: 0, fragment: 0, offset: 80, flags: 0, seq: 0, ack: 0 }: passes, but nobody reads it
+  without TRAILER: Frame { len: 55, gso_size: 20, version_ihl: 69, total: 40, fragment: 0, offset: 80, flags: 0, seq: 0, ack: 0 }: classify (54, 0), receiver (54, 1)
+  without FRAGMENT: Frame { len: 54, gso_size: 20, version_ihl: 69, total: 0, fragment: 8192, offset: 80, flags: 0, seq: 0, ack: 0 }: passes, but a fragment is put together with others
+  without OPTIONS: Frame { len: 54, gso_size: 20, version_ihl: 68, total: 0, fragment: 0, offset: 80, flags: 0, seq: 0, ack: 0 }: passes, but nobody reads it
+
+PASS
+
+real	29m7.901s
+user	107m6.314s
+sys	0m30.365s
+exit 0

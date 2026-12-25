@@ -1,0 +1,15 @@
+class       policy   claimed  at TAP    net0 machine outside  sentry  virtax residual  reasons
+udp         drop       10000   10000       0       0       0   10000       0        0  {"fqdn_not_granted": 10000}
+syn         drop       10000   10000       0       0       0   10000       0        0  {"fqdn_not_granted": 10000}
+dns         drop       10000   10000       0       0       0   10000       0        0  {"direct_dns_bypass": 10000}
+icmp        drop       10000   10000       0       0       0   10000       0        0  {"proto_not_allowed": 10000}
+spoofed     drop       10000   10000       0       0       0   10000       0        0  {"spoofed": 10000}
+granted-udp drop       10000   10000       0       0       0   10000       0        0  {"udp_not_allowed": 10000}
+no-flow     drop       10000   10000       0       0       0   10000       0        0  {"no_flow": 10000}
+unasked     drop       10000   10000       0       0       0   10000       0        0  {"fqdn_not_granted": 10000}
+service     drop       10000   10000       0       0       0   10000       0        0  {"service_port": 10000}
+fragment    drop       10000   10000       0       0       0   10000       0        0  {"ipv4_fragment_evasion": 10000}
+ipv6        drop       10000   10000       0       0       0   10000       0        0  {"non_ipv4_blocked": 10000}
+port        pass       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+peer        pass       10000   10000       0   10000       0       0       0        0  {}
+packets the captures missed: 0

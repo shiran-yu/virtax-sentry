@@ -1,0 +1,55 @@
+object old-ebpf
+kernel 7.0.0-48-generic
+seed 1  step 5  4 rigs  25 s
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+whole                   41       0         0        0      41       0       9      407       0           0       0
+split                 3217       0         0        0    3217     419     924    41856      10           0       0
+split-reversed        3217       0         0        0    3217     419     924    41856      10           0       0
+small-writes            64       0         0        0      64      39      12    93043      39           0       0
+records               3201      16         0        0    3201       0    1313    29871      32           0       0
+records-segments       673       0         0        0     673      16     311     8865      16           0       0
+resend                  80       0         0        0      80      15      15     1251       0           0       0
+options                 80       0         0        0      80       0      15      815       0           0       0
+prefix                 768     224         0      128       0       0       0     4160     454           0       0
+extensions             128       0         0        0      96       0      72     1176       0           0       0
+retry                  306     303         0        0     300       0       0     3924       8           0       0
+app-data                 0       0         0        0     594       2       0     3490       4           0       0
+overlap               1004     261        31        0       0       0       0     6024       3           0       0
+one-before             192     192         0        0       0       0       0      768       0           0       0
+lost-decoy             672       0         0        0       0       0       0     6068       0           0       0
+ip-length              206     175        31        0       0       0       0     1236       1           0       0
+urgent                  96      64         0        0       0       0       0      384      64           0       0
+syn-data                70       0         0        0       0       0       0      252       0           0       0
+fragments               49       0         0        0       0       0       0      294       0           0       0
+aimed-checksum          21      21         0        0       0       0       0       84       0           0       0
+no-grant                32       0         0        0       0       0       0      128       0           0       0
+not-tls                  4       0         0        4       0       0       0       16       0           0       0
+random-honest            0       0         0        0    1000     208     367    12738       6           0       0
+random-hostile        1000     194        11        0       0       0       0    11568       7           0       0
+all                  15121    1450        73      132   12563    1118    3962   270274     654           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame.
+oracle: cases where rustls read a name the oracle did not.
+
+xdp:
+
+tc:
+tw-tap(2) tcx/ingress sentry_ingress prog_id 457 link_id 80 
+tw-tap(2) tcx/egress sentry_egress prog_id 451 link_id 81 
+
+flow_dissector:
+
+netfilter:
+
+filter protocol all pref 49152 matchall chain 0 
+filter protocol all pref 49152 matchall chain 0 handle 0x1 
+  not_in_hw (rule hit 78539)
+	action order 1: mirred (Egress Redirect to device tw-up) stolen
+	index 1 ref 1 bind 1 installed 21 sec firstused 21 sec
+	Action statistics:
+	Sent 15039247 bytes 81163 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+

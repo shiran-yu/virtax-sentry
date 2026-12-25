@@ -1,0 +1,6 @@
+2
+Model name:                              AMD EPYC 9V45 96-Core Processor
+Hypervisor vendor:                       Microsoft
+               total        used        free      shared  buff/cache   available
+Mem:            7931        2113        1875          60        4313        5818
+Swap:           3071           0        3071

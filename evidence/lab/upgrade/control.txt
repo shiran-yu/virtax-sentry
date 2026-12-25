@@ -1,0 +1,28 @@
+## watcher
+sentryd stops 36.26
+started 39.53
+36.53 sentryctl: cannot reach sentryd at /run/virtax-sentry/ctrl.sock (it answers root only: use sudo): No such file or directory (os error 2);
+40.23 doctor finds nothing
+rc 0
+## machine
+stop 47.87
+Stopping machine mch_1a59775d3a87e9f3a4d1
+start 54.03
+error: the machine cannot do this in the phase it is in
+  phase: running
+  toward: stopped
+end 79.35
+ 22:05:12 up 1 min,  1 user,  load average: 3.16, 1.07, 0.38
+rc 0
+## control
+-- probe: gate on
+{"at": 95.81, "what": "totals", "hold": false, "gate": true, "held": 3815, "sent": 47137, "got_out": 0, "got_in": 0, "longest_pause_ms": [351, 79.831], "not_sent": 0, "last": {}, "by_kind": {"icmp machine -> outside": [1965, 0, 0]
+ok: mode enforce, exit gate off
+off 96.42
+ok: mode enforce, exit gate on
+on 99.44
+-- probe: after the gate was off for 3 s
+{"at": 100.816, "what": "totals", "hold": false, "gate": true, "held": 3815, "sent": 53068, "got_out": 1788, "got_in": 2655, "longest_pause_ms": [351, 79.831], "not_sent": 0, "last": {"got out": 99.438, "got in": 99.439}, "by_kind
+-- probe: 3 s later
+{"at": 103.817, "what": "totals", "hold": false, "gate": true, "held": 3815, "sent": 56872, "got_out": 1788, "got_in": 2655, "longest_pause_ms": [351, 79.831], "not_sent": 0, "last": {"got out": 99.438, "got in": 99.439}, "by_kind
+rc 0

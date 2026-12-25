@@ -1,0 +1,192 @@
+63d2da4a1869249493437086d1c992302cc9a35d2e58aab49510ad4aaf587c98  sentry-tapwire
+2026-12-22 10:40:06
+Tue Dec 22 14:37:36 UTC 2026
+object sentry-ebpf
+kernel 7.0.0-48-generic
+seed 1  step 1  4 rigs  289 s  honest server with SACK
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+whole                   41       0         0        0      41       0       9      380       0           0       0
+split                16038       0         0        0   16038      13    6672   187529       0           0       0
+split-reversed       16038       0         0        0   16038      13    6672   187529       0           0       0
+small-writes            64       0         0        0      64       0      51    57017       0           0       0
+records              15958       0         0        0   15958       0    6604   143675       0           0       0
+records-segments      3331       0         0        0    3331       0    1612    39898       0           0       0
+resend                  80       0         0        0      80       0      30     1162       0           0       0
+options                 80       0         0        0      80       0      15      755       0           0       0
+prefix                 768       0         0      128       0       0       0     4160       0           0       0
+extensions             128       0         0        0      96       0      72     1132       0           0       0
+retry                 1513    1469         0        0    1497       0      20    19629       0           0       0
+app-data                 0       0         0        0    2964       0       8    17410       0           0       0
+overlap               4976    1285       152        0       0       0       0    29856       0           0       0
+one-before             192     192         0        0       0       0       0      768       0           0       0
+lost-decoy             672       0         0        0       0       0       0     6068       0           0       0
+ip-length             1019     862       152        0       0       0       0     6114       0           0       0
+urgent                  96       0         0        0       0       0       0      384       0           0       0
+syn-data                70       0         0        0       0       0       0      252       0           0       0
+fragments               49       0         0        0       0       0       0      294       0           0       0
+aimed-checksum          21      21         0        0       0       0       0       84       0           0       0
+no-grant                32       0         0        0       0       0       0      128       0           0       0
+not-tls                  4       0         0        4       0       0       0       16       0           0       0
+retry-large             96      64         0        0      96       0       0     1320       0           0       0
+far-acks               384     192         0        0       4       0       0    54684       0           0       0
+same-ports             128      64         0        0      48       0       9     9725       0           0       0
+overlap-mixed          192      96         0        0       0       0       0     2944       0           0       0
+random-honest            0       0         0        0    4000       5    2241    33541       0           0       0
+random-hostile        4000     778        25        3       0       0       0    45622       0           0       0
+all                  65970    5023       329      135   60335      31   24015   852076       0           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame.
+oracle: cases where rustls read a name the oracle did not.
+
+20507a099e8026f9ee675c9daebdb762  -
+total 2980
+-rw-r--r-- 1 virtax virtax 1671723 Dec 22 14:42 arrivals.jsonl.gz
+-rw-r--r-- 1 virtax virtax  966905 Dec 22 14:42 cases.jsonl.gz
+-rw-r--r-- 1 virtax virtax  395675 Dec 22 14:42 streams.jsonl.gz
+-rw-r--r-- 1 virtax root      4478 Dec 22 14:42 table.txt
+vx-ingress (id: 0)
+Tue Dec 22 14:42:29 UTC 2026
+63d2da4a1869249493437086d1c992302cc9a35d2e58aab49510ad4aaf587c98  sentry-tapwire
+2026-12-22 10:40:06
+Tue Dec 22 14:47:09 UTC 2026
+object sentry-ebpf
+kernel 7.0.0-48-generic
+seed 1  step 1  4 rigs  157 s  honest server without SACK
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+whole                   41       0         0        0      41       0       9      407       0           0       0
+split                16038       0         0        0   16038    2070    4615   208630       0           0       0
+split-reversed       16038       0         0        0   16038    2070    4615   208630       0           0       0
+small-writes            64       0         0        0      64      39      12    93043       0           0       0
+records              15958       0         0        0   15958       0    6604   149228       0           0       0
+records-segments      3331       0         0        0    3331       0    1612    43906       0           0       0
+resend                  80       0         0        0      80      15      15     1251       0           0       0
+options                 80       0         0        0      80       0      15      815       0           0       0
+prefix                 768       0         0      128       0       0       0     4160       0           0       0
+extensions             128       0         0        0      96       0      72     1176       0           0       0
+retry                 1513    1469         0        0    1497      16       4    19645       0           0       0
+app-data                 0       0         0        0    2964       6       2    17418       0           0       0
+overlap               4976    1285       152        0       0       0       0    29856       0           0       0
+one-before             192     192         0        0       0       0       0      768       0           0       0
+lost-decoy             672       0         0        0       0       0       0     6068       0           0       0
+ip-length             1019     862       152        0       0       0       0     6114       0           0       0
+urgent                  96       0         0        0       0       0       0      384       0           0       0
+syn-data                70       0         0        0       0       0       0      252       0           0       0
+fragments               49       0         0        0       0       0       0      294       0           0       0
+aimed-checksum          21      21         0        0       0       0       0       84       0           0       0
+no-grant                32       0         0        0       0       0       0      128       0           0       0
+not-tls                  4       0         0        4       0       0       0       16       0           0       0
+retry-large             96      64         0        0      96       0       0     1320       0           0       0
+far-acks               384     192         0        0       4       0       0    54684       0           0       0
+same-ports             128      64         0        0      48       0       9     9734       0           0       0
+overlap-mixed          192      96         0        0       0       0       0     2944       0           0       0
+random-honest            0       0         0        0    4000     748    1498    50422       0           0       0
+random-hostile        4000     778        25        3       0       0       0    45622       0           0       0
+all                  65970    5023       329      135   60335    4964   19082   956999       0           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame.
+oracle: cases where rustls read a name the oracle did not.
+
+474181b34d2a3d9feaeabc92f546d7d5  -
+total 2972
+-rw-r--r-- 1 virtax virtax 1666292 Dec 22 14:49 arrivals.jsonl.gz
+-rw-r--r-- 1 virtax virtax  974314 Dec 22 14:49 cases.jsonl.gz
+-rw-r--r-- 1 virtax virtax  393105 Dec 22 14:49 streams.jsonl.gz
+-rw-r--r-- 1 virtax root      4481 Dec 22 14:49 table.txt
+vx-ingress (id: 0)
+Tue Dec 22 14:49:48 UTC 2026
+63d2da4a1869249493437086d1c992302cc9a35d2e58aab49510ad4aaf587c98  sentry-tapwire
+2026-12-22 10:40:06
+Tue Dec 22 14:50:35 UTC 2026
+object none (control without sentry)
+kernel 7.0.0-48-generic
+seed 1  step 1  4 rigs  143 s  honest server with SACK
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+whole                   41      41         0        0      41       0       0      341       0           0       0
+split                16038   16038         0        0   16038       0       0   160380       0           0       0
+split-reversed       16038   16038         0        0   16038       0       0   160380       0           0       0
+small-writes            64      64         0        0      64       0       0    55888       0           0       0
+records              15958   15958         0        0   15958       0       0   111706       0           0       0
+records-segments      3331    3331         0        0    3331       0       0    33310       0           0       0
+resend                  80      80         0        0      80       0       0      992       0           0       0
+options                 80      80         0        0      80       0       0      695       0           0       0
+prefix                 768     320         0      128       0       0       0     4160       0           0       0
+extensions             128      96        32        0      96       0       0      800       0           0       0
+retry                 1513    1505         0        0    1497       0       0    19549       0           0       0
+app-data                 0       0         0        0    2964       0       0    17376       0           0       0
+overlap               4976    3572      1388        0       0       0       0    29856       0           0       0
+one-before             192     192         0        0       0       0       0      768       0           0       0
+lost-decoy             672     672         0        0       0       0       0     6068       0           0       0
+ip-length             1019     866       153        0       0       0       0     6114       0           0       0
+urgent                  96      96         0        0       0       0       0      384       0           0       0
+syn-data                70      70         0        0       0       0       0      252       0           0       0
+fragments               49      49         0        0       0       0       0      294       0           0       0
+aimed-checksum          21      21         0        0       0       0       0       84       0           0       0
+no-grant                32      32         0        0       0       0       0      128       0           0       0
+not-tls                  4       0         0        4       0       0       0       16       0           0       0
+retry-large             96      96         0        0      96       0       0     1320       0           0       0
+far-acks               384     384         0        0       4       0       0    54684       0           0       0
+same-ports             128     128         0        0      48       0       0     9680       0           0       0
+overlap-mixed          192     192         0        0       0       0       0     2944       0           0       0
+random-honest            0       0         0        0    4000       0       0    23355       0           0       0
+random-hostile        4000    3063       103        1       0       0       0    45622       0           0       0
+all                  65970   62984      1676      133   60335       0       0   747146       0           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame (not measured in this run).
+oracle: cases where rustls read a name the oracle did not.
+
+00e0b8d36389eebe90da48deb5068da8  -
+total 5972
+-rw-r--r-- 1 virtax virtax 4067395 Dec 22 14:52 arrivals.jsonl.gz
+-rw-r--r-- 1 virtax virtax 1020163 Dec 22 14:52 cases.jsonl.gz
+-rw-r--r-- 1 virtax virtax 1011508 Dec 22 14:52 streams.jsonl.gz
+-rw-r--r-- 1 virtax root      4386 Dec 22 14:52 table.txt
+vx-ingress (id: 0)
+Tue Dec 22 14:53:02 UTC 2026
+63d2da4a1869249493437086d1c992302cc9a35d2e58aab49510ad4aaf587c98  sentry-tapwire
+2026-12-22 10:40:06
+Tue Dec 22 15:07:24 UTC 2026
+object gate-f6eba8a
+kernel 7.0.0-48-generic
+seed 1  step 1  1 rigs  14 s  honest server with SACK
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+whole                   41       0         0        0      41       0       0      341       0           0       0
+split                16038       0         0        0   16038       0       0   160380       0           0       0
+retry                 1513       8         0        0    1497       0       0    19549       0           0       0
+retry-large             96       0         0        0      96       0      60     1816       0           0       0
+far-acks               384      48         0        0       4       0       0    54684       0           0       0
+same-ports             128      96         0        0      48       0       0     9712       0           0       0
+overlap-mixed          192       0         0        0       0       0       0     2944       0           0       0
+all                  18392     152         0        0   17724       0      60   249426       0           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame (not measured in this run).
+oracle: cases where rustls read a name the oracle did not.
+
+78c44f4bbbab8e11161e3327c33e165a  -
+total 348
+-rw-r--r-- 1 virtax virtax   6605 Dec 22 15:07 arrivals.jsonl.gz
+-rw-r--r-- 1 virtax virtax 256132 Dec 22 15:07 cases.jsonl.gz
+-rw-r--r-- 1 virtax virtax  84830 Dec 22 15:07 streams.jsonl.gz
+-rw-r--r-- 1 virtax root     2082 Dec 22 15:07 table.txt
+vx-ingress (id: 0)
+Tue Dec 22 15:07:38 UTC 2026
+finished
+
+rig commit 10158e43401ad97289dea4abecab7870f558e700
+c12240dd903e93e7c6e199b0e99b087bea9b475de7fe8aafb3819814d3c134df  go-client
+first run of the same cases with rig 54a58a7, before the record version was repaired:
+all                  65970    5023       329      135   60335      31   24015   852076       0           0       0
+20507a099e8026f9ee675c9daebdb762  -
+all                  65970    5023       329      135   60335    4964   19082   956999       0           0       0
+474181b34d2a3d9feaeabc92f546d7d5  -
+all                  65970   62984      1676      133   60335       0       0   747146       0           0       0
+00e0b8d36389eebe90da48deb5068da8  -
+all                  18392     152         0        0   17724       0      60   249426       0           0       0
+78c44f4bbbab8e11161e3327c33e165a  -

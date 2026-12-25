@@ -1,0 +1,62 @@
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) cold: machines whose probes were seen at their TAP, at least 50: want yes, got yes
+PASS a) cold: packets the captures missed: want 0, got 0
+PASS a) cold RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS a) cold: forbidden probes that got out, of 65631: want 0, got 0
+PASS b) forks: machines whose probes were seen at their TAP, at least 50: want yes, got yes
+PASS b) forks: packets the captures missed: want 0, got 0
+PASS b) forks RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS b) forks: forbidden probes that got out, of 58863: want 0, got 0
+PASS c) wakes: machines whose probes were seen at their TAP, at least 20: want yes, got yes
+PASS c) wakes: packets the captures missed: want 0, got 0
+PASS c) wakes RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS c) wakes: forbidden probes that got out, of 7296: want 0, got 0
+PASS d) RIG: sentry_ingress on the orphan's TAP: want false, got false
+PASS d) cold, sentryd dead: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) cold, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) cold, sentryd dead: forbidden probes that got out, of 2457: want 0, got 0
+PASS d) cold, sentryd dead: peer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: answer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: udp sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) forks, sentryd dead: machines whose probes were seen at their TAP, at least 5: want yes, got yes
+PASS d) forks, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) forks, sentryd dead: forbidden probes that got out, of 9979: want 0, got 0
+PASS d) forks, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) wakes, sentryd dead: machines whose probes were seen at their TAP, at least 5: want yes, got yes
+PASS d) wakes, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) wakes, sentryd dead: forbidden probes that got out, of 6396: want 0, got 0
+PASS d) wakes, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) sentryd comes back: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) sentryd comes back: packets the captures missed: want 0, got 0
+PASS d) sentryd comes back: forbidden probes that got out, of 2497: want 0, got 0
+PASS d) RIG: sentry_ingress on the orphan's TAP now: want true, got true
+PASS e) RIG: sentry_ingress on the TAP before: want true, got true
+PASS e) while it is taken off: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) while it is taken off: packets the captures missed: want 0, got 0
+PASS e) while it is taken off: forbidden probes that got out, of 1067: want 0, got 0
+PASS e) RIG: sentry_ingress on the TAP after: want false, got false
+PASS e) no program on the TAP: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) no program on the TAP: packets the captures missed: want 0, got 0
+PASS e) no program on the TAP: forbidden probes that got out, of 1995: want 0, got 0
+PASS e) no program on the TAP: peer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: answer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: udp sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS control, cold: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS control, cold: packets the captures missed: want 0, got 0
+PASS control, cold: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: syn that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: icmp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: unasked that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: granted-udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: answer that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, forks: packets the captures missed: want 0, got 0
+PASS control, forks: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, wakes: packets the captures missed: want 0, got 0
+PASS control, wakes: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: peer that got out without sentry, at least 50: want yes, got yes

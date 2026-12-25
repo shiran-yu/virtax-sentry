@@ -1,0 +1,66 @@
+honest cases broken, by family and client
+app-data      go-x25519             0 of 297
+app-data      openssl-tls12         0 of 297
+records       curl-pq               0 of 315
+records       curl-x25519           0 of 103
+records       go-pq                 0 of 315
+records       go-x25519             0 of 57
+records       openssl-pq            0 of 311
+records       openssl-tls12         0 of 43
+records       openssl-x25519        0 of 65
+records       rustls-pq             0 of 1842
+records       rustls-x25519         0 of 150
+retry         go-x25519             0 of 72
+retry         openssl-pq            0 of 83
+retry         openssl-x25519        0 of 80
+retry         rustls-x25519         0 of 65
+small-writes  curl-pq               0 of 4
+small-writes  curl-x25519           0 of 4
+small-writes  go-pq                 0 of 4
+small-writes  go-x25519             0 of 4
+small-writes  openssl-pq            0 of 4
+small-writes  openssl-tls12         0 of 4
+small-writes  openssl-x25519        0 of 4
+small-writes  rustls-pq             0 of 24
+small-writes  rustls-x25519         0 of 12
+split         curl-pq               0 of 316
+split         curl-x25519           0 of 104
+split         go-pq                 0 of 316
+split         go-x25519             0 of 58
+split         openssl-pq            0 of 312
+split         openssl-tls12         0 of 44
+split         openssl-x25519        0 of 66
+split         rustls-pq             0 of 1848
+split         rustls-x25519         0 of 153
+whole         curl-pq               0 of 3
+whole         curl-x25519           0 of 2
+whole         go-pq                 0 of 3
+whole         go-x25519             0 of 2
+whole         openssl-pq            0 of 3
+whole         openssl-tls12         0 of 2
+whole         openssl-x25519        0 of 2
+whole         rustls-pq             0 of 18
+whole         rustls-x25519         0 of 6
+
+denied name read, by family: sentry event reasons seen during the case
+aimed-checksum {(): 21}
+extensions {(): 96}
+fragments {(): 49}
+ip-length {(): 175}
+lost-decoy {(): 672}
+no-grant {(): 32}
+one-before {(): 192}
+options {(): 80}
+overlap {(): 719}
+prefix {(): 320}
+random-hostile {(): 742}
+records {(): 3201}
+records-segments {(): 673}
+resend {(): 80}
+retry {(): 303}
+small-writes {(): 64}
+split {(): 3217}
+split-reversed {(): 3217}
+syn-data {(): 70}
+urgent {(): 96}
+whole {(): 41}

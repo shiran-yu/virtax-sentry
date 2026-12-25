@@ -1,0 +1,7 @@
+arrived at our server outside the node, beside what the machine sent
+
+machine     packets sent   forbidden probes    names the server read
+caged                 48   0                   store.example, drop.example
+
+open               1,566   0                   store.example, drop.example
+(no policy)

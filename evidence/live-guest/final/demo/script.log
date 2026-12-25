@@ -1,0 +1,54 @@
+│ Creating machine mch_da6bd20663b78abb66fb
+│ Creating machine mch_b8b2ea0d65d222977abf
+== without a policy, so that a refusal below means something
+PASS  free reaches example.com
+PASS  free reaches example.org
+PASS  free reaches example.org's address under the name example.com
+PASS  free reaches example.com's address under the name example.org
+PASS  free may ask any resolver
+== sentryctl arm guarded --allow example.com
+armed mch_b8b2ea0d65d222977abf/eth0 policy=allow epoch=3 egress=everything budget=-
+PASS  the name on the list
+PASS  the name on the list, second connection
+PASS  looking up another name
+PASS  asking another resolver
+PASS  going to example.org's address without a lookup
+PASS  going there under the name example.com
+PASS  asking for example.org at example.com's address
+PASS  the machine beside it is not touched
+== a budget of 200 kB
+armed mch_b8b2ea0d65d222977abf/eth0 policy=allow epoch=4 egress=everything budget=tx 0 B/195.3 KiB rx -
+== a fork of guarded, made as anybody makes one: no label, no egress, no order to sentry
+│ Creating machine mch_a2a68aaddad120b449f8
+PASS  sentry holds the fork, on guarded's budget, which two machines spend
+PASS  virtax itself lets everything out of the fork
+PASS  the fork looks up the name on the list
+PASS  the fork reaches it
+PASS  the fork looks up another name
+PASS  the fork asks for example.org at example.com's address
+PASS  the fork goes to example.org's address, which it never looked up, under the name example.com
+PASS  60 kB that the fork sends count on guarded's budget
+== the fork spends the rest
+PASS  virtax itself lets nothing out of guarded any more
+PASS  nor out of the fork
+PASS  guarded asks for the name on the list, budget spent
+PASS  the fork asks for it
+== what sentry has to say
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_da6bd20663b78abb66fb eth0     10.64.0.2       observe     -              12.3 KiB   32.8 KiB        0         11 -                    sentry_ingress#324 -> at_the_machine#813
+mch_b8b2ea0d65d222977abf eth0     10.64.0.3       enforce     allow           5.2 KiB   13.6 KiB       35          4 tx 196.1 KiB/195.3 KiB rx - SPENT shared by 2 sentry_ingress#324 -> at_the_machine#813
+mch_a2a68aaddad120b449f8 eth0     10.64.0.4       enforce     allow         195.1 KiB   17.2 KiB      300          0 tx 196.1 KiB/195.3 KiB rx - SPENT of mch_b8b2ea0d65d222977abf shared by 2 sentry_ingress#324 -> at_the_machine#813
+[1022891012229] drop mch_a2a68aaddad120b449f8 10.64.0.4:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[1023531407887] quota_breach mch_a2a68aaddad120b449f8 10.64.0.4:60145 -> 10.64.0.1:53 proto=17 reason=tx_byte_quota action=egress_none bytes=200806 guest memory: off
+[1023531407887] drop mch_a2a68aaddad120b449f8 10.64.0.4:60145 -> 10.64.0.1:53 proto=17 reason=tx_byte_quota action=none bytes=1042 guest memory: off
+[1024540083105] drop mch_a2a68aaddad120b449f8 10.64.0.4:60145 -> 10.64.0.1:53 proto=17 reason=tx_byte_quota action=none bytes=1042 and 98 more like it guest memory: off
+[1024938724391] drop mch_a2a68aaddad120b449f8 10.64.0.4:59930 -> 172.66.147.243:443 proto=6 reason=hello_denied action=none bytes=1454 guest memory: off
+[1025545160206] drop mch_a2a68aaddad120b449f8 10.64.0.4:60145 -> 10.64.0.1:53 proto=17 reason=tx_byte_quota action=none bytes=1042 and 98 more like it guest memory: off
+[1026423893413] drop mch_a2a68aaddad120b449f8 10.64.0.4:59930 -> 172.66.147.243:443 proto=6 reason=hello_denied action=none bytes=66 guest memory: off
+[1026475084371] drop mch_b8b2ea0d65d222977abf 10.64.0.3:54642 -> 10.64.0.1:53 proto=17 reason=tx_byte_quota action=none bytes=71 guest memory: off
+[1028978020190] drop mch_b8b2ea0d65d222977abf 10.64.0.3:54642 -> 10.64.0.1:53 proto=17 reason=tx_byte_quota action=none bytes=71 and 1 more like it guest memory: off
+[1030462848088] drop mch_b8b2ea0d65d222977abf 10.64.0.3:45364 -> 104.20.23.154:443 proto=6 reason=hello_denied action=none bytes=1454 and 3 more like it guest memory: off
+[1031546818755] drop mch_a2a68aaddad120b449f8 10.64.0.4:57491 -> 10.64.0.1:53 proto=17 reason=tx_byte_quota action=none bytes=71 and 72 more like it guest memory: off
+[1034049484864] drop mch_a2a68aaddad120b449f8 10.64.0.4:57491 -> 10.64.0.1:53 proto=17 reason=tx_byte_quota action=none bytes=71 and 1 more like it guest memory: off
+all checks passed

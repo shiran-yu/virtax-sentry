@@ -1,0 +1,98 @@
+What the machine mch_eafffcb75996a133d27c may send out: eth0: everything
+armed machine=mch_eafffcb75996a133d27c vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_2a78b4f80c996a06b90b may send out: eth0: everything
+armed machine=mch_2a78b4f80c996a06b90b vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_98f54425bc7fcb4ba424 may send out: eth0: everything
+armed machine=mch_98f54425bc7fcb4ba424 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_7111311831c72315a57a may send out: eth0: everything
+armed machine=mch_7111311831c72315a57a vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_e5f45ebb9e2833f101e0 may send out: eth0: everything
+armed machine=mch_e5f45ebb9e2833f101e0 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_41c1e857d16d1b7da2e9 may send out: eth0: everything
+armed machine=mch_41c1e857d16d1b7da2e9 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_d54a2ab59cf53ee8869a may send out: eth0: everything
+armed machine=mch_d54a2ab59cf53ee8869a vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_f446a3802c7612f61d9d may send out: eth0: everything
+armed machine=mch_f446a3802c7612f61d9d vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_57b971d5560edcda9929 may send out: eth0: everything
+armed machine=mch_57b971d5560edcda9929 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_a796ba34f305bfd162b1 may send out: eth0: everything
+armed machine=mch_a796ba34f305bfd162b1 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_ac90ec3c9ce349ceafe9 may send out: eth0: everything
+armed machine=mch_ac90ec3c9ce349ceafe9 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_1990b0794352996acefe may send out: eth0: everything
+armed machine=mch_1990b0794352996acefe vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_0e0cc929eae67f4f146f may send out: eth0: everything
+armed machine=mch_0e0cc929eae67f4f146f vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_2e872aaf04a158cb0dff may send out: eth0: everything
+armed machine=mch_2e872aaf04a158cb0dff vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_51cad8955457844037ab may send out: eth0: everything
+armed machine=mch_51cad8955457844037ab vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_ea007ff68d8a5573b4d6 may send out: eth0: everything
+armed machine=mch_ea007ff68d8a5573b4d6 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_b50072059be9308aebe4 may send out: eth0: everything
+armed machine=mch_b50072059be9308aebe4 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_54ff91ff96f18f2a0e17 may send out: eth0: everything
+armed machine=mch_54ff91ff96f18f2a0e17 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_eee7b1925317021d988e may send out: eth0: everything
+armed machine=mch_eee7b1925317021d988e vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_91bc00fe72486b711fd5 may send out: eth0: everything
+armed machine=mch_91bc00fe72486b711fd5 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_8f2d50d12eeb1ecd6d68 may send out: eth0: everything
+armed machine=mch_8f2d50d12eeb1ecd6d68 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_7f31ced9630ea4d803e8 may send out: eth0: everything
+armed machine=mch_7f31ced9630ea4d803e8 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_a97cd1b55df6b1f48cf1 may send out: eth0: everything
+armed machine=mch_a97cd1b55df6b1f48cf1 vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_a713252bea37a4e2652c may send out: eth0: everything
+armed machine=mch_a713252bea37a4e2652c vm=10.64.0.6 policy=1 chain=[sentry_ingress#263 -> at_the_machine#193] egress=everything
+What the machine mch_d32e8b1e14ba47545932 may send out: eth0: everything
+armed machine=mch_d32e8b1e14ba47545932 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_fa8fa2f4770c6de8d787 may send out: eth0: everything
+armed machine=mch_fa8fa2f4770c6de8d787 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_0cbd0bf37a5fd2509c84 may send out: eth0: everything
+armed machine=mch_0cbd0bf37a5fd2509c84 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_af0afa4b19513ab44cc2 may send out: eth0: everything
+armed machine=mch_af0afa4b19513ab44cc2 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_30d67d650a1ca31be946 may send out: eth0: everything
+armed machine=mch_30d67d650a1ca31be946 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_0eb518c1562494012fd3 may send out: eth0: everything
+armed machine=mch_0eb518c1562494012fd3 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_be97551425d05b99b0f9 may send out: eth0: everything
+armed machine=mch_be97551425d05b99b0f9 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_a0f087f722c7cddc6c55 may send out: eth0: everything
+armed machine=mch_a0f087f722c7cddc6c55 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_7c25c4259ac362b9ec83 may send out: eth0: everything
+armed machine=mch_7c25c4259ac362b9ec83 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_1c65cbad825f5f660540 may send out: eth0: everything
+armed machine=mch_1c65cbad825f5f660540 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_b98fe94edf35f16f272e may send out: eth0: everything
+armed machine=mch_b98fe94edf35f16f272e vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_727e3a5e020282813035 may send out: eth0: everything
+armed machine=mch_727e3a5e020282813035 vm=10.64.0.6 policy=1 chain=[sentry_ingress#266 -> at_the_machine#193] egress=everything
+What the machine mch_29f9660e6ddaae04e0bd may send out: eth0: everything
+armed machine=mch_29f9660e6ddaae04e0bd vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_5cf939a2e8f4b3a37580 may send out: eth0: everything
+armed machine=mch_5cf939a2e8f4b3a37580 vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_daa3832e16adf7db4b6e may send out: eth0: everything
+armed machine=mch_daa3832e16adf7db4b6e vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_9efb34ccb9518cfb2c4b may send out: eth0: everything
+armed machine=mch_9efb34ccb9518cfb2c4b vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_1193e3348983c2d8a75f may send out: eth0: everything
+armed machine=mch_1193e3348983c2d8a75f vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_e459df880a4df360a8a2 may send out: eth0: everything
+armed machine=mch_e459df880a4df360a8a2 vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_dc78db4006e227601466 may send out: eth0: everything
+armed machine=mch_dc78db4006e227601466 vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_5d57c10c7d4b5c6161b0 may send out: eth0: everything
+armed machine=mch_5d57c10c7d4b5c6161b0 vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_0e94171b48bf05786099 may send out: eth0: everything
+armed machine=mch_0e94171b48bf05786099 vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_87acc666bddac28e8f8c may send out: eth0: everything
+armed machine=mch_87acc666bddac28e8f8c vm=10.64.0.6 policy=1 chain=[sentry_ingress#269 -> at_the_machine#193] egress=everything
+What the machine mch_59067a016ffe9a8b78f6 may send out: eth0: everything
+armed machine=mch_59067a016ffe9a8b78f6 vm=10.64.0.6 policy=1 chain=[sentry_ingress#272 -> at_the_machine#193] egress=everything
+What the machine mch_6655c34e407e0437aa46 may send out: eth0: everything
+armed machine=mch_6655c34e407e0437aa46 vm=10.64.0.6 policy=1 chain=[sentry_ingress#272 -> at_the_machine#193] egress=everything
+What the machine mch_a4f4328b37ed942c8570 may send out: eth0: everything
+armed machine=mch_a4f4328b37ed942c8570 vm=10.64.0.6 policy=1 chain=[sentry_ingress#272 -> at_the_machine#193] egress=everything

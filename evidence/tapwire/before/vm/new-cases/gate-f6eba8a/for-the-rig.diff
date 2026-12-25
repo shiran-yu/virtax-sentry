@@ -1,0 +1,14 @@
+54c54
+< const NEXT: i32 = 0;
+---
+> const NEXT: i32 = -1;
+93a94,97
+>     // the rig marks the end of its frames with ARP
+>     if ctx.load::<[u8; 2]>(12) != Ok([8, 0]) {
+>         return NEXT;
+>     }
+214a219,222
+>     // the rig marks the end of its frames with ARP
+>     if ctx.load::<[u8; 2]>(12) != Ok([8, 0]) {
+>         return NEXT;
+>     }

@@ -1,0 +1,7 @@
+machine address                payload        ip_bytes  egress
+root    10.64.0.2              5000517         5007449  everything
+f1      10.64.0.5             40001034        40047746  everything
+f2      10.64.0.3             40001034        40048110  everything
+f3      10.64.0.4             40001034        40046862  everything
+f4      10.64.0.6             40001034        40045042  everything
+tree                         165004653       165195209

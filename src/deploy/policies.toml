@@ -1,0 +1,14 @@
+# Policies for `sentryctl arm MACHINE --policy NAME` and for the machine label sentry.policy=NAME.
+# A machine reaches the names of its policy and no others.
+# These are all the keys. One that sentryd does not know makes it refuse the file.
+
+# default = "web"                            # for machines nobody armed; without it they are only watched
+
+# [policy.web]
+# allow = ["example.com", "*.example.org"]   # "*." matches below the name, not the name itself
+# ports = [{ port = 5432, proto = "tcp" }]   # usable without TLS
+# allow_ech = false                          # true: let hellos pass whose real name nobody can read
+# east_west = true                           # false: no neighbours, no virtax host services
+# cidrs = ["10.1.0.0/16"]                    # ranges that are not public, but names may lead there
+# budget = { tx_bytes = 20000000, rx_bytes = 0, action = "egress_none" }   # or none, drop, pause
+#                                            # in budget also: rate_bytes_per_sec, burst_bytes

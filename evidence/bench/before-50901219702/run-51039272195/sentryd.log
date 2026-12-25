@@ -1,0 +1,119 @@
+Dec 22 10:58:02.175239 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:58:02.375954 runnervmee2he sentryd[6852]: 2026-12-22T10:58:02.375885Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=0
+Dec 22 10:58:02.377180 runnervmee2he sentryd[6852]: 2026-12-22T10:58:02.377158Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 10:58:02.377766 runnervmee2he sentryd[6852]: 2026-12-22T10:58:02.377747Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 22 10:58:02.378114 runnervmee2he sentryd[6852]: 2026-12-22T10:58:02.378100Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 10:58:11.635134 runnervmee2he sentryd[6852]: 2026-12-22T10:58:11.635084Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#249", "at_the_machine#193"] egress=["sentry_egress#250"]
+Dec 22 10:58:13.885146 runnervmee2he sentryd[6852]: 2026-12-22T10:58:13.885091Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#249", "at_the_machine#193"] egress=["sentry_egress#250"]
+Dec 22 10:58:15.885290 runnervmee2he sentryd[6852]: 2026-12-22T10:58:15.885121Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#249", "at_the_machine#193"] egress=["sentry_egress#250"]
+Dec 22 10:58:17.272546 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 10:58:17.273085 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 10:58:17.273378 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:58:59.878324 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 10:59:00.034104 runnervmee2he sentryd[7696]: 2026-12-22T10:59:00.033672Z  INFO sentryd::bpf: restored pinned policy vm=10.64.0.4 policy_id=1 flags=31
+Dec 22 10:59:00.040184 runnervmee2he sentryd[7696]: 2026-12-22T10:59:00.040118Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#260", "at_the_machine#193"] egress=["sentry_egress#261"]
+Dec 22 10:59:00.048191 runnervmee2he sentryd[7696]: 2026-12-22T10:59:00.048113Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#260", "at_the_machine#193"] egress=["sentry_egress#261"]
+Dec 22 10:59:00.056466 runnervmee2he sentryd[7696]: 2026-12-22T10:59:00.056087Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#260", "at_the_machine#193"] egress=["sentry_egress#261"]
+Dec 22 10:59:00.056466 runnervmee2he sentryd[7696]: 2026-12-22T10:59:00.056117Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=3
+Dec 22 10:59:00.057278 runnervmee2he sentryd[7696]: 2026-12-22T10:59:00.057228Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 10:59:00.057278 runnervmee2he sentryd[7696]: 2026-12-22T10:59:00.057273Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 10:59:00.057895 runnervmee2he sentryd[7696]: 2026-12-22T10:59:00.057869Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=3
+Dec 22 10:59:28.105025 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 10:59:28.106510 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 10:59:28.106817 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:00:37.840296 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:00:38.006283 runnervmee2he sentryd[8893]: 2026-12-22T11:00:38.006222Z  INFO sentryd::bpf: restored pinned policy vm=10.64.0.4 policy_id=1 flags=31
+Dec 22 11:00:38.014103 runnervmee2he sentryd[8893]: 2026-12-22T11:00:38.014066Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 11:00:38.021098 runnervmee2he sentryd[8893]: 2026-12-22T11:00:38.021058Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 11:00:38.027082 runnervmee2he sentryd[8893]: 2026-12-22T11:00:38.027053Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#263", "at_the_machine#193"] egress=["sentry_egress#264"]
+Dec 22 11:00:38.027082 runnervmee2he sentryd[8893]: 2026-12-22T11:00:38.027080Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=3
+Dec 22 11:00:38.027851 runnervmee2he sentryd[8893]: 2026-12-22T11:00:38.027773Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 11:00:38.027851 runnervmee2he sentryd[8893]: 2026-12-22T11:00:38.027816Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:00:38.028389 runnervmee2he sentryd[8893]: 2026-12-22T11:00:38.028363Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=3
+Dec 22 11:00:52.037147 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 11:00:52.038907 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 11:00:52.039356 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:01:20.102914 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:01:20.256073 runnervmee2he sentryd[9421]: 2026-12-22T11:01:20.255985Z  INFO sentryd::bpf: restored pinned policy vm=10.64.0.4 policy_id=1 flags=31
+Dec 22 11:01:20.262387 runnervmee2he sentryd[9421]: 2026-12-22T11:01:20.262252Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 11:01:20.269114 runnervmee2he sentryd[9421]: 2026-12-22T11:01:20.269053Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 11:01:20.277090 runnervmee2he sentryd[9421]: 2026-12-22T11:01:20.277055Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#266", "at_the_machine#193"] egress=["sentry_egress#267"]
+Dec 22 11:01:20.277090 runnervmee2he sentryd[9421]: 2026-12-22T11:01:20.277082Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=3
+Dec 22 11:01:20.277842 runnervmee2he sentryd[9421]: 2026-12-22T11:01:20.277732Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 11:01:20.277842 runnervmee2he sentryd[9421]: 2026-12-22T11:01:20.277768Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:01:20.278623 runnervmee2he sentryd[9421]: 2026-12-22T11:01:20.278602Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=3
+Dec 22 11:01:34.269581 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 11:01:34.271910 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 11:01:34.272288 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:02:22.473345 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:02:22.630538 runnervmee2he sentryd[9998]: 2026-12-22T11:02:22.630495Z  INFO sentryd::bpf: restored pinned policy vm=10.64.0.4 policy_id=1 flags=31
+Dec 22 11:02:22.636085 runnervmee2he sentryd[9998]: 2026-12-22T11:02:22.636055Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:02:22.642070 runnervmee2he sentryd[9998]: 2026-12-22T11:02:22.642046Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:02:22.648061 runnervmee2he sentryd[9998]: 2026-12-22T11:02:22.648040Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#269", "at_the_machine#193"] egress=["sentry_egress#270"]
+Dec 22 11:02:22.648154 runnervmee2he sentryd[9998]: 2026-12-22T11:02:22.648059Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=3
+Dec 22 11:02:22.648639 runnervmee2he sentryd[9998]: 2026-12-22T11:02:22.648605Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 11:02:22.648741 runnervmee2he sentryd[9998]: 2026-12-22T11:02:22.648644Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:02:22.649346 runnervmee2he sentryd[9998]: 2026-12-22T11:02:22.649323Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=3
+Dec 22 11:02:37.950236 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 11:02:37.951785 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 11:02:37.952117 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:02:52.125860 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:02:52.279884 runnervmee2he sentryd[10311]: 2026-12-22T11:02:52.279175Z  INFO sentryd::bpf: restored pinned policy vm=10.64.0.4 policy_id=1 flags=31
+Dec 22 11:02:52.286094 runnervmee2he sentryd[10311]: 2026-12-22T11:02:52.286064Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:02:52.292067 runnervmee2he sentryd[10311]: 2026-12-22T11:02:52.292045Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:02:52.298058 runnervmee2he sentryd[10311]: 2026-12-22T11:02:52.298040Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#272", "at_the_machine#193"] egress=["sentry_egress#273"]
+Dec 22 11:02:52.298140 runnervmee2he sentryd[10311]: 2026-12-22T11:02:52.298055Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=3
+Dec 22 11:02:52.298942 runnervmee2he sentryd[10311]: 2026-12-22T11:02:52.298647Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 11:02:52.298942 runnervmee2he sentryd[10311]: 2026-12-22T11:02:52.298684Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:02:52.299138 runnervmee2he sentryd[10311]: 2026-12-22T11:02:52.299115Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=3
+Dec 22 11:02:55.399725 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 11:02:55.400978 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 11:02:55.401734 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:02:55.403737 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:02:55.555020 runnervmee2he sentryd[10425]: 2026-12-22T11:02:55.554957Z  INFO sentryd::bpf: restored pinned policy vm=10.64.0.4 policy_id=1 flags=31
+Dec 22 11:02:55.555516 runnervmee2he sentryd[10425]: 2026-12-22T11:02:55.555154Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#275", "at_the_machine#193"] egress=["sentry_egress#276"]
+Dec 22 11:02:55.555516 runnervmee2he sentryd[10425]: 2026-12-22T11:02:55.555215Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#275", "at_the_machine#193"] egress=["sentry_egress#276"]
+Dec 22 11:02:55.555516 runnervmee2he sentryd[10425]: 2026-12-22T11:02:55.555275Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#275", "at_the_machine#193"] egress=["sentry_egress#276"]
+Dec 22 11:02:55.555516 runnervmee2he sentryd[10425]: 2026-12-22T11:02:55.555281Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=3
+Dec 22 11:02:55.556118 runnervmee2he sentryd[10425]: 2026-12-22T11:02:55.556093Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 11:02:55.556183 runnervmee2he sentryd[10425]: 2026-12-22T11:02:55.556133Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:02:55.556799 runnervmee2he sentryd[10425]: 2026-12-22T11:02:55.556777Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=3
+Dec 22 11:02:56.528174 runnervmee2he sentryd[10425]: 2026-12-22T11:02:56.528146Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:02:57.529385 runnervmee2he sentryd[10425]: 2026-12-22T11:02:57.529345Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:02:58.530720 runnervmee2he sentryd[10425]: 2026-12-22T11:02:58.530679Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:02:59.531666 runnervmee2he sentryd[10425]: 2026-12-22T11:02:59.531626Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:03:00.532690 runnervmee2he sentryd[10425]: 2026-12-22T11:03:00.532652Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:03:06.459343 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 11:03:06.459731 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 11:03:06.460182 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:03:20.888659 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:03:21.033448 runnervmee2he sentryd[10975]: 2026-12-22T11:03:21.033397Z  INFO sentryd::bpf: restored pinned policy vm=10.64.0.4 policy_id=1 flags=31
+Dec 22 11:03:21.042111 runnervmee2he sentryd[10975]: 2026-12-22T11:03:21.042076Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#285", "at_the_machine#278"] egress=["sentry_egress#286"]
+Dec 22 11:03:21.049075 runnervmee2he sentryd[10975]: 2026-12-22T11:03:21.049050Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#285", "at_the_machine#278"] egress=["sentry_egress#286"]
+Dec 22 11:03:21.055123 runnervmee2he sentryd[10975]: 2026-12-22T11:03:21.055088Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#285", "at_the_machine#278"] egress=["sentry_egress#286"]
+Dec 22 11:03:21.055123 runnervmee2he sentryd[10975]: 2026-12-22T11:03:21.055117Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=3
+Dec 22 11:03:21.055845 runnervmee2he sentryd[10975]: 2026-12-22T11:03:21.055775Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 11:03:21.055845 runnervmee2he sentryd[10975]: 2026-12-22T11:03:21.055814Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:03:21.057314 runnervmee2he sentryd[10975]: 2026-12-22T11:03:21.056309Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=3
+Dec 22 11:03:26.396791 runnervmee2he sentryd[10975]: 2026-12-22T11:03:26.396757Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:03:27.398398 runnervmee2he sentryd[10975]: 2026-12-22T11:03:27.398359Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:03:28.400191 runnervmee2he sentryd[10975]: 2026-12-22T11:03:28.400122Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:03:29.401560 runnervmee2he sentryd[10975]: 2026-12-22T11:03:29.401522Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:03:30.402399 runnervmee2he sentryd[10975]: 2026-12-22T11:03:30.402357Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:03:35.428738 runnervmee2he systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 22 11:03:35.430225 runnervmee2he systemd[1]: sentryd.service: Deactivated successfully.
+Dec 22 11:03:35.430700 runnervmee2he systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:04:04.042654 runnervmee2he systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 22 11:04:04.190356 runnervmee2he sentryd[12014]: 2026-12-22T11:04:04.190314Z  INFO sentryd::bpf: restored pinned policy vm=10.64.0.4 policy_id=1 flags=31
+Dec 22 11:04:04.197158 runnervmee2he sentryd[12014]: 2026-12-22T11:04:04.197114Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=10 ip=10.64.0.3 ingress=["sentry_ingress#309", "at_the_machine#302"] egress=["sentry_egress#310"]
+Dec 22 11:04:04.205078 runnervmee2he sentryd[12014]: 2026-12-22T11:04:04.205051Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=11 ip=10.64.0.4 ingress=["sentry_ingress#309", "at_the_machine#302"] egress=["sentry_egress#310"]
+Dec 22 11:04:04.213073 runnervmee2he sentryd[12014]: 2026-12-22T11:04:04.213046Z  INFO sentryd::bpf: attached sentry tcx chain ifindex=9 ip=10.64.0.2 ingress=["sentry_ingress#309", "at_the_machine#302"] egress=["sentry_egress#310"]
+Dec 22 11:04:04.213073 runnervmee2he sentryd[12014]: 2026-12-22T11:04:04.213069Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) initial_taps=3
+Dec 22 11:04:04.213860 runnervmee2he sentryd[12014]: 2026-12-22T11:04:04.213764Z  INFO sentryd: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 22 11:04:04.213860 runnervmee2he sentryd[12014]: 2026-12-22T11:04:04.213813Z  INFO sentryd: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 22 11:04:04.214447 runnervmee2he sentryd[12014]: 2026-12-22T11:04:04.214427Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=3
+Dec 22 11:04:09.385288 runnervmee2he sentryd[12014]: 2026-12-22T11:04:09.385252Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:04:10.387342 runnervmee2he sentryd[12014]: 2026-12-22T11:04:10.387304Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:04:11.389592 runnervmee2he sentryd[12014]: 2026-12-22T11:04:11.389551Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:04:12.391057 runnervmee2he sentryd[12014]: 2026-12-22T11:04:12.391020Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999
+Dec 22 11:04:13.393062 runnervmee2he sentryd[12014]: 2026-12-22T11:04:13.393015Z  WARN sentryd: denied unauthorized ctrl.sock request via SO_PEERCRED peer_uid=999

@@ -1,0 +1,40 @@
+client              TSO     granted name ok      denied name ok    GSO frames  csum partial
+openssl-pq           on               10/10                 0/3            13           211
+openssl-x25519       on               10/10                 0/3             0           203
+openssl-tls12        on               10/10                 0/3             0           195
+curl-pq              on               10/10                 0/3            13           204
+go-pq                on               10/10                 0/3            54           247
+go-x25519            on               10/10                 0/3            47           238
+rustls-pq            on               14/30                 0/3            90           486
+rustls-x25519        on               10/10                 0/3            40           250
+openssl-pq          off               10/10                 0/3             0             0
+openssl-x25519      off               10/10                 0/3             0             0
+openssl-tls12       off               10/10                 0/3             0             0
+curl-pq             off               10/10                 0/3             0             0
+go-pq               off               10/10                 0/3             0             0
+go-x25519           off               10/10                 0/3             0             0
+rustls-pq           off               20/30                 0/3             0             0
+rustls-x25519       off               10/10                 0/3             0             0
+
+server's log: 174 hellos named good.tapwire.test, 0 named evil.tapwire.test
+
+xdp:
+
+tc:
+tw-tap(2) tcx/ingress sentry_ingress prog_id 461 link_id 84 
+tw-tap(2) tcx/egress sentry_egress prog_id 460 link_id 85 
+
+flow_dissector:
+
+netfilter:
+
+filter protocol all pref 49152 matchall chain 0 
+filter protocol all pref 49152 matchall chain 0 handle 0x1 
+  not_in_hw (rule hit 4383)
+	action order 1: mirred (Egress Redirect to device tw-up) stolen
+	index 1 ref 1 bind 1 installed 67 sec used 3 sec firstused 67 sec
+	Action statistics:
+	Sent 2364694 bytes 4891 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+

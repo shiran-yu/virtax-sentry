@@ -1,0 +1,59 @@
+object sentry-ebpf
+kernel 7.0.0-48-generic
+seed 1  step 1  4 rigs  289 s  honest server with SACK
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+whole                   41       0         0        0      41       0       9      380       0           0       0
+split                16038       0         0        0   16038      13    6672   187529       0           0       0
+split-reversed       16038       0         0        0   16038      13    6672   187529       0           0       0
+small-writes            64       0         0        0      64       0      51    57017       0           0       0
+records              15958       0         0        0   15958       0    6604   143675       0           0       0
+records-segments      3331       0         0        0    3331       0    1612    39898       0           0       0
+resend                  80       0         0        0      80       0      30     1162       0           0       0
+options                 80       0         0        0      80       0      15      755       0           0       0
+prefix                 768       0         0      128       0       0       0     4160       0           0       0
+extensions             128       0         0        0      96       0      72     1132       0           0       0
+retry                 1513    1469         0        0    1497       0      20    19629       0           0       0
+app-data                 0       0         0        0    2964       0       8    17410       0           0       0
+overlap               4976    1285       152        0       0       0       0    29856       0           0       0
+one-before             192     192         0        0       0       0       0      768       0           0       0
+lost-decoy             672       0         0        0       0       0       0     6068       0           0       0
+ip-length             1019     862       152        0       0       0       0     6114       0           0       0
+urgent                  96       0         0        0       0       0       0      384       0           0       0
+syn-data                70       0         0        0       0       0       0      252       0           0       0
+fragments               49       0         0        0       0       0       0      294       0           0       0
+aimed-checksum          21      21         0        0       0       0       0       84       0           0       0
+no-grant                32       0         0        0       0       0       0      128       0           0       0
+not-tls                  4       0         0        4       0       0       0       16       0           0       0
+retry-large             96      64         0        0      96       0       0     1320       0           0       0
+far-acks               384     192         0        0       4       0       0    54684       0           0       0
+same-ports             128      64         0        0      48       0       9     9725       0           0       0
+overlap-mixed          192      96         0        0       0       0       0     2944       0           0       0
+random-honest            0       0         0        0    4000       5    2241    33541       0           0       0
+random-hostile        4000     778        25        3       0       0       0    45622       0           0       0
+all                  65970    5023       329      135   60335      31   24015   852076       0           0       0
+
+DENIED: a server could read a name without a grant. not TLS: payload that does not lead to a hello came out.
+late: the granted name arrived only after TCP sent it again. BROKEN: it did not arrive whole after 4 rounds of that.
+k!=u: cases where the kernel program and the v1 rules in userspace differ on a frame.
+oracle: cases where rustls read a name the oracle did not.
+
+xdp:
+
+tc:
+tw-tap(2) tcx/ingress sentry_ingress prog_id 5410 link_id 1169 
+tw-tap(2) tcx/egress sentry_egress prog_id 5412 link_id 1170 
+
+flow_dissector:
+
+netfilter:
+
+filter protocol all pref 49152 matchall chain 0 
+filter protocol all pref 49152 matchall chain 0 handle 0x1 
+  not_in_hw (rule hit 342212)
+	action order 1: mirred (Egress Redirect to device tw-up) stolen
+	index 1 ref 1 bind 1 installed 283 sec used 0 sec firstused 281 sec
+	Action statistics:
+	Sent 50682861 bytes 349149 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+

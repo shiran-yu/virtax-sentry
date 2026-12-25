@@ -1,0 +1,9 @@
+rig commit bf366f8045db7c6853dd3ea2097d718a1a50974f, object built from a604027fcb395d2ba304cc0f1faeaa43e7e845c6 by run 50901219702; old-ebpf is from run 50895354418
+repeat-with-final-rig.txt: rig commit ece617bf5ed67135bef158f4b791ef0a1dbb9d56, same cases, same result
+commands (sudo, on virtax-dev):
+  sentry-tapwire --object sentry-ebpf --setup v1.json --out before --jobs 4
+  sentry-tapwire --setup v1.json --out control --jobs 4 --step 5 --random 2000
+  sentry-tapwire --object old-ebpf --setup v1.json --out old --jobs 4 --step 5 --random 2000
+  sentry-tapwire --setup v1.json --out live-control --live .
+  sentry-tapwire --object sentry-ebpf --setup v1.json --out live --live .
+  hellos/check.py go-client OUT/streams.jsonl > OUT/real-servers.txt

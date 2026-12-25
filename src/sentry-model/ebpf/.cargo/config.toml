@@ -1,0 +1,9 @@
+[build]
+target = "bpfel-unknown-none"
+
+# As the datapath: the lock needs an atomic exchange.
+[target.bpfel-unknown-none]
+rustflags = ["-C", "target-cpu=v3"]
+
+[unstable]
+build-std = ["core"]

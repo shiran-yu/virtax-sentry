@@ -1,0 +1,26 @@
+[package]
+name = "sentryd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+aya.workspace = true
+clap.workspace = true
+prost.workspace = true
+sentry-common = { path = "../sentry-common", features = ["user"] }
+sentry-peek = { path = "../sentry-peek" }
+sentry-proto = { path = "../sentry-proto" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
+tonic.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[features]
+# Lets a test kill sentryd between any two steps (`failpoint.rs`). Never in a release.
+failpoints = []

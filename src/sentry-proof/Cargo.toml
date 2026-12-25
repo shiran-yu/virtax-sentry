@@ -1,0 +1,14 @@
+[package]
+name = "sentry-proof"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+aya.workspace = true
+clap.workspace = true
+libc = "0.2"
+sentry-common = { path = "../sentry-common", features = ["user"] }
+serde.workspace = true
+serde_json.workspace = true

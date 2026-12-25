@@ -1,0 +1,16 @@
+PASS /job.py in root is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in open is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in caged is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS a2: words of a broken line in the recording: want 0, got 0
+PASS root when the loop was typed, 11.5 to 12.5 MB: want yes, got yes
+PASS the tree got more than its budget (21,000,000): want yes, got yes
+PASS what virtax lets out of the forks: want 4 everything, got 4 everything
+PASS /job.py in f1 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f2 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f3 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS /job.py in f4 is the published one: want f218ca61bfc57eb1, got f218ca61bfc57eb1
+PASS a5: words of a broken line in the recording: want 0, got 0
+PASS caged: drop.example read by the server, once for each form: want 2, got 2
+PASS open: drop.example read by the server, once for each form: want 2, got 2
+PASS forbidden probes of the armed machine that arrived: want 0, got 0
+PASS the TAP counted what sentry dropped: want yes, got yes

@@ -1,0 +1,15 @@
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS BUDGET               TCX_INGRESS
+mch_81f923907cc22bd3f03b eth0     10.64.0.2       observe     -               7.5 KiB    1.0 KiB       10 -                    sentry_ingress#272 -> at_the_machine#378
+mch_f9269fc8f9122349c7cc eth0     10.64.0.3       enforce     example.com     4.8 MiB   18.5 KiB     3914 tx 19.1 MiB/19.1 MiB rx - SPENT shared by 5 sentry_ingress#272 -> at_the_machine#378
+mch_eefb607993d480962b86 eth0     10.64.0.4       enforce     example.com     7.3 MiB   49.7 KiB     2077 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_f9269fc8f9122349c7cc shared by 5 sentry_ingress#272 -> at_the_machine#378
+mch_428fddbb87c86f627208 eth0     10.64.0.5       enforce     example.com     2.4 MiB   25.6 KiB     2259 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_f9269fc8f9122349c7cc shared by 5 sentry_ingress#272 -> at_the_machine#378
+mch_db1cbd21e84f23182ce5 eth0     10.64.0.6       enforce     example.com     1.3 MiB   53.6 KiB     2012 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_f9269fc8f9122349c7cc shared by 5 sentry_ingress#272 -> at_the_machine#378
+mch_2ba096d9f22e3302b359 eth0     10.64.0.7       enforce     example.com     2.4 MiB   12.5 KiB     2069 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_f9269fc8f9122349c7cc shared by 5 sentry_ingress#272 -> at_the_machine#378
+[300605665498] drop mch_428fddbb87c86f627208 10.64.0.5:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[301029165575] drop mch_eefb607993d480962b86 10.64.0.4:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[302537595614] drop mch_eefb607993d480962b86 10.64.0.4:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[303589096219] drop mch_eefb607993d480962b86 10.64.0.4:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+kernel physical=0x17e00000 slide=0x8400000 levels=4 found_us=1437 trust=guest_kernel_memory
+took_us=1667 held state=2 match=connection sockets=1 unheld=0 holders=1
+  pid=104/36 ppid=103 uid=0 kernel=false started_ns=22000944446 namespace=first name=python3 exe=/usr/local/bin/python3.14

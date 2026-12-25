@@ -1,0 +1,8 @@
+Installing vx 0.1.21 (linux-x86_64)...
+virtax-install: target release 0.1.21 (the host module built on each worker from virtax-host-dkms_0.1.21_all.deb)
+Virtax 0.1.21 is up!
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8c7846ee18fee6db  5-10
+ingress-0  ingress                10.255.255.250  serving                alive
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8c7846ee18fee6db  5-10
+virtax-control: virtax_cluster::proposer: a new cluster is raised to the newest rules this build applies, by its first change to=10

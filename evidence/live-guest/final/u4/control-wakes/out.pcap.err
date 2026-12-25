@@ -1,0 +1,5 @@
+libibverbs: Warning: couldn't open config directory '/etc/libibverbs.d'.
+tcpdump: listening on vxi, link-type EN10MB (Ethernet), snapshot length 200 bytes
+1686 packets captured
+1980 packets received by filter
+0 packets dropped by kernel

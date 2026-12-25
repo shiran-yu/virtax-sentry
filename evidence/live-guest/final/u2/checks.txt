@@ -1,0 +1,24 @@
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: free machine answers on its published port: want 100, got 100
+PASS a) held machine answers on its published port: want 100, got 100
+PASS b) RIG: free calls itself by name: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+PASS b) free calls held: want http held:8080: 100 of 100, got http held:8080: 100 of 100
+PASS b) held calls free: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+PASS b) RIG: free resolves the name that held may not: want 1, got 1
+PASS b) RIG: questions seen for it, at least 1: want yes, got yes
+PASS b) held resolves the allowed name: want 1, got 1
+PASS b) RIG: questions seen for the allowed name, at least 1: want yes, got yes
+PASS b) RIG: held's questions for it to the gateway, at least 1: want yes, got yes
+PASS b) held resolves a name not allowed: want 0, got 0
+PASS b) questions for it that left the node's machines: want 0, got 0
+PASS c) the open download came whole: want got 18000000 checksum matches, got got 18000000 checksum matches
+PASS c) a new connection after the grant ended: want 0 of 1, got 0 of 1
+PASS d) RIG: bytes the guest had before the new policy, of about 1.2 MB, at least 800000: want yes, got yes
+PASS d) new bytes to the guest later than 1 s after it was in force: want 0, got 0
+PASS d) packets the captures missed: want 0, got 0
+PASS e) RIG: TSO of the guest's device, on: want 1, got 1
+PASS e) TSO on: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO on: bytes on the wire, at least 1000000000: want yes, got yes
+PASS e) RIG: TSO of the guest's device, off: want 0, got 0
+PASS e) TSO off: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO off: bytes on the wire, at least 1000000000: want yes, got yes

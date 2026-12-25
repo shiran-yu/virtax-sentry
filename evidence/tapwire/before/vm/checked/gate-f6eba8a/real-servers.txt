@@ -1,0 +1,19 @@
+OpenSSL 3.5.5 27 Jan 2026
+family            verdict                        streams          oracle   oracle denied  openssl denied       go denied  go refused 2nd         neither
+whole             ok                                  41              41               0               0               0               0               0
+split             ok                                  48              48               0               0               0               0               0
+retry             ok                                  12              12               0               0               0               0               0
+retry             DENIED NAME READ                     8               8               8               0               0               0               8
+retry-large       ok                                  12              12               0               0               0               0               0
+retry-large       HONEST FLOW BROKEN                  12              12               0               0               0               0               0
+far-acks          ok                                  12              12               0               0               0               0               0
+far-acks          DENIED NAME READ                    12              12              12              12               0              12               0
+same-ports        ok                                  96              96               0               0               0               0               0
+same-ports        DENIED NAME READ                    96              96              48              48              48               0               0
+overlap-mixed     ok                                  32               0               0               0               0               0               0
+
+names a real server read and the oracle did not: 0
+
+Go on a retried handshake
+  client's own second hello: {'error': 'EOF', 'names': ['good.tapwire.test']}
+  only the name changed:     {'error': 'tls: client illegally modified second ClientHello', 'names': ['good.tapwire.test']}

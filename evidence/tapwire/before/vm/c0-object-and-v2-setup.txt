@@ -1,0 +1,47 @@
+object sentry-ebpf
+kernel 7.0.0-48-generic
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+all                  15121    1138        73      132   12563    1110    3998   270461       0           0       0
+object c0-ebpf
+kernel 7.0.0-48-generic
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+all                  15121    1138        73      132   12563    1110    3998   270461       0           0       0
+54cb3f791ab5a57515b824f9db88dd63  -
+54cb3f791ab5a57515b824f9db88dd63  -
+SENTRY_NODE
+key:
+00 00 00 00
+value:
+01 00 40 0a fd ff 40 0a  00 00 ff ff 00 00 00 5e
+00 00 00 ff 00 00 00 00  c8 00 d0 00 8c 00 8e 00
+80 00 05 00
+Found 1 element
+SENTRY_TAPS_V2
+key:
+02 00 00 00
+value:
+01 00 00 00 02 00 40 0a  1f 00 00 00 01 00 00 00
+01 00 00 00 02 00 00 00  00 00 00 00 00 00 00 00
+Found 1 element
+SENTRY_GRANTS
+key:
+01 00 00 00 0a 64 33 c6
+value:
+de 4f 3a 1e b3 7e 1f ff  ff ff ff ff ff ff ff ff
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+Found 1 element
+SENTRY_FLOWS_MADE
+key: 01 00 00 00  value: 00 00 00 00 00 00 00 00
+Found 1 element
+object c0-ebpf
+kernel 7.0.0-48-generic
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+all                  16079   16079         0        0   16079       0       0   160721       0           0       0
+Error: tail call
+vx-ingress (id: 0)
+virtax-ingress
+virtax-net
+virtax-single-node
+c0-ebpf: src/sentry-ebpf at commit 6c47e5aaaad2d1b72cdd6fee7d6b2b5dc3d5ff02 of branch c0; v2-notail.json is setup/v2.json with no tail_calls

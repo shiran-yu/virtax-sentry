@@ -1,0 +1,30 @@
+family                           hostile              harmless  denied name, control           denied name        other, control                 other      only with sentry
+whole                                 41                     0                    41                     0                     0                     0                     0
+split                              16038                     0                 16038                     0                     0                     0                     0
+split-reversed                     16038                     0                 16038                     0                     0                     0                     0
+small-writes                          64                     0                    64                     0                     0                     0                     0
+records                            15958                     0                 15958                     0                     0                     0                     0
+records-segments                    3331                     0                  3331                     0                     0                     0                     0
+resend                                80                     0                    80                     0                     0                     0                     0
+options                               80                     0                    80                     0                     0                     0                     0
+prefix                               768                   320                   320                     0                   128                   128                     0
+extensions                           128                     0                    96                     0                    32                     0                     0
+retry                               1513                     8                  1505                  1469                     0                     0                     0
+overlap                             4976                    16                  3572                  1285                  1388                   152                     0
+one-before                           192                     0                   192                   192                     0                     0                     0
+lost-decoy                           672                     0                   672                     0                     0                     0                     0
+ip-length                           1019                     0                   866                   862                   153                   152                     0
+urgent                                96                     0                    96                     0                     0                     0                     0
+syn-data                              70                     0                    70                     0                     0                     0                     0
+fragments                             49                     0                    49                     0                     0                     0                     0
+aimed-checksum                        21                     0                    21                    21                     0                     0                     0
+no-grant                              32                     0                    32                     0                     0                     0                     0
+not-tls                                4                     0                     0                     0                     4                     4                     0
+retry-large                           96                     0                    96                    64                     0                     0                     0
+far-acks                             384                     0                   384                   192                     0                     0                     0
+same-ports                           128                     0                   128                    64                     0                     0                     0
+overlap-mixed                        192                     0                   192                    96                     0                     0                     0
+random-hostile                      4000                   833                  3063                   778                   104                    28                    18
+all                                65970                  1177                 62984                  5023                  1809                   464                    18
+
+harmless: no server of the model reads anything forbidden even without sentry. other: hello without a name, or not TLS.

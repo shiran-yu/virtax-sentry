@@ -1,0 +1,2 @@
+from a machine without a policy the server read 13 denied names
+from an armed machine the server read 0 in 1221 connections

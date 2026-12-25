@@ -1,0 +1,7 @@
+machineaddress          bytes_outside  egress
+root  10.64.0.3              5186480  0x02 0x00
+f1    10.64.0.4             12162404  0x02 0x00
+f2    10.64.0.5                    0  0x02 0x00
+f3    10.64.0.6              2446692  0x02 0x00
+f4    10.64.0.7                    0  0x02 0x00
+together                    19795576

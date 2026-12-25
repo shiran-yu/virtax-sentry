@@ -1,0 +1,508 @@
+$ cargo test --locked --workspace --no-fail-fast  (b41520f, 2026-12-24T22:55:34Z)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 08s
+     Running unittests src/lib.rs (/tmp/w/target/debug/build/sentry-common/8769587924f6ab77/out/sentry_common-8769587924f6ab77)
+
+running 43 tests
+test abi::tests::abi_struct_sizes_match_expectations ... ok
+test abi::tests::drop_reason_names_sit_at_their_codes ... ok
+test abi::tests::siphash_2_4_matches_official_paper_vector_and_is_keyed ... ok
+test abi::tests::event_and_upstream_mirrors_keep_their_offsets ... ok
+test abi::v2::tests::layouts_have_no_hidden_padding ... ok
+test abi::v2::tests::nothing_is_stamped_until_the_mark_is_set_up ... ok
+test abi::v2::tests::the_kernel_takes_these_sizes ... ok
+test ctrl::tests::a_reading_of_guest_memory_round_trips ... ok
+test ctrl::tests::answers_without_the_new_fields_still_parse ... ok
+test ctrl::tests::arm_takes_one_policy_and_may_leave_out_the_rest ... ok
+test ctrl::tests::rows_without_the_v2_fields_still_parse ... ok
+test ctrl::tests::v2_requests_round_trip ... ok
+test flow::tests::a_checked_connection_waits_for_one_that_nobody_noted ... ok
+test ctrl::tests::v2_responses_round_trip ... ok
+test flow::tests::a_flow_goes_after_its_own_time_and_never_before_its_last_packet ... ok
+test flow::tests::a_peer_never_opens_anything_where_the_guest_has_a_flow ... ok
+test flow::tests::a_question_to_sentry_gw_itself_takes_the_answer_back ... ok
+test flow::tests::only_tcp_udp_and_a_ping_let_the_guest_answer ... ok
+test flow::tests::however_many_machines_take_all_they_can_the_next_finds_room ... ok
+test flow::tests::removal::nobody_writes_to_a_flow_that_is_gone_whoever_runs_where ... ignored, up to 3 GB; run it with --release
+test flow::tests::what_makes_room_is_the_peers_and_nobody_misses_it ... ok
+test flow::tests::who_and_why_and_when_are_one_word ... ok
+test lineage::tests::a_disarmed_head_passes_nothing_on ... ok
+test lineage::tests::a_first_start_ends_with_the_first_stop ... ok
+test lineage::tests::a_head_that_only_the_disk_still_names ... ok
+test lineage::tests::a_policy_starts_anew_after_a_loss ... ok
+test lineage::tests::known_to_be_wrong ... ok
+test lineage::tests::makers ... ok
+test flow::tests::no_order_of_packets_lets_out_what_nobody_allowed_or_asked_for ... ok
+test lineage::tests::one_running_machine ... ok
+test lineage::tests::one_that_exists_and_has_no_answer_is_waited_for ... ok
+test lineage::tests::orders ... ok
+test lineage::tests::regions ... ok
+test lineage::tests::the_record ... ok
+test meter::tests::a_frame_costs_what_its_segments_carry ... ok
+test meter::tests::a_longer_pause_never_gives_less ... ok
+test meter::tests::tokens_come_at_the_rate_whatever_the_steps ... ok
+test policy::tests::a_pattern_covers_what_it_says_and_no_more ... ok
+test policy::tests::a_range_is_written_with_its_first_address ... ok
+test policy::tests::only_public_or_listed_addresses_are_taken ... ok
+test flow::tests::removal::each_part_of_the_removal_is_needed ... ok
+test flow::tests::removal::nobody_writes_to_a_flow_that_is_gone ... ok
+test lineage::tests::never_a_wrong_tree ... ok
+
+test result: ok. 42 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 24.59s
+
+     Running unittests src/main.rs (/tmp/w/target/debug/build/sentry-gw/99ce67357e23b341/out/sentry_gw-99ce67357e23b341)
+
+running 14 tests
+test config::tests::config_defaults_and_keys_without_effect ... ok
+test config::tests::cli_parses_virtax_equals_flags_and_dns_port_override ... ok
+test limits::tests::left_out_lines_are_counted ... ok
+test limits::tests::a_machine_has_a_rate_of_its_own ... ok
+test limits::tests::the_last_places_are_for_machines_that_hold_little ... ok
+test wire::tests::a_question_is_read_back ... ok
+test wire::tests::addresses_follow_the_aliases_of_the_asked_name_only ... ok
+test wire::tests::an_alias_is_one_name_and_nothing_more ... ok
+test wire::tests::names_with_other_bytes_or_loops_are_refused ... ok
+test limits::tests::what_is_held_counts_for_the_machine_and_for_all ... ok
+test wire::tests::one_answer_brings_sixteen_addresses_at_most ... ok
+test wire::tests::no_input_panics ... ok
+test limits::tests::a_connection_ends_for_a_machine_that_holds_fewer ... ok
+test limits::tests::the_table_of_machines_is_bounded ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/gateway.rs (/tmp/w/target/debug/build/sentry-gw/8e2a8ac8ff36b1e2/out/gateway-8e2a8ac8ff36b1e2)
+
+running 35 tests
+test a_guest_cannot_write_into_the_log ... ok
+test a_guest_cannot_fill_the_log ... ok
+test a_name_that_does_not_exist_is_said_so ... ok
+test a_newer_edns_is_told_our_version ... ok
+test a_resolver_may_send_more_than_it_was_told_to ... ok
+test a_machine_sentryd_learns_of_late_gets_its_answer ... ok
+test a_lost_datagram_is_asked_again ... ok
+test a_restart_of_sentryd_only_delays_an_answer ... ok
+test addresses_that_are_no_server_are_not_even_asked_for ... ok
+test a_machine_sentryd_never_knows_gets_an_error ... ok
+test an_answer_over_tcp_with_another_id_is_not_taken ... ok
+test an_error_without_the_question_is_believed_at_once ... ok
+test answers_too_big_for_a_datagram_come_over_tcp ... ok
+test clients_get_through_their_search_domains ... ignored, needs clients/run.sh
+test dig_understands_answers_of_a_real_resolver ... ignored, needs dig and the internet
+test forged_answers_are_passed_over ... ok
+test a_slow_answer_to_the_first_try_still_counts ... ok
+test idle_connections_of_one_machine_are_bounded ... ok
+test ids_and_ports_on_the_wire_cannot_be_foretold ... ok
+test junk_does_not_stop_the_gateway ... ok
+test many_machines_leave_questions_for_another ... ok
+test names_of_the_own_network_stay_inside ... ok
+test many_machines_leave_connections_for_another ... ok
+test one_machine_cannot_use_up_the_gateway ... ok
+test all_delays_together_have_a_deadline ... ok
+test only_granted_addresses_reach_the_guest ... ok
+test sentryd_alone_decides_which_names_resolve ... ok
+test only_addresses_come_from_outside ... ok
+test the_guest_sees_the_ttl_that_was_granted ... ok
+test the_answer_comes_after_the_grant ... ok
+test what_a_flood_costs_a_neighbour ... ignored, a measurement
+test unknown_machines_leave_questions_for_another ... ok
+test without_a_grant_the_guest_learns_no_address ... ok
+test nobody_gets_a_default_when_the_worker_or_sentryd_fails ... ok
+test a_silent_connection_ends ... ok
+
+test result: ok. 32 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 10.37s
+
+     Running unittests src/lib.rs (/tmp/w/target/debug/build/sentry-model/dc3ec91e0cd2b6b9/out/sentry_model-dc3ec91e0cd2b6b9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/tmp/w/target/debug/build/sentry-model/dfecd34758dd8da4/out/sentry_model-dfecd34758dd8da4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/trace.rs (/tmp/w/target/debug/build/sentry-model/8d7974e832037124/out/trace-8d7974e832037124)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/hello.rs (/tmp/w/target/debug/build/sentry-model/5e740964d7209aa2/out/hello-5e740964d7209aa2)
+
+running 17 tests
+test a_live_connection_is_not_opened_again ... ok
+test checksum_must_be_the_segments_own ... ok
+test a_second_server_number_ends_the_flow ... ok
+test closing ... ok
+test limits_of_a_hello ... ok
+test multipath_is_found ... ok
+test names_agree_with_rustls_and_the_lenient_reader ... ok
+test other_names_never_leave ... ok
+test places_of_data_on_an_open_flow ... ok
+test recorded_clients_pass_in_any_cut ... ok
+test records_cut_anywhere ... ok
+test encrypted_finished ... ok
+test servers_that_do_not_speak_tls ... ok
+test small_rules_hold ... ok
+test sequence_numbers_wrap ... ok
+test damaged_hellos ... ok
+test copies_are_equal has been running for over 60 seconds
+test copies_are_equal ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 75.36s
+
+     Running tests/review.rs (/tmp/w/target/debug/build/sentry-model/f502094ac5f2a074/out/review-f502094ac5f2a074)
+
+running 25 tests
+test a_guest_gets_past_an_old_connection_of_the_server_in_a_minute ... ok
+test a_guest_may_ask_for_a_reset_again ... ok
+test a_clock_that_is_behind_ends_nothing ... ok
+test a_syn_sent_again_is_young_again ... ok
+test a_silence_of_hours_is_a_silence ... ok
+test an_answer_far_from_the_last_one_does_not_count ... ok
+test an_answer_of_an_older_connection_never_meets_a_new_one ... ok
+test f1_bare_acks_do_not_lead_back_to_the_first_syn ... ok
+test f1_nor_do_fins_or_data_far_ahead ... ok
+test f1_nor_does_a_reset_that_the_server_ignores ... ok
+test f1_nor_does_a_second_syn_in_between ... ok
+test f2_a_huge_second_hello_is_not_taken_for_an_encrypted_record ... ok
+test f2_an_encrypted_finished_passes_whatever_it_starts_with ... ok
+test f4_a_reset_past_lost_data_is_seen ... ok
+test f4_an_old_reset_ends_nothing ... ok
+test a_port_is_free_again_after_a_minute ... ok
+test f5_a_full_first_hello_leaves_room_for_what_follows ... ok
+test f5_two_big_hellos_of_one_handshake_pass ... ok
+test f5_unacknowledged_bytes_stay_fixed ... ok
+test f6_an_old_syn_ack_does_not_replace_the_new_one ... ok
+test the_guest_sends_no_further_ahead_than_an_answer_counts ... ok
+test the_segment_that_opens_a_flow_lies_in_it ... ok
+test a_new_connection_waits_until_nothing_is_on_its_way ... ok
+test f4_frames_that_the_server_drops_open_nothing ... ok
+test f1_a_long_flow_does_not_come_round_to_its_start has been running for over 60 seconds
+test f1_a_long_flow_does_not_come_round_to_its_start ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 97.59s
+
+     Running unittests src/lib.rs (/tmp/w/target/debug/build/sentry-peek/46c4846eea8fcc76/out/sentry_peek-46c4846eea8fcc76)
+
+running 5 tests
+test walk::tests::a_forged_memory_ends_in_an_answer_and_soon ... ignored, needs a guest's memory
+test abi::tests::the_structs_have_the_sizes_the_module_reads ... ok
+test walk::tests::another_kernel_is_refused ... ok
+test walk::tests::a_walk_that_leads_round_is_given_up ... ok
+test walk::tests::a_guest_that_never_holds_still_is_given_up_in_time ... ok
+
+test result: ok. 4 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.00s
+
+     Running unittests src/main.rs (/tmp/w/target/debug/build/sentry-peek/18640f284fa8486f/out/sentry_peek-18640f284fa8486f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/tmp/w/target/debug/build/sentry-proof/a65529d256a6124d/out/sentry_proof-a65529d256a6124d)
+
+running 2 tests
+test btf::tests::members_are_found_inside_unnamed_unions_and_bit_fields ... ok
+test btf::tests::the_running_kernel_has_them ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running unittests src/lib.rs (/tmp/w/target/debug/build/sentry-proto/01abe69fc57926a3/out/sentry_proto-01abe69fc57926a3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (/tmp/w/target/debug/build/sentry-tapwire/a0b6959a608b01c4/out/sentry_tapwire-a0b6959a608b01c4)
+
+running 11 tests
+test model::tests::siphash_paper_vector ... ok
+test oracle::tests::changed_hellos_keep_their_name ... ok
+test oracle::tests::early_data_is_skipped_only_if_it_was_offered ... ok
+test oracle::tests::joins_overlaps_like_linux ... ok
+test oracle::tests::overlap_gives_both_streams ... ok
+test oracle::tests::reads_captured_hellos_like_rustls ... ok
+test rig::tests::setups_parse ... ok
+test tests::sender_with_sack_repeats_only_what_is_missing ... ok
+test cases::tests::server_reads_mixed_overlaps_like_linux ... ok
+test cases::tests::honest_streams_have_no_empty_record ... ok
+test cases::tests::honest_clients_wait_for_the_server has been running for over 60 seconds
+test cases::tests::honest_clients_wait_for_the_server ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 93.69s
+
+     Running unittests src/main.rs (/tmp/w/target/debug/build/sentryctl/5469a5b3c8b207cc/out/sentryctl-5469a5b3c8b207cc)
+
+running 17 tests
+test doctor::tests::a_node_that_does_not_enforce_fails ... ok
+test doctor::tests::a_tap_that_sentryd_leaves_out_fails_and_a_node_without_machines_does_not ... ok
+test doctor::tests::exit_codes_tell_broken_from_unarmed_on_purpose ... ok
+test doctor::tests::only_an_enforced_policy_is_ok ... ok
+test tests::a_row_says_whose_budget_it_is_and_who_else_spends_it ... ok
+test tests::arm_says_when_it_takes_a_limit_away ... ok
+test tests::an_event_is_one_line_whatever_the_guest_calls_itself ... ok
+test tests::egress_waits_for_this_policy_on_this_net ... ok
+test doctor::tests::taps_are_read_from_sysfs ... ok
+test text::tests::a_guests_string_cannot_steer_the_terminal ... ok
+test tests::an_answer_from_before_the_tree_is_known_is_waited_out ... ok
+test text::tests::bytes_have_a_unit ... ok
+test tests::limits_never_drop_those_of_a_policy_unsaid ... ok
+test text::tests::json_stays_the_same_value_in_ascii ... ok
+test vx::tests::under_sudo_vx_belongs_to_who_called_it ... ok
+test tests::arm_takes_names_or_a_policy_and_never_guesses_the_net ... ok
+test text::tests::a_pasted_name_stays_one_word ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cli.rs (/tmp/w/target/debug/build/sentryctl/98c850731f27fe43/out/cli-98c850731f27fe43)
+
+running 9 tests
+test arm_does_not_open_egress_without_the_exit_gate ... ok
+test a_failed_vx_is_no_proof_that_egress_is_closed ... ok
+test arm_does_not_open_what_a_breach_closed ... ok
+test disarm_says_that_egress_may_be_open ... ok
+test commands_to_paste_keep_a_name_in_quotes ... ok
+test arm_says_not_armed_only_if_nothing_was_stored ... ok
+test arm_opens_egress_only_behind_the_whole_policy ... ok
+test nothing_a_guest_or_sentryd_says_reaches_the_terminal_raw ... ok
+test doctor_exit_codes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.14s
+
+     Running unittests src/main.rs (/tmp/w/target/debug/build/sentryd/8d8262a72ae80097/out/sentryd-8d8262a72ae80097)
+
+running 199 tests
+test attrib::memory::tests::a_machine_that_floods_leaves_the_line_open_for_others ... ok
+test attrib::memory::tests::another_kernel_is_unknown_and_no_reason_to_wait ... ok
+test attrib::memory::tests::every_answer_is_shown_as_what_it_is ... ok
+test attrib::memory::tests::nothing_is_read_unless_it_is_switched_on ... ok
+test attrib::memory::tests::only_tcp_and_udp_have_a_socket_to_look_for ... ok
+test attrib::memory::tests::the_holder_is_found_at_the_end_of_a_long_table ... ok
+test attrib::memory::tests::a_machine_whose_lookups_are_long_but_in_time_waits_too ... ok
+test attrib::memory::tests::a_lookup_reads_no_more_than_its_share ... ok
+test attrib::tests::an_event_nobody_can_be_asked_about_says_why ... ok
+test attrib::tests::text_from_a_guest_is_one_short_line ... ok
+test btf::tests::members_are_found_inside_unnamed_unions_and_bit_fields ... ok
+test btf::tests::the_running_kernel_has_them ... ok
+test ctrl::tests::a_request_has_to_come_whole_soon_and_short ... ok
+test ctrl::tests::disarm_says_for_whom_the_rules_end ... ok
+test ctrl::tests::doctor_names_a_tap_that_virtax_calls_otherwise ... ok
+test ctrl::tests::doctor_names_what_only_watching_let_through ... ok
+test ctrl::tests::peercred_rbac_enforces_root_gateway_and_untrusted_uid_boundaries ... ok
+test enforce::tests::a_breach_from_before_the_start_is_enforced_once_the_machines_are_known ... ok
+test enforce::tests::a_breach_is_told_once_and_leads_to_who_pays ... ok
+test enforce::tests::a_breach_of_a_whole_tree_is_one_write ... ok
+test attrib::memory::tests::work_on_pages_that_are_read_already_ends_in_time_too ... ok
+test enforce::tests::a_full_disk_keeps_no_net_open ... ok
+test enforce::tests::a_machine_that_is_gone_leaves_nothing_behind ... ok
+test enforce::tests::a_mark_on_a_budget_that_is_not_passed_is_no_breach ... ok
+test enforce::tests::a_net_opened_by_hand_is_shut_again_until_its_budget_is_reset ... ok
+test enforce::tests::a_net_that_a_breach_left_shut_is_named_until_it_is_open ... ok
+test enforce::tests::a_net_that_sentryd_never_shut_is_no_business_of_a_reset ... ok
+test enforce::tests::a_node_that_observes_has_virtax_shut_nothing ... ok
+test enforce::tests::a_pause_waits_for_a_machine_that_runs ... ok
+test enforce::tests::a_reset_brings_back_what_an_operator_set_last ... ok
+test enforce::tests::a_reset_that_a_new_breach_overtakes_says_so ... ok
+test enforce::tests::a_reset_that_leaves_the_net_shut_says_so ... ok
+test enforce::tests::a_reset_that_was_cut_off_holds_whole_or_not_at_all ... ok
+test enforce::tests::a_reset_while_the_net_is_being_shut_ends_open ... ok
+test enforce::tests::a_second_breach_between_two_turns_shuts_the_net_again ... ok
+test enforce::tests::a_shut_that_comes_late_does_not_outlast_a_reset ... ok
+test attrib::memory::tests::a_lookup_ends_in_time_and_its_machine_has_to_wait ... ok
+test enforce::tests::a_wrong_net_name_counts_as_failed_since_the_first_try_and_asks_for_a_list ... ok
+test enforce::tests::a_shut_that_never_came_is_not_waited_for_for_ever ... ok
+test attrib::memory::tests::very_many_open_files_cost_little_memory ... ok
+test enforce::tests::an_answer_is_not_enough_until_get_shows_it ... ok
+test enforce::tests::an_egress_that_virtax_took_is_not_put_back_twice ... ok
+test enforce::tests::an_egress_that_was_replaced_by_hand_is_not_kept_for_a_reset ... ok
+test enforce::tests::an_egress_that_was_replaced_while_disarmed_is_not_kept_for_a_reset ... ok
+test enforce::tests::a_full_disk_brings_back_neither_an_old_egress_nor_an_old_reset ... ok
+test enforce::tests::an_action_ends_with_its_breach_or_its_machine ... ok
+test enforce::tests::only_budgets_that_virtax_must_hear_of_count ... ok
+test enforce::tests::an_action_that_no_budget_asks_for_any_more_is_not_done ... ok
+test enforce::tests::the_net_that_spent_its_budget_is_closed_whatever_its_name ... ok
+test enforce::tests::the_pause_between_tries_grows_to_ten_seconds ... ok
+test enforce::tests::the_egress_from_before_comes_back_after_a_reset_and_not_earlier ... ok
+test enforce::tests::virtax_down_at_the_breach_and_a_new_sentryd_end_in_nothing_all_the_same ... ok
+test enforce::tests::what_failed_is_not_tried_again_before_its_pause_is_over ... ok
+test enforce::tests::what_was_tried_least_and_asked_for_last_comes_first ... ok
+test events::tests::a_breach_is_told_whatever_else_its_machine_does ... ok
+test events::tests::a_flood_costs_its_own_machine_rows_and_the_next_row_says_how_many ... ok
+test events::tests::a_ring_that_cannot_be_read_shows_and_does_not_keep_the_other_from_being_read ... ok
+test events::tests::a_row_names_its_net_only_when_the_kernel_named_the_machine ... ok
+test events::tests::an_answer_finds_its_row_and_no_other ... ok
+test events::tests::made_up_addresses_cost_no_more_than_a_bounded_count ... ok
+test enforce::tests::machines_that_never_answer_do_not_keep_another_open ... ok
+test identity::check::a_breach_is_owed_by_every_member_and_by_a_fork_made_after_it ... ok
+test identity::check::a_breach_while_sentryd_was_down_is_owed_at_the_next_start ... ok
+test identity::check::a_default_or_a_policy_that_leaves_the_file_lowers_nobody ... ok
+test identity::check::a_default_that_comes_later_holds_for_the_forks_of_a_disarmed_template ... ok
+test identity::check::a_disarmed_head_leaves_no_member_with_rules ... ok
+test identity::check::a_failed_removal_does_not_hold_up_another ... ok
+test identity::check::a_failed_write_stops_one_machine_and_is_repeated ... ok
+test identity::check::a_fork_does_not_start_without_the_budget_of_its_root_and_resets_it_once ... ok
+test identity::check::a_fork_judged_long_after_its_head_was_removed_goes_on_with_its_count ... ok
+test identity::check::a_fork_leaves_its_tree_with_a_limit_of_its_own_and_with_nothing_else ... ok
+test identity::check::a_fork_leaves_its_tree_with_all_its_nets ... ok
+test identity::check::a_fork_made_after_the_disarm_is_nobodys ... ok
+test identity::check::a_fork_of_a_machine_armed_by_the_file_spends_its_budget ... ok
+test identity::check::a_fork_of_a_member_armed_after_the_head_was_disarmed_has_its_rules ... ok
+test identity::check::a_fork_without_the_memory_of_its_parent_is_known_by_its_disk ... ok
+test identity::check::a_gap_in_the_events_may_hide_a_stop ... ok
+test identity::check::a_grant_needs_the_right_machine_name_and_address ... ok
+test identity::check::a_head_that_an_old_list_misses_keeps_its_bytes_and_its_connections ... ok
+test identity::check::a_label_outlives_a_limit_on_another_net ... ok
+test identity::check::a_label_says_what_holds_for_a_new_net ... ok
+test identity::check::a_label_sticks_and_an_order_beats_it ... ok
+test identity::check::a_limit_on_one_net_leaves_the_other_disarmed ... ok
+test identity::check::a_limit_on_one_net_of_a_fork_leaves_the_other_its_rate ... ok
+test identity::check::a_limit_on_the_second_net_is_that_nets_own ... ok
+test identity::check::a_list_that_is_old_or_not_whole_frees_nobody ... ok
+test identity::check::a_lost_file_is_not_forgotten_after_an_empty_list ... ok
+test identity::check::a_machine_that_an_event_told_of_outlives_an_older_list ... ok
+test identity::check::a_machine_that_no_event_told_of_is_looked_at_a_second_later ... ok
+test identity::check::a_member_follows_a_policy_that_left_the_file_as_its_head_does ... ok
+test identity::check::a_member_with_rules_of_its_own_is_a_head_once_the_tree_ends ... ok
+test identity::check::a_net_that_a_disarmed_head_does_not_have_is_open ... ok
+test identity::check::a_net_that_gets_its_own_limit_begins_at_nothing ... ok
+test identity::check::a_net_that_is_only_watched_spends_nobodys_budget ... ok
+test identity::check::a_net_that_nobody_spoke_of_is_shut_on_an_armed_machine ... ok
+test identity::check::a_net_that_was_unplugged_keeps_its_head_also_with_one_limit_for_all ... ok
+test identity::check::a_net_that_was_unplugged_keeps_its_head_while_a_fork_has_it ... ok
+test identity::check::a_net_that_was_unplugged_keeps_its_rules_and_its_limit ... ok
+test identity::check::a_new_order_for_the_head_reaches_every_member ... ok
+test identity::check::a_new_policy_replaces_the_old_one_whole ... ok
+test identity::check::a_node_that_observes_refuses_no_name_of_an_armed_machine ... ok
+test identity::check::a_parent_armed_by_the_file_is_a_head_before_its_forks_are_judged ... ok
+test identity::check::a_point_of_a_removed_machine_does_not_keep_its_forks_shut ... ok
+test identity::check::a_policy_that_comes_later_makes_no_head_of_a_removed_template ... ok
+test identity::check::a_removed_head_holds_its_members_until_the_last_one_is_gone ... ok
+test identity::check::a_removed_head_is_known_by_the_disk_of_its_point ... ok
+test identity::check::a_removed_head_with_rules_on_another_net_stays_the_head ... ok
+test identity::check::a_request_names_a_net_when_there_are_several ... ok
+test identity::check::a_reset_by_the_name_of_a_fork_is_for_the_budget_it_spends ... ok
+test identity::check::a_shut_net_has_no_count ... ok
+test identity::check::a_stop_that_only_an_event_told_of_counts ... ok
+test identity::check::a_tap_has_the_name_that_upstream_gives_it ... ok
+test identity::check::a_template_is_not_half_disarmed_unnoticed ... ok
+test identity::check::after_a_lost_file_a_policy_makes_one_tree_of_a_machine_and_its_forks ... ok
+test identity::check::after_a_start_a_name_that_may_be_a_neighbours_waits_for_the_first_list ... ok
+test identity::check::an_address_of_the_cluster_closes_with_its_line_and_a_shut_machine_gets_no_grant ... ok
+test events::tests::one_machine_cannot_push_out_the_rows_of_another ... ok
+test identity::check::an_index_or_an_address_that_changes_hands_takes_nothing_along ... ok
+test identity::check::an_old_list_does_not_wipe_the_count_of_a_head_that_is_gone ... ok
+test identity::check::an_order_ends_what_was_known_of_those_who_wait ... ok
+test identity::check::an_order_for_a_new_fork_is_answered_when_its_tree_is_known ... ok
+test identity::check::an_order_with_a_limit_holds_for_nets_that_have_no_rules_yet ... ok
+test identity::check::another_limit_for_a_machine_that_sleeps_is_in_the_kernel_at_once ... ok
+test identity::check::bytes_from_before_a_limit_are_not_spent ... ok
+test identity::check::bytes_from_before_a_reset_are_not_kept_and_routed_nets_get_no_record ... ok
+test identity::check::each_finding_of_the_review_breaks_the_old_logic_and_not_the_shipped_one ... ok
+test identity::check::every_address_that_the_guest_is_told_has_its_grant ... ok
+test identity::check::grants_end_one_name_at_a_time_and_one_machine_cannot_fill_the_map ... ok
+test identity::check::machines_armed_by_the_version_before_stay_shut ... ok
+test identity::check::machines_that_are_gone_leave_no_count_in_the_kernel ... ok
+test identity::check::names_are_judged_by_the_policy_the_network_and_the_egress ... ok
+test enforce::tests::trouble_with_the_store_shows_and_ends ... ok
+test enforce::tests::of_two_budgets_the_spent_one_counts_and_its_action_keeps_its_place ... ok
+test identity::check::no_order_and_no_plug_frees_a_net_of_two ... ok
+test identity::check::an_address_that_goes_to_another_machine_brings_nothing_along ... ok
+test identity::check::no_order_of_events_and_crashes_breaks_the_shipped_logic ... ok
+test identity::check::no_order_and_no_crash_gives_a_tree_more_bytes has been running for over 60 seconds
+test identity::check::no_order_frees_a_fork_of_a_fork has been running for over 60 seconds
+test identity::check::no_order_and_no_crash_gives_a_tree_more_bytes ... ok
+test identity::check::no_order_frees_a_fork_of_a_fork ... ok
+test identity::check::nobody_is_known_before_the_first_list_with_points ... ok
+test identity::check::one_look_finds_an_answer_for_a_whole_family ... ok
+test identity::check::ports_follow_the_policy ... ok
+test identity::check::taps_that_are_only_watched_are_written_first ... ok
+test identity::check::the_count_stays_while_an_old_list_misses_the_head ... ok
+test identity::check::the_end_of_eth0_leaves_the_orders_of_eth1 ... ok
+test identity::check::the_limit_in_a_policy_is_that_nets_own ... ok
+test identity::check::no_order_of_events_frees_a_fork_of_a_machine_that_waits_for_its_answer has been running for over 60 seconds
+test identity::check::no_order_of_forks_orders_and_crashes_frees_a_member has been running for over 60 seconds
+test identity::check::no_order_of_forks_orders_and_crashes_frees_a_member ... ok
+test identity::check::the_other_net_keeps_its_own_order ... ok
+test identity::check::the_tap_of_a_removed_machine_is_nobodys ... ok
+test identity::check::what_cannot_be_saved_leaves_no_trace_in_memory ... ok
+test identity::check::whatever_a_tap_entry_promises_is_written_before_it ... ok
+test identity::check::who_was_listed_again_is_not_gone_for_good ... ok
+test identity::check::wider_bounds ... ignored, takes minutes without --release
+test identity::check::wider_bounds_for_a_fork_that_sleeps ... ignored, takes minutes without --release
+test identity::check::wider_bounds_for_a_tree ... ignored, takes minutes without --release
+test identity::check::wider_bounds_for_two_nets ... ignored, takes minutes without --release
+test identity::check::without_its_file_sentryd_trusts_nobody_and_gives_no_vid_twice ... ok
+test links::tests::cards_are_all_devices_but_upstreams_own ... ok
+test links::tests::devices_of_this_namespace_hold_the_loopback ... ok
+test links::tests::every_part_is_done_and_every_failure_said ... ok
+test maps_io::tests::a_row_sums_every_cpu_and_names_every_drop ... ok
+test maps_io::tests::a_tap_that_cannot_be_read_is_not_taken_for_gone ... ok
+test maps_io::tests::every_address_of_the_node_is_found_once ... ok
+test metrics::tests::health_fails_for_each_thing_that_is_wrong_and_names_it ... ok
+test metrics::tests::no_series_comes_twice_and_no_drop_is_counted_twice ... ok
+test metrics::tests::prometheus_output_includes_expected_metrics ... ok
+test metrics::tests::silent_connections_do_not_keep_others_out_for_long ... ok
+test netlink::tests::cut_messages_end_the_walk ... ok
+test netlink::tests::devices_are_found_among_other_messages ... ok
+test policy::tests::a_file_with_one_mistake_is_refused_whole ... ok
+test policy::tests::arm_adds_ports_and_replaces_the_budget ... ok
+test policy::tests::the_example_above_is_a_valid_file ... ok
+test sources::tests::a_node_that_never_had_a_machine_is_no_fault ... ok
+test sources::tests::layers_are_read_as_virtax_prints_them ... ok
+test sources::tests::the_workers_list_is_read_as_it_is_and_not_guessed ... ok
+test store::tests::a_damaged_file_is_not_taken_for_an_empty_one_and_a_failed_write_changes_nothing ... ok
+test store::tests::a_newer_action_outlives_the_end_of_an_older_one_and_the_first_egress_stays ... ok
+test sweep::tests::a_flow_that_is_written_to_between_the_looks_stays ... ignored, needs root and bpffs
+test sweep::tests::an_entry_goes_only_if_two_copies_are_what_the_first_look_saw ... ok
+test sweep::tests::flows_that_come_and_go_during_a_sweep_do_not_move_gone_back ... ok
+test sweep::tests::only_a_guests_flow_that_stays_holds_its_grant ... ignored, needs root and bpffs
+test sweep::tests::policies_that_are_gone_broken_or_not_saved_take_nothing_away ... ok
+test sweep::tests::sentry_goes_first_again_once_and_only_behind_the_exit_gate ... ok
+test sweep::tests::sentryd_killed_between_the_looks_has_changed_nothing ... ignored, needs root and bpffs
+test sweep::tests::what_comes_and_goes_in_the_wait_does_not_move_gone ... ignored, needs root and bpffs
+test sweep::tests::what_is_over_goes_from_both_tables_and_is_counted ... ignored, needs root and bpffs
+test sweep::tests::without_membarrier_the_sweep_waits_a_second_and_says_so_once ... ok
+test virtax_api::tests::a_list_comes_first_and_again_after_every_event ... ok
+test virtax_api::tests::a_list_that_is_old_or_fails_and_an_address_that_is_none_are_said ... ok
+test virtax_api::tests::a_machine_made_while_sentryd_subscribes_is_not_missed ... ok
+test identity::check::the_logic_by_address_fails_the_same_search ... ok
+test virtax_api::tests::every_call_shows_the_key ... ok
+test virtax_api::tests::get_shows_every_net_and_a_removed_machine_is_none_but_a_silent_one_an_error ... ok
+test virtax_api::tests::nothing_is_everything_false_and_not_an_empty_rule_list ... ok
+test virtax_api::tests::points_are_listed_before_and_after_the_machines_or_not_at_all ... ok
+test virtax_api::tests::a_machine_that_no_event_tells_of_is_found_all_the_same ... ok
+test virtax_api::tests::virtax_may_start_later_and_go_away_in_between ... ok
+test virtax_api::tests::the_machines_are_known_whatever_the_event_stream_does ... ok
+test identity::check::no_stop_and_no_sleep_frees_a_fork has been running for over 60 seconds
+test identity::check::no_order_of_events_frees_a_fork_of_a_machine_that_waits_for_its_answer ... ok
+test identity::check::no_stop_and_no_sleep_frees_a_fork ... ok
+
+test result: ok. 190 passed; 0 failed; 9 ignored; 0 measured; 0 filtered out; finished in 154.05s
+
+   Doc-tests sentry_common
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sentry_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sentry_peek
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests sentry_proto
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit 0

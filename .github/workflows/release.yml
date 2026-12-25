@@ -1,0 +1,24 @@
+# A tag v* makes a release: the programs, built here, and what installs them.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }     # build scripts of other people's crates run below
+      - run: tests/node/toolchain.sh
+      - run: src/deploy/build-all.sh
+      - name: Pack and publish
+        env: { GH_TOKEN: "${{ github.token }}", TAG: "${{ github.ref_name }}" }
+        run: |
+          d=virtax-sentry-$TAG-x86_64; mkdir "$d"; cp -r target/dist "$d/bin"; cp -r src/deploy "$d/deploy"; rm "$d"/deploy/{build-all.sh,test-install.sh,third-party.py}; cp LICENSE* NOTICE README.md LIMITS.md "$d/"; mkdir "$d/docs"; cp docs/design.md "$d/docs/"
+          python3 -I src/deploy/third-party.py src/Cargo.toml:sentryd,sentryctl,sentry-gw,sentry-proof,sentry-peek src/sentry-ebpf/Cargo.toml > "$d/THIRD-PARTY.txt"
+          echo "- The source of \`bin/sentry-ebpf\` is \`src/sentry-ebpf\` and \`src/sentry-common\` at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA" >> "$d/NOTICE"
+          cp SOURCE_COMMIT "$d/bin/" 2>/dev/null || git rev-parse HEAD > "$d/bin/SOURCE_COMMIT"; tar -czf "$d.tar.gz" "$d"; sha256sum "$d.tar.gz" > "$d.tar.gz.sha256"
+          gh release create "$TAG" "$d.tar.gz" "$d.tar.gz.sha256" --title "virtax-sentry $TAG" --notes "Built from $(git rev-parse HEAD) by this repository's release workflow."

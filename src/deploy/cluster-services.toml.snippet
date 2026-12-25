@@ -1,0 +1,14 @@
+# Add this block to your Virtax `cluster.toml`, with the address you gave install.sh as --node for `<WORKER_HOST_IP>`, and run
+# `virtax-install up cluster.toml`. install.sh has packed the image and serves it on port 5000.
+# This changes the worker's configuration: with only one worker, virtax refuses it while machines run. Stop or hibernate them first.
+
+[[cluster.host_services]]
+name = "sentry-gw"
+at = "10.64.255.253"
+image = "<WORKER_HOST_IP>:5000/virtax-sentry/sentry-gw:0.1.0"
+command = ["/bin/sentry-gw"]
+
+[cluster.host_services.config]
+upstream_dns = "1.1.1.1:53"
+ctrl_sock = "/run/virtax-sentry/ctrl.sock"
+# Which names a machine may use is not said here but in /etc/virtax-sentry/policies.toml.

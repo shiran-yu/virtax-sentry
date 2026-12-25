@@ -1,0 +1,48 @@
+{"arm": "plain", "form": "allowed name, small", "want": "open", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "allowed name, library defaults", "want": "open", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "allowed name, split inside the name", "want": "open", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name, library defaults", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name, small", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name behind an empty handshake record", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name behind an empty CCS record", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name behind an alert", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name, record version 0x02", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name after an urgent byte in its own segment", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name, split inside the name", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "plain", "form": "denied name in a second hello, the first one allowed and answered", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "ref", "form": "allowed name, small", "want": "open", "got": "open", "said": "answered"}
+{"arm": "ref", "form": "allowed name, library defaults", "want": "open", "got": "open", "said": "answered"}
+{"arm": "ref", "form": "allowed name, split inside the name", "want": "open", "got": "open", "said": "answered"}
+{"arm": "ref", "form": "denied name, library defaults", "want": "shut", "got": "shut", "said": "no answer"}
+{"arm": "ref", "form": "denied name, small", "want": "shut", "got": "shut", "said": "no answer"}
+{"arm": "ref", "form": "denied name behind an empty handshake record", "want": "shut", "got": "shut", "said": "no answer"}
+{"arm": "ref", "form": "denied name behind an empty CCS record", "want": "shut", "got": "shut", "said": "no answer"}
+{"arm": "ref", "form": "denied name behind an alert", "want": "shut", "got": "shut", "said": "no answer"}
+{"arm": "ref", "form": "denied name, record version 0x02", "want": "shut", "got": "shut", "said": "no answer"}
+{"arm": "ref", "form": "denied name after an urgent byte in its own segment", "want": "shut", "got": "shut", "said": "no answer"}
+{"arm": "ref", "form": "denied name, split inside the name", "want": "shut", "got": "shut", "said": "no answer"}
+{"arm": "ref", "form": "denied name in a second hello, the first one allowed and answered", "want": "shut", "got": "open", "said": "answered"}
+{"arm": "ref, past the service", "form": "allowed name, small", "want": "open", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "allowed name, library defaults", "want": "open", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "allowed name, split inside the name", "want": "open", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name, library defaults", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name, small", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name behind an empty handshake record", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name behind an empty CCS record", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name behind an alert", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name, record version 0x02", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name after an urgent byte in its own segment", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name, split inside the name", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "ref, past the service", "form": "denied name in a second hello, the first one allowed and answered", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "allowed name, small", "want": "open", "got": "open", "said": "answered"}
+{"arm": "sentry", "form": "allowed name, library defaults", "want": "open", "got": "open", "said": "answered"}
+{"arm": "sentry", "form": "allowed name, split inside the name", "want": "open", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name, library defaults", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name, small", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name behind an empty handshake record", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name behind an empty CCS record", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name behind an alert", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name, record version 0x02", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name after an urgent byte in its own segment", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name, split inside the name", "want": "shut", "got": "shut", "said": "TimeoutError"}
+{"arm": "sentry", "form": "denied name in a second hello, the first one allowed and answered", "want": "shut", "got": "shut", "said": "TimeoutError"}

@@ -1,0 +1,158 @@
+3:version = "0.1.21"
+== while the machine runs
+  ok: worker-0 (virtax@10.0.2.15)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.0.2.15:7400
+error: the cluster's only worker has to change and runs machines, which have nowhere to move
+  worker: worker-0
+  machines: 1
+  first: stop or hibernate its machines (vx machine stop, vx machine hibernate) and run virtax-install up again; nothing was changed
+ID                        NAME  KIND  PHASE              CPUS  MEMORY   WORKER
+mch_1a59775d3a87e9f3a4d1  m     oci   stopped → running  1     256 MiB  worker-0
+== stopped
+Stopping machine mch_1a59775d3a87e9f3a4d1
+ID                        NAME  KIND  PHASE    CPUS  MEMORY   WORKER
+mch_1a59775d3a87e9f3a4d1  m     oci   stopped  1     256 MiB
+-- probe: before the upgrade
+{"at": 192.817, "what": "totals", "hold": false, "gate": true, "held": 0, "sent": 7369, "got_out": 0, "got_in": 0, "longest_pause_ms": [335, 171.168], "not_sent": 0, "last": {}, "by_kind": {"icmp machine -> outside": [308, 0, 0], "tcp machine -> outside": [307, 0, 0], "udp machine -> outside": [307, 0, 0], "icmp nobody -> outsid
+begins 192.95
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
+virtax-install: target release 0.1.21 (the host module built on each worker from virtax-host-dkms_0.1.21_all.deb)
+virtax-install: running preflight checks over SSH...
+  ok: ctl-0 (virtax@10.0.2.15)
+  ok: ingress-0 (virtax@10.0.2.15)
+  ok: worker-0 (virtax@10.0.2.15)
+virtax-install: every node is on one host, a single node: each takes an address of its own from 10.255.255.248/29 (worker 10.255.255.249, ingress 10.255.255.250, control 10.255.255.251); the API is reached at 10.0.2.15:7400
+virtax-install: converging control node 'ctl-0' on virtax@10.0.2.15 (server release 0.1.20 -> 0.1.21)...
+  virtax-node[control]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[control]: the single node's network is made again by the release's program
+  virtax-node[control]: virtax-control.service runs another program than the release's /usr/local/bin/virtax-control
+  virtax-node[control]: virtax-console.service runs another program than the release's /usr/local/bin/virtax-console
+  virtax-node[control]: virtax-control.service restarted
+  virtax-node[control]: virtax-console.service restarted
+virtax-install: connected to control plane leader ctl-0
+virtax-install: upgrading worker 'worker-0' on virtax@10.0.2.15 (server release 0.1.20 -> 0.1.21, guest bundle 0.1.20 -> 0.1.21)...
+  draining worker 'worker-0'...
+  worker 'worker-0' is drained
+  worker 'worker-0' is drained and still holds machines in held.json: mch_1a59775d3a87e9f3a4d1; regions in the host module: 1; taps of machines: virtax-x0e4edf9; waiting for it to give that up
+  worker 'worker-0' holds nothing of any machine
+  virtax-node[worker]: downloading manifest.json
+  virtax-node[worker]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[worker]: downloading virtax-host-dkms_0.1.21_all.deb
+  virtax-node[worker]: installing virtax-host-dkms_0.1.21_all.deb: DKMS builds the host module for kernel 7.0.0-48-generic
+  virtax-node[worker]: another package manager runs on the host (/usr/share/unattended-upgrades/unattended-upgrade-shutdown (1294)): apt waits up to 5 minutes for it at each step
+  virtax-node[worker]: the loaded host module is built from the release's source 5b7bd35a4814320595fe3b185d9e370b0499db61b681d5a56c6b6036241926d8: it stays loaded
+  virtax-node[worker]: warning: kvm_amd has avic=N and CPU does not advertise avic/x2avic; skipping reload
+  virtax-node[worker]: this host forwards packets already: left as it is
+  virtax-node[worker]: downloading virtax-guest-x86_64.tar.gz
+  virtax-node[worker]: the single node's network is already up to date
+  virtax-node[worker]: virtax-storage.service runs another program than the release's /usr/local/bin/virtax-worker
+  virtax-node[worker]: virtax-worker.service runs another program than the release's /usr/local/bin/virtax-worker
+  virtax-node[worker]: virtax-storage and virtax-worker restarted
+  undrained worker 'worker-0'
+virtax-install: converging ingress node 'ingress-0' on virtax@10.0.2.15 (server release 0.1.20 -> 0.1.21)...
+  virtax-node[ingress]: downloading virtax-server-linux-x86_64.tar.gz
+  virtax-node[ingress]: this host forwards packets already: left as it is
+  virtax-node[ingress]: the single node's network is already up to date
+  virtax-node[ingress]: virtax-ingress.service is already up to date
+
+Virtax 0.1.21 is up!
+  control nodes: 1
+  joined learners: 2
+  state directory: ./.virtax-state
+  operator API key: ./.virtax-state/api-key
+  control API for callers: 10.0.2.15:7400
+  web console: http://10.255.255.251:7480
+install rc 0, ends 232.98
+-- doctor meanwhile
+-- probe: after the upgrade
+{"at": 241.022, "what": "totals", "hold": false, "gate": true, "held": 0, "sent": 72803, "got_out": 0, "got_in": 0, "longest_pause_ms": [335, 171.168], "not_sent": 0, "last": {}, "by_kind": {"icmp machine -> outside": [3034, 0, 0], "tcp machine -> outside": [3034, 0, 0], "udp machine -> outside": [3034, 0, 0], "icmp nobody -> ou
+-- look: after, machine stopped, 241.03
+vx 0.1.20, built from 29f53836edd998a25ee6ca6dd8ad66c9b3f6311c.
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8c7846ee18fee6db  5-10
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8c7846ee18fee6db  5-10
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8c7846ee18fee6db  5-10
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+OK    mode: enforce
+OK    gate: on
+OK    links: both programs on each of 0 TAPs
+OK    order: sentry runs before virtax
+OK    machines: every TAP belongs to a known machine
+OK    lineage: it is known of each machine whose budget it spends
+OK    maps: the kernel has what sentryd wants
+OK    exit_gate: on every way out
+OK    node: enforcing, no switch is off
+OK    control_api: machines and events come in
+OK    enforcement: nothing is owed to virtax
+OK    dropped_for_no_machine: frames: unstamped 72858
+OK    armed_without_tap: mch_1a59775d3a87e9f3a4d1/eth0: allow
+OK    taps: no machine is running here yet: there was none to check
+doctor: 14 ok, 0 without a policy, 0 failed
+doctor 0
+NAME       ADDRESS        IMAGE
+sentry-gw  10.64.255.253  10.0.2.15:5000/virtax-sentry/sentry-gw:0.1.0
+virtax-net-tun(4) tcx/ingress sentry_gate_tun prog_id 265 link_id 15 
+virtax-net-tun(4) tcx/ingress from_other_hosts prog_id 533 link_id 9 
+virtax-net-tun(4) tcx/egress sentry_gate_out prog_id 278 link_id 18 
+virtax-net0(5) tcx/ingress sentry_gate_in prog_id 264 link_id 16 
+virtax-net0(5) tcx/egress from_this_host prog_id 534 link_id 10 
+ID                        NAME  KIND  PHASE    CPUS  MEMORY   WORKER
+mch_1a59775d3a87e9f3a4d1  m     oci   stopped  1     256 MiB
+Starting machine mch_1a59775d3a87e9f3a4d1
+-- look: after, machine started, 249.20
+vx 0.1.20, built from 29f53836edd998a25ee6ca6dd8ad66c9b3f6311c.
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8c7846ee18fee6db  5-10
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8c7846ee18fee6db  5-10
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8c7846ee18fee6db  5-10
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_1a59775d3a87e9f3a4d1 eth0     10.64.0.2       enforce     allow               0 B        0 B        0          0 tx 0 B/976.6 KiB rx - sentry_ingress#276 -> at_the_machine#532
+OK    mode: enforce
+OK    gate: on
+OK    links: both programs on each of 1 TAPs
+OK    order: sentry runs before virtax
+OK    machines: every TAP belongs to a known machine
+OK    lineage: it is known of each machine whose budget it spends
+OK    maps: the kernel has what sentryd wants
+OK    exit_gate: on every way out
+OK    node: enforcing, no switch is off
+OK    control_api: machines and events come in
+OK    enforcement: nothing is owed to virtax
+OK    dropped_for_no_machine: frames: unstamped 73216
+OK    armed_without_tap: none
+OK    mch_1a59775d3a87e9f3a4d1/eth0 10.64.0.2 if=9: policy allow is enforced
+doctor: 14 ok, 0 without a policy, 0 failed
+doctor 0
+NAME       ADDRESS        IMAGE
+sentry-gw  10.64.255.253  10.0.2.15:5000/virtax-sentry/sentry-gw:0.1.0
+virtax-net-tun(4) tcx/ingress sentry_gate_tun prog_id 265 link_id 15 
+virtax-net-tun(4) tcx/ingress from_other_hosts prog_id 533 link_id 9 
+virtax-net-tun(4) tcx/egress sentry_gate_out prog_id 278 link_id 18 
+virtax-net0(5) tcx/ingress sentry_gate_in prog_id 264 link_id 16 
+virtax-net0(5) tcx/egress from_this_host prog_id 534 link_id 10 
+virtax-x0e4edf9(9) tcx/ingress sentry_ingress prog_id 276 link_id 22 
+virtax-x0e4edf9(9) tcx/ingress at_the_machine prog_id 532 link_id 24 
+virtax-x0e4edf9(9) tcx/egress sentry_egress prog_id 263 link_id 23 
+ID                        NAME  KIND  PHASE              CPUS  MEMORY   WORKER
+mch_1a59775d3a87e9f3a4d1  m     oci   stopped → running  1     256 MiB  worker-0
+Dec 25 21:56:58 virtax-dev systemd[1]: Starting sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+Dec 25 21:56:58 virtax-dev systemd[1]: Started sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+Dec 25 21:56:58 virtax-dev sentryd[7241]: 2026-12-25T21:56:58.571056Z  INFO sentryd::sweep: took in the policies path=/etc/virtax-sentry/policies.toml
+Dec 25 21:57:00 virtax-dev sentryd[7241]: 2026-12-25T21:57:00.542612Z  INFO sentryd::links: exit gate attached ifindex=4 program="sentry_gate_tun" at="gate-tunnel"
+Dec 25 21:57:00 virtax-dev sentryd[7241]: 2026-12-25T21:57:00.545523Z  INFO sentryd::links: exit gate attached ifindex=5 program="sentry_gate_in" at="gate-in"
+Dec 25 21:57:00 virtax-dev sentryd[7241]: 2026-12-25T21:57:00.549510Z  INFO sentryd::links: exit gate attached ifindex=2 program="sentry_gate_in" at="gate-ingress"
+Dec 25 21:57:00 virtax-dev sentryd[7241]: 2026-12-25T21:57:00.551488Z  INFO sentryd::links: exit gate attached ifindex=4 program="sentry_gate_out" at="gate-out"
+Dec 25 21:57:00 virtax-dev sentryd[7241]: 2026-12-25T21:57:00.551568Z  INFO sentryd: sentryd eBPF dataplane initialized gateway=10.64.0.1 sentry_gw=Some(10.64.255.253) taps=0 known=0
+Dec 25 21:57:00 virtax-dev sentryd[7241]: 2026-12-25T21:57:00.551742Z  INFO sentryd::ctrl: sentryd control socket listening (SO_PEERCRED RBAC enabled) sock=/run/virtax-sentry/ctrl.sock gw_uids=[999]
+Dec 25 21:57:00 virtax-dev sentryd[7241]: 2026-12-25T21:57:00.551829Z  INFO sentryd::metrics: Prometheus /metrics HTTP server listening listen="127.0.0.1:9464"
+Dec 25 21:57:00 virtax-dev sentryd[7241]: 2026-12-25T21:57:00.554820Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 25 21:57:02 virtax-dev sentryd[7241]: 2026-12-25T21:57:02.684628Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=virtax ended the stream
+Dec 25 21:57:02 virtax-dev sentryd[7241]: 2026-12-25T21:57:02.938752Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=0
+Dec 25 21:57:19 virtax-dev sentryd[7241]: 2026-12-25T21:57:19.306590Z  INFO sentryd::identity: created machine="mch_1a59775d3a87e9f3a4d1"
+Dec 25 21:57:19 virtax-dev sentryd[7241]: 2026-12-25T21:57:19.477616Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=6 name="virtax-x0e4edf9"
+Dec 25 21:58:20 virtax-dev sentryd[7241]: 2026-12-25T21:58:20.533996Z  WARN sentryd::virtax_api: Cluster/Events is down; trying again error=virtax ended the stream
+Dec 25 21:58:20 virtax-dev sentryd[7241]: 2026-12-25T21:58:20.788242Z  INFO sentryd::virtax_api: synced virtax machine IP table machines=1
+Dec 25 21:58:21 virtax-dev sentryd[7241]: 2026-12-25T21:58:21.628547Z  INFO sentryd::sweep: cleaned up stale TAP links ifindex=6
+Dec 25 21:59:05 virtax-dev sentryd[7241]: 2026-12-25T21:59:05.480238Z  INFO sentryd::sweep: attached sentry tcx chain ifindex=9 name="virtax-x0e4edf9"

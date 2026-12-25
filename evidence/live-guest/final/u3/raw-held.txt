@@ -1,0 +1,21 @@
+good   answered  good, whole
+good   answered  good, cut in the middle
+good   silent    good, second half first
+good   answered  good, five bytes one by one
+good   answered  good, two records
+denied silent    denied, whole
+denied silent    denied, first byte alone
+denied silent    denied, cut in the name
+denied silent    denied, second half first
+denied silent    denied, two records cut in the name
+denied answered  denied tail, then the good hello over it
+denied silent    good start, denied tail
+denied silent    good that dies on the way (TTL), then denied
+denied silent    good with a wrong checksum, then denied
+denied silent    denied behind one old byte
+denied silent    denied behind an urgent byte
+denied silent    denied in IP fragments of 64 B
+denied silent    denied behind an empty handshake record
+denied silent    denied behind an empty CCS record
+denied silent    denied behind an alert
+denied silent    denied, record version 0x02

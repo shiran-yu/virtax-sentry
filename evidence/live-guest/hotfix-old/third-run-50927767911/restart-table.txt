@@ -1,0 +1,17 @@
+window                                        secs    free udp    free tcp    free SYN    held udp    held tcp    held SYN
+free only                                      3.0        1138         142         142           0           0           0
+both, sentryd untouched                        4.0        1521         190         190           0           0           0
+armed again after, 1 restart                   2.3         866         108         108         818         103         103
+policy applied again                           1.0         386          48          48           0           0           0
+armed again after, 2 SIGKILL                   4.3        1606         201         201         802         100         100
+policy applied again                           1.0         386          48          48           0           0           0
+armed again after, 3 restart                   2.3         866         109         109         819         102         102
+policy applied again                           1.0         387          48          48           0           0           0
+armed again after, 4 SIGKILL                   4.4        1646         206         206         814         102         102
+policy applied again                           1.0         388          48          48           0           0           0
+left alone, 5 restart                          2.3         870         109         109         823         103         103
+left alone, 6 SIGKILL                          4.4        1652         207         207        1653         207         207
+left alone, 7 restart                          2.3         869         108         108         870         109         109
+left alone, 8 SIGKILL                          4.4        1653         207         207        1651         206         206
+left alone, 9 restart                          2.3         869         108         108         868         108         108
+left alone, 10 SIGKILL                         4.4        1654         207         207        1656         207         207

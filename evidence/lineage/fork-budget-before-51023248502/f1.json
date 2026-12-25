@@ -1,0 +1,59 @@
+{
+  "id": "mch_7a4c247e113c501def8f",
+  "inside": {
+    "args": [
+      "infinity"
+    ],
+    "command": [
+      "/bin/sleep"
+    ],
+    "env": {
+      "LANG": "C.UTF-8",
+      "PATH": "/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "PYTHON_SHA256": "700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+      "PYTHON_VERSION": "3.14.11"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": [
+      {
+        "service": "sentry-guest"
+      }
+    ],
+    "workdir": "/"
+  },
+  "labels": {},
+  "made": "2026-12-22T09:36:58.727310440Z",
+  "name": "f1",
+  "needs": {
+    "architecture": "x86-64"
+  },
+  "on": "worker-0",
+  "phase": "running",
+  "shape": {
+    "cpus": 1,
+    "devices": [
+      {
+        "disk": "dsk_5921c20522953179585f",
+        "kind": "block",
+        "name": "boot"
+      },
+      {
+        "address": "10.64.0.4",
+        "egress": true,
+        "kind": "net",
+        "name": "eth0",
+        "names": [],
+        "network": "net_de2ca51c4cf26b7fce8b"
+      }
+    ],
+    "kind": "oci",
+    "memory": 536870912,
+    "most": {
+      "cpus": 1,
+      "memory": 536870912
+    }
+  },
+  "tags": [],
+  "wanted": "running"
+}

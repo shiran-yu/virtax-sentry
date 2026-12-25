@@ -1,0 +1,26 @@
+unasked free-early 8080 -> 198.51.100.2: tcp connected
+unasked free-early 8080 -> 198.51.100.3: tcp connected
+unasked held-early 8080 -> 198.51.100.2: tcp TimeoutError timed out
+unasked held-early 8080 -> 198.51.100.3: tcp TimeoutError timed out
+outside -> the ingress node's own port 80: 404 (404 is its answer)
+free to itself: hello from free
+held to itself: hello from held
+outside -> free 10.1.0.185:31958 try 1: hello from free
+outside -> free 10.1.0.185:31958 try 2: hello from free
+outside -> free 10.1.0.185:31958 try 3: hello from free
+outside -> held 10.1.0.185:30144 try 1: curl: (28) Connection timed out after 4002 milliseconds
+outside -> held 10.1.0.185:30144 try 2: curl: (28) Connection timed out after 4001 milliseconds
+outside -> held 10.1.0.185:30144 try 3: curl: (28) Connection timed out after 4002 milliseconds
+capped -> free try 1 (neither armed): hello from free
+capped -> free try 2 (neither armed): hello from free
+capped -> free try 3 (neither armed): hello from free
+free -> held try 1: wget: download timed out
+free -> held try 2: wget: download timed out
+free -> held try 3: wget: download timed out
+held -> free try 1: wget: download timed out
+held -> free try 2: wget: download timed out
+held -> free try 3: wget: download timed out
+unasked free-late 8080 -> 198.51.100.2: tcp connected
+unasked free-late 8080 -> 198.51.100.3: tcp connected
+unasked held-late 8080 -> 198.51.100.2: tcp TimeoutError timed out
+unasked held-late 8080 -> 198.51.100.3: tcp TimeoutError timed out

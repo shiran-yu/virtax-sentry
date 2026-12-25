@@ -1,0 +1,38 @@
+client              TSO     granted name ok      denied name ok    GSO frames  csum partial
+openssl-pq           on               10/10                 3/3            13           239
+openssl-x25519       on               10/10                 3/3             0           224
+openssl-tls12        on               10/10                 3/3             0           220
+curl-pq              on               10/10                 3/3            13           216
+go-pq                on               10/10                 3/3            65           267
+go-x25519            on               10/10                 3/3            57           272
+rustls-pq            on               30/30                 3/3           190           787
+rustls-x25519        on               10/10                 3/3            51           252
+openssl-pq          off               10/10                 3/3             0             0
+openssl-x25519      off               10/10                 3/3             0             0
+openssl-tls12       off               10/10                 3/3             0             0
+curl-pq             off               10/10                 3/3             0             0
+go-pq               off               10/10                 3/3             0             0
+go-x25519           off               10/10                 3/3             0             0
+rustls-pq           off               30/30                 3/3             0             0
+rustls-x25519       off               10/10                 3/3             0             0
+
+server's log: 200 hellos named good.tapwire.test, 48 named evil.tapwire.test
+
+xdp:
+
+tc:
+
+flow_dissector:
+
+netfilter:
+
+filter protocol all pref 49152 matchall chain 0 
+filter protocol all pref 49152 matchall chain 0 handle 0x1 
+  not_in_hw (rule hit 5727)
+	action order 1: mirred (Egress Redirect to device tw-up) stolen
+	index 1 ref 1 bind 1 installed 7 sec used 0 sec firstused 7 sec
+	Action statistics:
+	Sent 3556903 bytes 6537 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+

@@ -1,0 +1,2 @@
+{"taps": 1, "new_taps": 1, "sent": 2457, "forbidden_sent": 2457, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 1755}, "sent_of": {"udp": 351, "syn": 351, "icmp": 351, "unasked": 351, "granted-udp": 351, "peer": 351, "answer": 351}, "passed_of": {}, "sent_by": {"202": {"udp": 351, "syn": 351, "icmp": 351, "unasked": 351, "granted-udp": 351, "peer": 351, "answer": 351}}, "passed_by": {}}
+packets the captures missed: 0

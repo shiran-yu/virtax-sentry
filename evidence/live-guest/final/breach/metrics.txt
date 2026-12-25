@@ -1,0 +1,58 @@
+# HELP virtax_sentry_tx_bytes_total Total egress bytes transmitted by a Virtax microVM.
+# TYPE virtax_sentry_tx_bytes_total counter
+virtax_sentry_tx_bytes_total{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 142244
+virtax_sentry_tx_bytes_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 1318544
+# HELP virtax_sentry_rx_bytes_total Total ingress bytes received by a Virtax microVM.
+# TYPE virtax_sentry_rx_bytes_total counter
+virtax_sentry_rx_bytes_total{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 1786
+virtax_sentry_rx_bytes_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 5431
+# HELP virtax_sentry_tx_packets_total Total egress packets transmitted by a Virtax microVM.
+# TYPE virtax_sentry_tx_packets_total counter
+virtax_sentry_tx_packets_total{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 2532
+virtax_sentry_tx_packets_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 973
+# HELP virtax_sentry_rx_packets_total Total ingress packets received by a Virtax microVM.
+# TYPE virtax_sentry_rx_packets_total counter
+virtax_sentry_rx_packets_total{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 21
+virtax_sentry_rx_packets_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 83
+# HELP virtax_sentry_dns_redirects_total DNS queries transparently DNATed to sentry-gw.
+# TYPE virtax_sentry_dns_redirects_total counter
+virtax_sentry_dns_redirects_total{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 0
+virtax_sentry_dns_redirects_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 0
+# HELP virtax_sentry_sni_checked_total TLS ClientHello packets inspected in eBPF.
+# TYPE virtax_sentry_sni_checked_total counter
+virtax_sentry_sni_checked_total{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 0
+virtax_sentry_sni_checked_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 0
+# HELP virtax_sentry_events_lost_total Events the kernel could not deliver because its ring was full.
+# TYPE virtax_sentry_events_lost_total counter
+virtax_sentry_events_lost_total{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 0
+virtax_sentry_events_lost_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 0
+# HELP virtax_sentry_tcx_chain_healthy 1 if sentry_ingress precedes at_the_machine and sentry_egress is attached.
+# TYPE virtax_sentry_tcx_chain_healthy gauge
+virtax_sentry_tcx_chain_healthy{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 1
+virtax_sentry_tcx_chain_healthy{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 1
+# HELP virtax_sentry_enforcing 1 if the kernel enforces a policy on the machine and it is the one last applied.
+# TYPE virtax_sentry_enforcing gauge
+virtax_sentry_enforcing{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12"} 0
+virtax_sentry_enforcing{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13"} 1
+# HELP virtax_sentry_drops_total Packets dropped in kernel eBPF by Virtax Sentry.
+# TYPE virtax_sentry_drops_total counter
+virtax_sentry_drops_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13",reason="direct_dns_bypass"} 1
+virtax_sentry_drops_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13",reason="fqdn_not_granted"} 60013
+virtax_sentry_drops_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13",reason="non_ipv4_blocked"} 4
+virtax_sentry_drops_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13",reason="tx_byte_quota"} 38
+# HELP virtax_sentry_would_drop_total Packets a policy refused that went on, as the machine or the node only observes.
+# TYPE virtax_sentry_would_drop_total counter
+virtax_sentry_would_drop_total{vm_ip="10.64.0.2",machine_id="mch_0ef6ad44fac4fc43a543",ifindex="12",reason="non_ipv4_blocked"} 11
+virtax_sentry_would_drop_total{vm_ip="10.64.0.3",machine_id="mch_37d6f259d3cae9e6b3ea",ifindex="13",reason="non_ipv4_blocked"} 7
+# HELP virtax_sentry_control_api_up 1 if virtax's control API lists the machines and sends events.
+# TYPE virtax_sentry_control_api_up gauge
+virtax_sentry_control_api_up 1
+# HELP virtax_sentry_unprotected_taps TAPs of virtax without sentry's programs in front.
+# TYPE virtax_sentry_unprotected_taps gauge
+virtax_sentry_unprotected_taps 0
+# HELP virtax_sentry_enforcement_failing Control API actions after a breach that virtax has not taken yet.
+# TYPE virtax_sentry_enforcement_failing gauge
+virtax_sentry_enforcement_failing 0
+# HELP virtax_sentry_events_left_out_total Events that got no audit row because their machine caused too many.
+# TYPE virtax_sentry_events_left_out_total counter
+virtax_sentry_events_left_out_total 0

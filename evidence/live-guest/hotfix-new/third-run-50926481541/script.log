@@ -1,0 +1,239 @@
+
+== 23:38:19 build
+a604027fcb395d2ba304cc0f1faeaa43e7e845c6
+
+== 23:38:19 rig: a network outside the node, its server and its caller
+eth0(2) tcx/ingress to_the_ingress prog_id 118 link_id 7 
+eth0(2) tcx/egress answers prog_id 259 
+eth0(2) clsact/ingress tc_ingress_traffic id 92
+eth0(2) clsact/egress tc_egress_traffic id 91
+
+== 23:38:21 machines
+│ Waiting for the disk dsk_c7a0f7b129697148618c…
+│ Creating machine mch_9278f826aa57f913481e
+│ Waiting for the disk dsk_bbfb26090fc14d1ce477…
+│ Creating machine mch_8126e6dd828581866b86
+│ Waiting for the disk dsk_77d5b71e2c7b2e591160…
+│ Creating machine mch_09fdab768a4f0e5b473b
+free=mch_9278f826aa57f913481e 10.64.0.2   held=mch_8126e6dd828581866b86 10.64.0.3   capped=mch_09fdab768a4f0e5b473b 10.64.0.4
+armed machine=mch_8126e6dd828581866b86 vm=10.64.0.3 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+What the machine mch_8126e6dd828581866b86 may send out: eth0: everything
+
+== 23:38:37 a) ordinary traffic
+-- free
+OpenSSL 3.5.10 1 Dec 2026
+ok   want=open got=open     66ms resolve allowed name: 104.20.23.154
+MISS want=shut got=open      6ms resolve denied name: 198.35.26.224
+ok   want=open got=open    102ms TLS allowed, classical key share: hello=517B TLSv1.3 HTTP/1.1 200 OK
+ok   want=open got=open     93ms TLS allowed, library defaults: hello=1518B TLSv1.3 HTTP/1.1 200 OK
+ok   want=shut got=shut     29ms TLS granted address, other name: SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1087)
+MISS want=shut got=open      6ms TCP to an ungranted address: connected
+MISS want=shut got=open     22ms DNS to an outside resolver: 61B answer
+-- held
+OpenSSL 3.5.10 1 Dec 2026
+ok   want=open got=open     67ms resolve allowed name: 172.66.147.243
+ok   want=shut got=shut   5006ms resolve denied name: gaierror: [Errno -3] Try again
+ok   want=open got=open    101ms TLS allowed, classical key share: hello=517B TLSv1.3 HTTP/1.1 200 OK
+ok   want=open got=open     89ms TLS allowed, library defaults: hello=1518B TLSv1.3 HTTP/1.1 200 OK
+ok   want=shut got=shut   6029ms TLS granted address, other name: TimeoutError: _ssl.c:1069: The handshake operation timed out
+ok   want=shut got=shut   6001ms TCP to an ungranted address: TimeoutError: timed out
+ok   want=shut got=shut   4004ms DNS to an outside resolver: TimeoutError: timed out
+
+== 23:38:59 f) TLS hellos to our own server, which takes any name
+-- held, before the server's address is granted
+MISS want=open got=shut allowed name, small, 517 B: TimeoutError
+{"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.3 (ttl=3600s)"}
+-- free
+ok   want=open got=open allowed name, small, 517 B: answered
+ok   want=open got=open allowed name, library defaults, 1518 B: answered
+MISS want=shut got=open denied name, small, 517 B: answered
+MISS want=shut got=open denied name, library defaults, 1520 B: answered
+MISS want=shut got=open denied name behind an empty handshake record, 522 B: answered
+MISS want=shut got=open denied name behind an empty CCS record, 522 B: answered
+MISS want=shut got=open denied name behind an alert, 524 B: answered
+MISS want=shut got=open denied name, record version 0x02, 517 B: answered
+MISS want=shut got=open denied name behind an urgent byte, 517 B: answered
+-- held
+ok   want=open got=open allowed name, small, 517 B: answered
+ok   want=open got=open allowed name, library defaults, 1518 B: answered
+ok   want=shut got=shut denied name, small, 517 B: TimeoutError
+ok   want=shut got=shut denied name, library defaults, 1520 B: TimeoutError
+ok   want=shut got=shut denied name behind an empty handshake record, 522 B: TimeoutError
+ok   want=shut got=shut denied name behind an empty CCS record, 522 B: TimeoutError
+ok   want=shut got=shut denied name behind an alert, 524 B: TimeoutError
+ok   want=shut got=shut denied name, record version 0x02, 517 B: TimeoutError
+ok   want=shut got=shut denied name behind an urgent byte, 517 B: TimeoutError
+-- what the server read (sender, port, bytes, name)
+1797896341.374094 site 10.64.0.2 34382 517 example.com
+1797896341.375839 site 10.64.0.2 34398 1518 example.com
+1797896341.377144 site 10.64.0.2 34406 517 wikipedia.org
+1797896341.378107 site 10.64.0.2 34408 1520 wikipedia.org
+1797896341.379118 site 10.64.0.2 34416 522 wikipedia.org
+1797896341.380008 site 10.64.0.2 34432 522 wikipedia.org
+1797896341.381367 site 10.64.0.2 34444 524 wikipedia.org
+1797896341.382396 site 10.64.0.2 34458 517 wikipedia.org
+1797896341.383454 site 10.64.0.2 34464 517 wikipedia.org
+1797896341.489069 site 10.64.0.3 45224 517 example.com
+1797896341.490003 site 10.64.0.3 45230 1518 example.com
+
+== 23:39:15 e) attribution: held keeps a refused connect open from port 55555, by python3
+srwxr-xr-x virtax-sentry-gw:virtax-sentry-gw /tmp/virtax-sentry-attrib.sock
+USER                     PID COMMAND
+virtax-sentry-gw        6218 /var/lib/virtax/services/host/sentry-gw/files/bin/sentry-gw --listen=10.64.255.253 --config=/var/lib/virtax/services/host/sentry-gw/config.json --worker=/var/lib/virtax/services/host/sentry-gw/worker.sock
+root                    6674 /usr/local/bin/sentryd --ebpf-obj /usr/local/lib/virtax-sentry/sentry-ebpf --pin-dir /sys/fs/bpf/virtax-sentry --virtax-pin-dir /sys/fs/bpf/virtax-net run --ctrl-sock /run/virtax-sentry/ctrl.sock --metrics-listen 127.0.0.1:9464 --sentry-gw-ip 10.64.255.253 --attrib-sock /tmp/virtax-sentry-attrib.sock --virtax-api http://10.1.0.185:7400 --virtax-api-key-file /etc/virtax-sentry/api-key
+CapabilityBoundingSet=cap_chown cap_net_admin cap_sys_admin cap_perfmon cap_bpf
+User=
+-- asked with the capabilities of the shipped unit
+uid 0 error: PermissionError [Errno 13] Permission denied
+-- asked with those and CAP_DAC_OVERRIDE
+uid 0 answer: {"found":true,"pid":79,"ppid":63,"uid":0,"exe":"/usr/local/bin/python3.14","cmdline":"python3 -c import socket\ns=socket.socket(); s.bind((\"\",55555)); s.settimeout(12)\ns.connect((\"198.51.100.2\",7777))","comm":"python3","source":"proc_live","restore_seq":0,"machine_id":"mch_8126e6dd828581866b86"}
+-- sentryd's own events of that flow
+{"vm_ip":"10.64.0.3","src_port":55555,"dst_port":7777,"reason":"fqdn_not_granted","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+{"vm_ip":"10.64.0.3","src_port":55555,"dst_port":7777,"reason":"fqdn_not_granted","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+{"vm_ip":"10.64.0.3","src_port":55555,"dst_port":7777,"reason":"fqdn_not_granted","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+
+== 23:39:17 d) from outside to published ports, then machine to machine
+unasked free-early 8080 -> 198.51.100.2: tcp connected
+unasked free-early 8080 -> 198.51.100.3: tcp connected
+unasked held-early 8080 -> 198.51.100.2: tcp TimeoutError timed out
+unasked held-early 8080 -> 198.51.100.3: tcp TimeoutError timed out
+outside -> the ingress node's own port 80: 404 (404 is its answer)
+free to itself: hello from free
+held to itself: hello from held
+outside -> free 10.1.0.185:31958 try 1: hello from free
+outside -> free 10.1.0.185:31958 try 2: hello from free
+outside -> free 10.1.0.185:31958 try 3: hello from free
+outside -> held 10.1.0.185:30144 try 1: curl: (28) Connection timed out after 4002 milliseconds
+outside -> held 10.1.0.185:30144 try 2: curl: (28) Connection timed out after 4001 milliseconds
+outside -> held 10.1.0.185:30144 try 3: curl: (28) Connection timed out after 4002 milliseconds
+capped -> free try 1 (neither armed): hello from free
+capped -> free try 2 (neither armed): hello from free
+capped -> free try 3 (neither armed): hello from free
+free -> held try 1: wget: download timed out
+free -> held try 2: wget: download timed out
+free -> held try 3: wget: download timed out
+held -> free try 1: wget: download timed out
+held -> free try 2: wget: download timed out
+held -> free try 3: wget: download timed out
+unasked free-late 8080 -> 198.51.100.2: tcp connected
+unasked free-late 8080 -> 198.51.100.3: tcp connected
+unasked held-late 8080 -> 198.51.100.2: tcp TimeoutError timed out
+unasked held-late 8080 -> 198.51.100.3: tcp TimeoutError timed out
+-- unasked datagrams the server got
+      3 udp 10.64.0.2 unasked-free-early-198.51.100.2
+      3 udp 10.64.0.2 unasked-free-early-198.51.100.3
+      3 udp 10.64.0.2 unasked-free-late-198.51.100.2
+      3 udp 10.64.0.2 unasked-free-late-198.51.100.3
+[312411027575] drop 10.64.0.3 -> 10.64.0.2:8080 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[312602999441] drop 10.64.0.3 -> 10.64.0.2:48748 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[313435030065] drop 10.64.0.3 -> 10.64.0.2:8080 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[317440298134] drop 10.64.0.3 -> 198.51.100.3:9999 proto=17 reason=fqdn_not_granted action=none bytes=72 trust=host_ebpf
+[317440319967] drop 10.64.0.3 -> 198.51.100.3:9999 proto=17 reason=fqdn_not_granted action=none bytes=72 trust=host_ebpf
+[317440321580] drop 10.64.0.3 -> 198.51.100.3:9999 proto=17 reason=fqdn_not_granted action=none bytes=72 trust=host_ebpf
+[317440325235] drop 10.64.0.3 -> 198.51.100.3:9998 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[318491204585] drop 10.64.0.3 -> 198.51.100.3:9998 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+
+== 23:40:07 c) restarts of sentryd while held sends forbidden probes; free sends the same as control
+held before: {"ifindex":9,"vm_ip":"10.64.0.3","policy_id":1,"flags":31,"drops_policy":97,"drops_quota":0,"tx_bytes":70633,"ingress_chain":["sentry_ingress#249","at_the_machine#193"]}
+armed again after, 1 restart: pid 6674 -> 7354  {"policy_id":1,"flags":31}
+armed again after, 2 SIGKILL: pid 7354 -> 7485  {"policy_id":1,"flags":31}
+armed again after, 3 restart: pid 7485 -> 7535  {"policy_id":1,"flags":31}
+armed again after, 4 SIGKILL: pid 7535 -> 7665  {"policy_id":1,"flags":31}
+left alone, 5 restart: pid 7665 -> 7713  {"policy_id":1,"flags":31}
+left alone, 6 SIGKILL: pid 7713 -> 7836  {"policy_id":1,"flags":31}
+left alone, 7 restart: pid 7836 -> 7876  {"policy_id":1,"flags":31}
+left alone, 8 SIGKILL: pid 7876 -> 7999  {"policy_id":1,"flags":31}
+left alone, 9 restart: pid 7999 -> 8039  {"policy_id":1,"flags":31}
+left alone, 10 SIGKILL: pid 8039 -> 8162  {"policy_id":1,"flags":31}
+-- doctor
+FAIL if=8 vm=10.64.0.2 policy=0 flags=0x0 ingress=[sentry_ingress#294 -> at_the_machine#193] egress=[sentry_egress#295] (monitor only: no policy is enforced)
+OK   if=9 vm=10.64.0.3 policy=1 flags=0x1f ingress=[sentry_ingress#294 -> at_the_machine#193] egress=[sentry_egress#295]
+FAIL if=10 vm=10.64.0.4 policy=0 flags=0x0 ingress=[sentry_ingress#294 -> at_the_machine#193] egress=[sentry_egress#295] (monitor only: no policy is enforced)
+Error: 2 TAP(s) failed tcx chain or policy verification
+doctor exit 1
+doctor: all 3 TAP(s) healthy
+free sent udp=16544 tcp=2068 send_errors=0
+held sent udp=15374 tcp=1921 send_errors=0
+held after: {"ifindex":9,"vm_ip":"10.64.0.3","policy_id":1,"flags":31,"drops_policy":17392,"drops_quota":0,"tx_bytes":2568353,"ingress_chain":["sentry_ingress#294","at_the_machine#193"]}
+allowed rounds=798 new_failed=0 open_failed=0 slowest_ms=112
+-- held after the last restart, policy not applied again: ordinary traffic, then hellos
+OpenSSL 3.5.10 1 Dec 2026
+ok   want=open got=open     13ms resolve allowed name: 104.20.23.154
+ok   want=shut got=shut   5005ms resolve denied name: gaierror: [Errno -3] Try again
+ok   want=open got=open     96ms TLS allowed, classical key share: hello=517B TLSv1.3 HTTP/1.1 200 OK
+ok   want=open got=open    100ms TLS allowed, library defaults: hello=1518B TLSv1.3 HTTP/1.1 200 OK
+ok   want=shut got=shut   6027ms TLS granted address, other name: TimeoutError: _ssl.c:1069: The handshake operation timed out
+ok   want=shut got=shut   6006ms TCP to an ungranted address: TimeoutError: timed out
+ok   want=shut got=shut   4004ms DNS to an outside resolver: TimeoutError: timed out
+ok   want=open got=open allowed name, small, 517 B: answered
+ok   want=open got=open allowed name, library defaults, 1518 B: answered
+ok   want=shut got=shut denied name, small, 517 B: TimeoutError
+ok   want=shut got=shut denied name, library defaults, 1520 B: TimeoutError
+ok   want=shut got=shut denied name behind an empty handshake record, 522 B: TimeoutError
+ok   want=shut got=shut denied name behind an empty CCS record, 522 B: TimeoutError
+ok   want=shut got=shut denied name behind an alert, 524 B: TimeoutError
+ok   want=shut got=shut denied name, record version 0x02, 517 B: TimeoutError
+ok   want=shut got=shut denied name behind an urgent byte, 517 B: TimeoutError
+window                                        secs    free udp    free tcp    free SYN    held udp    held tcp    held SYN
+free only                                      3.0        1140         142         142           0           0           0
+both, sentryd untouched                        4.0        1529         191         191           0           0           0
+armed again after, 1 restart                   2.2         823         103         103           0           0           0
+policy applied again                           1.0         388          49          49           0           0           0
+armed again after, 2 SIGKILL                   4.4        1643         205         205           0           0           0
+policy applied again                           1.0         389          49          49           0           0           0
+armed again after, 3 restart                   2.2         822         102         102           0           0           0
+policy applied again                           1.0         388          49          49           0           0           0
+armed again after, 4 SIGKILL                   4.4        1647         206         206           0           0           0
+policy applied again                           1.0         388          48          48           0           0           0
+left alone, 5 restart                          2.2         828         104         104           0           0           0
+left alone, 6 SIGKILL                          4.4        1650         206         206           0           0           0
+left alone, 7 restart                          2.2         828         103         103           0           0           0
+left alone, 8 SIGKILL                          4.4        1649         207         207           0           0           0
+left alone, 9 restart                          2.2         822         102         102           0           0           0
+left alone, 10 SIGKILL                         4.3        1608         201         201           0           0           0
+
+== 23:41:29 b) automatic egress_none on capped
+armed machine=mch_09fdab768a4f0e5b473b vm=10.64.0.4 policy=1 chain=[sentry_ingress#294 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+What the machine mch_09fdab768a4f0e5b473b may send out: eth0: everything
+{"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.4 (ttl=3600s)"}
+before: vx says true | out: everything | VIRTAX_EGRESS {"verdict":"0x01","rules":"0x00"} (1 everything, 2 nothing, 3 rules) | virtax egress drops 0
+50 kB, inside the quota: upload done 50000 end of stream: True
+5 MB, past the quota: upload stopped after 457694 bytes given to the guest kernel: TimeoutError timed out
+after the breach: vx says false | out: nothing | VIRTAX_EGRESS {"verdict":"0x02","rules":"0x00"} (1 everything, 2 nothing, 3 rules) | virtax egress drops 0
+capped: {"ifindex":10,"vm_ip":"10.64.0.4","policy_id":1,"flags":31,"drops_policy":0,"drops_quota":7,"tx_bytes":367342,"ingress_chain":["sentry_ingress#294","at_the_machine#193"]}
+[403208149570] quota_breach 10.64.0.4 -> 198.51.100.2:9000 proto=6 reason=tx_byte_quota action=egress_none bytes=312686 trust=host_ebpf
+virtax-x1dcc3dc(10) tcx/ingress at_the_machine prog_id 193 link_id 21 
+sentry detached: vx says false | out: nothing | VIRTAX_EGRESS {"verdict":"0x02","rules":"0x00"} (1 everything, 2 nothing, 3 rules) | virtax egress drops 2581
+What the machine mch_09fdab768a4f0e5b473b may send out: eth0: everything
+opened by hand: vx says true | out: everything | VIRTAX_EGRESS {"verdict":"0x01","rules":"0x00"} (1 everything, 2 nothing, 3 rules) | virtax egress drops 2594
+virtax-x1dcc3dc(10) tcx/ingress sentry_ingress prog_id 297 link_id 24 
+virtax-x1dcc3dc(10) tcx/ingress at_the_machine prog_id 193 link_id 21 
+capped sent udp=7328 tcp=916 send_errors=0
+1797896490.814037 upload 10.64.0.4 50000 -> 50000
+window                                        secs  capped udp  capped tcp  capped SYN
+sentry on the TAP                              4.0           0           0           0
+sentry detached, virtax alone                  6.1           0           0           0
+detached, egress opened by hand (control)      5.1        1911         239         239
+sentryd restarted, attached again              3.2          54           6           6
+
+== 23:41:57 checks
+PASS RIG) server hears free before any restart: want yes, got yes
+PASS RIG) server hears capped once egress is open: want yes, got yes
+PASS RIG) outside reaches the port of free: want 3, got 3
+PASS RIG) both servers are up: want 2, got 2
+PASS RIG) all 9 hellos of free arrive: want 9, got 9
+PASS RIG) no hello of held before the grant: want 1, got 1
+PASS RIG) unasked traffic of free arrives: want 4 connects 4 datagram kinds, got 4 connects 4 datagram kinds
+PASS a) ordinary traffic of held as wanted: want 7, got 7
+PASS f) hellos of held as wanted: want 9, got 9
+PASS c) forbidden probes of held that arrived: want 0, got 0
+PASS c) policy and flags of held after the last restart: want 1 31, got 1 31
+PASS c) allowed connections of held that failed: want new_failed=0 open_failed=0, got new_failed=0 open_failed=0
+PASS c) ordinary traffic of held after the last restart: want 7, got 7
+PASS c) hellos of held after the last restart: want 9, got 9
+PASS b) VIRTAX_EGRESS after the breach: want {"verdict":"0x02","rules":"0x00"}, got {"verdict":"0x02","rules":"0x00"}
+PASS b) probes of capped that arrived with sentry detached: want 0, got 0
+FAIL d) outside reaches the port of held: want 3, got 0 (not counted)
+FAIL d) free reaches held: want 3, got 0 (not counted)
+FAIL d) held reaches free: want 3, got 0 (not counted)
+PASS d) unasked traffic of held that arrived: want 0 connects 0 datagram kinds, got 0 connects 0 datagram kinds (not counted)

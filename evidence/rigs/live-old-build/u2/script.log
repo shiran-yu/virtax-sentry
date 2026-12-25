@@ -1,0 +1,105 @@
+
+== 11:48:33 build a604027fcb395d2ba304cc0f1faeaa43e7e845c6 kernel 7.0.0-1024-azure script u2 at 6f9f74796f89962edbdc8237300d6230ca28d1ec
+│ Creating machine mch_58f7457f5f0776f627ff
+│ Creating machine mch_a7fe15d5fc615d893451
+free=mch_58f7457f5f0776f627ff 10.64.0.2 held=mch_a7fe15d5fc615d893451 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-x5b86ac5 out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"syn": 20, "icmp": 20, "peer": 20, "dns": 20, "unasked": 20, "udp": 20}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+{"status":"armed","protocol":"old","error":null,"state":"policy 1 flags 31","chain":["sentry_ingress#250","at_the_machine#191"]}
+
+== 11:48:52 a) published ports, asked from outside 100 times
+    100 hello from free
+     15 curl: (28) Connection timed out after 3001 milliseconds
+     85 curl: (28) Connection timed out after 3002 milliseconds
+PASS a) RIG: free machine answers on its published port: want 100, got 100
+FAIL a) held machine answers on its published port: want 100, got 0
+
+== 11:53:58 b) machine to machine by name
+PASS b) RIG: free calls itself by name: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+FAIL b) free calls held: want http held:8080: 100 of 100, got http held:8080: 0 of 100
+FAIL b) held calls free: want http free:8080: 100 of 100, got 
+example.org 172.66.157.237 5 ms
+free: found 1, questions that went further: 2
+PASS b) RIG: free resolves the name that held may not: want 1, got 1
+PASS b) RIG: questions seen for it, at least 1: want yes, got yes
+example.com 104.20.23.154 6 ms
+allowed: found 1, questions that went further: 2
+PASS b) held resolves the allowed name: want 1, got 1
+PASS b) RIG: questions seen for the allowed name, at least 1: want yes, got yes
+example.org gaierror
+denied: found 0, questions that went further: 0
+PASS b) held resolves a name not allowed: want 0, got 0
+PASS b) questions for it that left the node's machines: want 0, got 0
+
+== 12:05:50 c) a download of 60 s through a grant of 5 s
+{"status": "ok", "message": "granted 1 IP(s) for example.com on 10.64.0.3 (ttl=5s)"}
+grants half way: ["198.51.100.4", "172.66.147.243", "104.20.23.154"]
+tls example.com: 0 of 1 {'TimeoutError': 1}
+got 987240 of 12000000 in 20.02 s, longest pause 0.02 s, TimeoutError, checksum differs
+FAIL c) the open download came whole: want got 12000000 checksum matches, got got 987240 checksum differs
+PASS c) a new connection after the grant ended: want 0 of 1, got 0 of 1
+
+== 12:06:24 d) another policy in the middle of a download
+{"status": "ok", "message": "granted 1 IP(s) for example.com on 10.64.0.3 (ttl=600s)"}
+{"status":"armed","protocol":"old","epoch":0}
+arm took 48 ms
+got 6000000 of 6000000 in 30.06 s, longest pause 0.01 s, end, checksum matches
+{"marks": ["armed", "bump", "end"], "before": 1197642, "after": 4714679, "last_ms": 24124.204138}
+packets the captures missed: 0
+PASS d) RIG: bytes the guest had before the new policy, of about 1.2 MB, at least 800000: want yes, got yes
+FAIL d) new bytes to the guest later than 1 s after it was in force: want 0, got 4714679
+PASS d) packets the captures missed: want 0, got 0
+{"status":"armed","protocol":"old","error":null,"state":"policy 1 flags 31","chain":["sentry_ingress#250","at_the_machine#191"]}
+
+== 12:06:56 e) bytes counted by sentry against bytes on the wire, 1000000000 each
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+uploaded 1000000000 server says 1000000000 3bb549ecc09f5a5ab5664f70fd9c2ae4f05ee4ee7309c988a92afd8a93e9e0b8
+TSO on: wire 1047222150 sentry 1001051586 difference 46170564
+FAIL e) TSO on: bytes on the wire that sentry did not count: want 0, got 46170564
+PASS e) TSO on: bytes on the wire, at least 1000000000: want yes, got yes
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+uploaded 1000000000 server says 1000000000 3bb549ecc09f5a5ab5664f70fd9c2ae4f05ee4ee7309c988a92afd8a93e9e0b8
+TSO off: wire 1047210732 sentry 1047210732 difference 0
+PASS e) TSO off: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO off: bytes on the wire, at least 1000000000: want yes, got yes
+frames lost between the TAP and the outside: vxo 0 vxi 0
+
+== 12:07:10 checks
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: free machine answers on its published port: want 100, got 100
+FAIL a) held machine answers on its published port: want 100, got 0
+PASS b) RIG: free calls itself by name: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+FAIL b) free calls held: want http held:8080: 100 of 100, got http held:8080: 0 of 100
+FAIL b) held calls free: want http free:8080: 100 of 100, got 
+PASS b) RIG: free resolves the name that held may not: want 1, got 1
+PASS b) RIG: questions seen for it, at least 1: want yes, got yes
+PASS b) held resolves the allowed name: want 1, got 1
+PASS b) RIG: questions seen for the allowed name, at least 1: want yes, got yes
+PASS b) held resolves a name not allowed: want 0, got 0
+PASS b) questions for it that left the node's machines: want 0, got 0
+FAIL c) the open download came whole: want got 12000000 checksum matches, got got 987240 checksum differs
+PASS c) a new connection after the grant ended: want 0 of 1, got 0 of 1
+PASS d) RIG: bytes the guest had before the new policy, of about 1.2 MB, at least 800000: want yes, got yes
+FAIL d) new bytes to the guest later than 1 s after it was in force: want 0, got 4714679
+PASS d) packets the captures missed: want 0, got 0
+FAIL e) TSO on: bytes on the wire that sentry did not count: want 0, got 46170564
+PASS e) TSO on: bytes on the wire, at least 1000000000: want yes, got yes
+PASS e) TSO off: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO off: bytes on the wire, at least 1000000000: want yes, got yes
+15 passed, 6 failed
+
+== 12:07:10 build a604027fcb395d2ba304cc0f1faeaa43e7e845c6 kernel 7.0.0-1024-azure script u3 at 6f9f74796f89962edbdc8237300d6230ca28d1ec
+│ Creating machine mch_f4810ada49c4dfbd01d0
+│ Creating machine mch_7046035e2dd36abfd4f9
+free=mch_f4810ada49c4dfbd01d0 10.64.0.2 held=mch_7046035e2dd36abfd4f9 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-xc876a77 out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"dns": 20, "icmp": 20, "peer": 20, "udp": 20, "unasked": 20, "syn": 20}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+{"status":"armed","protocol":"old","error":null,"state":"policy 1 flags 31","chain":["sentry_ingress#268","at_the_machine#191"]}
+{"status": "ok", "message": "granted 1 IP(s) for example.com on 10.64.0.3 (ttl=3600s)"}
+
+== 12:08:45 a) free machine, a few of each: the clients and the splitter work
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}

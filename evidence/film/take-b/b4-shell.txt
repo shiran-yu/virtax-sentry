@@ -1,0 +1,8 @@
+$ vx machine create ${disk[late]} --point $point --name late --net eth0=$net \
+>   --egress eth0=all >/dev/null
+$
+
+
+
+
+

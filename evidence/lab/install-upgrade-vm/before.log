@@ -1,0 +1,148 @@
+7.0.0-48-generic
+== in the box: PID 1 is systemd, starting
+virtax-sentry/sentry-gw:0.1.0@sha256:90a0c1e8115c542513cfcdc172144b01e33fc1750e65f8229a896f5147a3c5c8
+== install
+ok   refuses without root
+ok   refuses without binaries, changing nothing
+FAIL refuses an address that is not on this host
+     virtax-sentry/sentry-gw:0.1.0@sha256:05e58017bbecfcf686ea1b3da492957d3decef4ce1bb07d863fceb3df5a1816b
+     gateway 0.0.0.0  sentry-gw 10.64.255.253  mode enforce  gate on
+     MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS BUDGET               TCX_INGRESS
+     -                        -        10.64.0.2       unresolved  -                   0 B        0 B        0 -                    sentry_ingress#731
+     installed. Next: the block of /rep-node/deploy/cluster-services.toml.snippet in cluster.toml, then sentryctl doctor
+FAIL not for that reason
+FAIL nothing changed
+     > /usr/local/bin/sentry-peek
+     > /usr/local/bin/sentryctl
+     > /usr/local/bin/sentryd
+     1664a1716,1727
+     > /usr/local/lib/virtax-sentry
+     > /usr/local/lib/virtax-sentry/images
+     > /usr/local/lib/virtax-sentry/images/blobs
+     > /usr/local/lib/virtax-sentry/images/blobs/sha256:83a2556883928fda9cc007ff3f5a8c3c94c668566320f0c0870d60ccce8776d9
+     > /usr/local/lib/virtax-sentry/images/blobs/sha256:d051dbd297bd339260b4f32f26f9a548a8e01bff7a2d38cdd98839eab55229ab
+     > /usr/local/lib/virtax-sentry/images/manifests
+     > /usr/local/lib/virtax-sentry/images/manifests/virtax-sentry
+     > /usr/local/lib/virtax-sentry/images/manifests/virtax-sentry/sentry-gw
+     > /usr/local/lib/virtax-sentry/images/manifests/virtax-sentry/sentry-gw/0.1.0
+     > /usr/local/lib/virtax-sentry/images/manifests/virtax-sentry/sentry-gw/sha256:05e58017bbecfcf686ea1b3da492957d3decef4ce1bb07d863fceb3df5a1816b
+     > /usr/local/lib/virtax-sentry/oci-push.py
+     > /usr/local/lib/virtax-sentry/sentry-ebpf
+     5116a5180
+     > /var/lib/virtax-sentry
+     5130a5195
+     > /var/lib/virtax-sentry/state.json
+ok   is cut off before a unit runs
+FAIL sentryd does not run yet
+FAIL does not say installed while the port is taken
+     virtax-sentry/sentry-gw:0.1.0@sha256:05e58017bbecfcf686ea1b3da492957d3decef4ce1bb07d863fceb3df5a1816b
+     gateway 0.0.0.0  sentry-gw 10.64.255.253  mode enforce  gate on
+     MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS BUDGET               TCX_INGRESS
+     -                        -        10.64.0.2       unresolved  -                   0 B        0 B        0 -                    sentry_ingress#731
+     installed. Next: the block of /rep-node/deploy/cluster-services.toml.snippet in cluster.toml, then sentryctl doctor
+FAIL not for that reason
+FAIL not for that reason
+virtax-sentry OCI registry serving http://127.0.0.1:5000/v2/
+ok   nor with somebody else's image on it
+FAIL not for that reason
+ok   installs after all that
+ok   no restart was needed
+ok   the TAP has sentry's program
+CapBnd:	0000000000200001
+NoNewPrivs:	1
+Seccomp:	2
+Max open files            65536                65536                files     
+→ Overall exposure level for sentryd.service: 2.6 OK 🙂
+ok   ctrl.sock is for root and sentry-gw
+ok   the key is for root
+ok   nothing was denied
+ok   the registry serves the image
+ok   the registry is not root
+== upgrade and kill
+virtax-sentry OCI registry serving http://127.0.0.1:5000/v2/
+FAIL an upgrade fails with somebody else on the port
+     virtax-sentry/sentry-gw:0.1.0@sha256:8efc395a0f885fcdd56335d824a1a10752520c425ee3467a0466ef9847e582cc
+     gateway 0.0.0.0  sentry-gw 10.64.255.253  mode enforce  gate on
+     MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS BUDGET               TCX_INGRESS
+     -                        -        10.64.0.2       unresolved  -                   0 B        0 B        0 -                    sentry_ingress#731
+     installed. Next: the block of /rep-node/deploy/cluster-services.toml.snippet in cluster.toml, then sentryctl doctor
+ok   the old gateway runs on
+FAIL an upgrade is cut off with the old image gone
+     virtax-sentry/sentry-gw:0.1.0@sha256:8efc395a0f885fcdd56335d824a1a10752520c425ee3467a0466ef9847e582cc
+     gateway 0.0.0.0  sentry-gw 10.64.255.253  mode enforce  gate on
+     MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS BUDGET               TCX_INGRESS
+     -                        -        10.64.0.2       unresolved  -                   0 B        0 B        0 -                    sentry_ingress#731
+     installed. Next: the block of /rep-node/deploy/cluster-services.toml.snippet in cluster.toml, then sentryctl doctor
+ok   sentryd runs on
+ok   the old gateway too
+ok   installs again
+FAIL the old gateway has ended
+     901
+ok   another user's program of that name has not
+ok   the new image is served
+ok   keeps the policy file
+ok   the programs stay on the TAP
+ok   sentryd is back
+ok   waits for virtax's maps
+ok   starts once they are there
+tries in 5 s after 14 s of failing: 4
+ok   the pause between tries stays near 1 s
+ok   sentryd is back again
+== vx under sudo
+ok   sudo sentryctl arm
+ok   vx ran as the caller, from their home
+sentryctl: mch_1/lan is armed, but it is not known whether its egress in virtax is open now: vx machine egress failed: nothing proves who is calling. See it with: vx machine get -- mch_1. Sign in with vx login, or run it yourself, without sudo: vx machine egress --all -- mch_1 lan
+ok   without a session it says what to do
+== uninstall
+ok   refuses while it cannot know what is armed
+ok   refuses with an armed machine beside a watched one
+ok   refuses with an armed machine that lost a program
+ok   refuses with an armed machine that is not known now
+ok   refuses with an unknown machine, which is dropped now
+ok   refuses with an old sentryd's rows
+ok   refuses with an armed machine that is hibernated
+ok   that changed nothing, and without sentryd the TAP stays guarded
+ok   sentryd runs
+ok   uninstalls beside a running sentryd and a routed network, without --force
+ok   no program of sentry is left
+ok   nothing is on the TAP
+FAIL no user is left
+     uid=999(virtax-sentry-gw) gid=986(virtax-sentry-gw) groups=986(virtax-sentry-gw)
+ok   no file is left
+== uninstall --force
+ok   installs once more
+ok   uninstalls armed machines with --force
+ok   no program of sentry is left
+ok   nothing is on the TAP
+FAIL no user is left
+     uid=999(virtax-sentry-gw) gid=986(virtax-sentry-gw) groups=986(virtax-sentry-gw)
+ok   no file is left
+ok   a second time is no error
+SOME FAILED
+test-install ends with 1
+== boot unit under systemd systemd 259 (259.9-0ubuntu0.1)
+/usr/sbin/nft
+before: unit inactive success, tables 0, questions to the host answered 3 of 3
+started: unit active success, tables 1, questions to the host answered 3 of 3
+table taken away, 0.7 s later: unit active success, tables 0, questions to the host answered 3 of 3
+stopped: unit inactive success, tables 0, questions to the host answered 3 of 3
+gate stands: unit inactive success, tables 0, questions to the host answered 3 of 3
+loop killed: unit failed signal, tables 1, questions to the host answered 3 of 3
+Stopping virtax-sentry-boot.service - virtax-sentry: machines reach nothing outside until the exit gate stands...
+virtax-sentry-boot.service: Deactivated successfully.
+Stopped virtax-sentry-boot.service - virtax-sentry: machines reach nothing outside until the exit gate stands.
+Starting virtax-sentry-boot.service - virtax-sentry: machines reach nothing outside until the exit gate stands...
+Started virtax-sentry-boot.service - virtax-sentry: machines reach nothing outside until the exit gate stands.
+virtax-sentry-boot.service: Deactivated successfully.
+Starting virtax-sentry-boot.service - virtax-sentry: machines reach nothing outside until the exit gate stands...
+Started virtax-sentry-boot.service - virtax-sentry: machines reach nothing outside until the exit gate stands.
+virtax-sentry-boot.service: Sent signal SIGKILL to main process 2583 (sh) on client request.
+virtax-sentry-boot.service: Killed unit cgroup '/system.slice/virtax-sentry-boot.service' with SIGKILL on client request.
+virtax-sentry-boot.service: Main process exited, code=killed, status=9/KILL
+virtax-sentry-boot.service: Failed with result 'signal'.
+before the host goes down: unit active success, tables 1, questions to the host answered 3 of 3
+boot-vm ends with 0
+Failed to set wall message, ignoring: Unit dbus-org.freedesktop.login1.service failed to load properly, please adjust/correct and reload service manager: File exists
+Call to PowerOff failed: Unit dbus-org.freedesktop.login1.service failed to load properly, please adjust/correct and reload service manager: File exists
+host goes down, after the boot unit has ended: tables 1
+box ends with 0

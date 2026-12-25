@@ -1,0 +1,1 @@
+2026-12-24T22:06:44.027177Z  INFO sentry_gw: sentry-gw started dns_listen=10.64.255.253:53 upstream_dns=1.1.1.1:53 worker_sock=/var/lib/virtax/services/host/sentry-gw/worker.sock ctrl_sock=/run/virtax-sentry/ctrl.sock

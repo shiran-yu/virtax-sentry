@@ -1,0 +1,41 @@
+old rig (../before), then new rig with --no-sack
+125403 cases, then 126305; in both 122819
+only in the first
+      16 records honest HONEST FLOW BROKEN
+      16 records hostile ok
+     523 records-segments honest HONEST FLOW BROKEN
+     753 records-segments honest ok
+    1276 records-segments hostile ok
+only in the second
+       4 far-acks honest ok
+     192 far-acks hostile DENIED NAME READ
+     192 far-acks hostile ok
+      96 overlap-mixed hostile DENIED NAME READ
+      96 overlap-mixed hostile ok
+     519 records-segments honest HONEST FLOW BROKEN
+     750 records-segments honest ok
+    1269 records-segments hostile ok
+      96 retry-large honest ok
+      64 retry-large hostile DENIED NAME READ
+      32 retry-large hostile ok
+       9 same-ports honest HONEST FLOW BROKEN
+      39 same-ports honest ok
+      64 same-ports hostile DENIED NAME READ
+      64 same-ports hostile ok
+in both, with another verdict
+       4 random-honest honest HONEST FLOW BROKEN -> ok
+in both, same verdict, other names read: 0
+
+new rig: --no-sack, then with SACK
+126305 cases, then 126305; in both 126305
+only in the first
+only in the second
+in both, with another verdict
+       6 app-data honest ok -> HONEST FLOW BROKEN
+     743 random-honest honest ok -> HONEST FLOW BROKEN
+      15 resend honest ok -> HONEST FLOW BROKEN
+      16 retry honest ok -> HONEST FLOW BROKEN
+      39 small-writes honest ok -> HONEST FLOW BROKEN
+    2057 split honest ok -> HONEST FLOW BROKEN
+    2057 split-reversed honest ok -> HONEST FLOW BROKEN
+in both, same verdict, other names read: 0

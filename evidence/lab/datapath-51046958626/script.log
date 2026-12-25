@@ -1,0 +1,129 @@
+== new
+63 atomic operations, 0 without the old value: []
+ok    unknown_tap_drops_both_ways
+ok    unresolved_drops_both_ways
+ok    parents_address_is_dropped_before_everything
+ok    arp_and_dhcp_pass_from_any_address_and_cost_nothing
+ok    malformed_frames_drop
+ok    observing_counts_and_passes
+ok    observing_goes_on_with_the_rest_after_a_refusal
+ok    a_frame_longer_than_the_mtu_is_dropped
+ok    what_leaves_is_stamped_and_nothing_else
+ok    questions_go_to_sentry_gw_and_answers_come_from_the_gateway
+ok    other_resolvers_and_service_ports_are_shut
+ok    a_guest_may_ask_sentry_gw_itself
+ok    the_last_question_says_whose_the_answer_is
+ok    a_tripped_budget_stops_dns_and_answers_of_published_ports
+ok    answers_to_a_published_port_pass_and_nothing_else_from_it
+ok    a_ping_from_outside_is_answered_but_none_goes_out
+ok    machines_of_the_same_network_and_services
+ok    expiry_stops_new_flows_only
+ok    tcp_without_a_syn_opens_nothing
+ok    udp_needs_a_grant_and_a_listed_port
+ok    a_new_epoch_asks_again_and_expiry_does_not_count
+ok    neither_side_takes_over_a_live_flow
+ok    a_syn_from_both_sides_at_once_leaves_the_flow_the_guests
+ok    a_flow_is_counted_once_and_capped
+ok    without_a_policy_no_flow_takes_room
+ok    closed_connections_do_not_shut_a_published_port
+ok    a_flood_at_a_published_port_replaces_only_its_own
+ok    connections_that_live_are_never_replaced
+ok    the_fuller_the_table_the_less_for_each
+ok    a_flow_that_cannot_be_counted_is_refused
+ok    a_flow_without_an_answer_has_to_open_again
+ok    only_a_granted_name_opens_the_flow
+ok    a_port_taken_out_of_the_policy_ends_its_connections
+ok    gso_frames_cost_what_leaves_the_card
+ok    four_cpus_never_pass_more_than_the_budget
+ok    forks_spend_the_budget_of_their_root
+ok    a_limit_without_its_count_lets_nothing_out
+ok    a_limit_set_below_what_is_spent_is_a_breach
+ok    a_breach_the_ring_had_no_room_for_is_reported_later
+ok    a_breach_of_the_receive_budget_ends_sending
+ok    received_bytes_have_their_own_limit
+ok    the_rate_holds_for_frames_larger_than_the_burst
+ok    a_flood_of_drops_makes_few_events
+time  open flow, 1,400 B out: 332 ns, test run without a guest
+time  open flow, 1,400 B in: 296 ns, test run without a guest
+time  refused SYN: 369 ns, test run without a guest
+0 failed on 7.0.0-1024-azure
+== old, 63f99bd
+   Compiling sentry-ebpf v0.1.0 (/checkout/ci/u2-old/src/sentry-ebpf)
+    Finished `release` profile [optimized + debuginfo] target(s) in 22.27s
+ok    unknown_tap_drops_both_ways
+ok    unresolved_drops_both_ways
+ok    parents_address_is_dropped_before_everything
+FAIL  arp_and_dhcp_pass_from_any_address_and_cost_nothing, line 359: AssertionError a neighbour's are no DHCP: got 0, want 43
+ok    malformed_frames_drop
+ok    observing_counts_and_passes
+FAIL  observing_goes_on_with_the_rest_after_a_refusal, line 398: AssertionError all that went out: got (0, 0), want (3000, 3000)
+FAIL  a_frame_longer_than_the_mtu_is_dropped, line 411: AssertionError 1515 B in segments of 0: got -1, want 2
+ok    what_leaves_is_stamped_and_nothing_else
+ok    questions_go_to_sentry_gw_and_answers_come_from_the_gateway
+ok    other_resolvers_and_service_ports_are_shut
+ok    a_guest_may_ask_sentry_gw_itself
+FAIL  the_last_question_says_whose_the_answer_is, line 485: AssertionError the older question 0 s ago: got ('10.64.255.253', '10.64.0.7'), want ('10.64.0.1', '10.64.0.7')
+ok    a_tripped_budget_stops_dns_and_answers_of_published_ports
+ok    answers_to_a_published_port_pass_and_nothing_else_from_it
+ok    a_ping_from_outside_is_answered_but_none_goes_out
+FAIL  machines_of_the_same_network_and_services, line 537: AssertionError nor the other way: got (0, -1), want (2, 2)
+ok    expiry_stops_new_flows_only
+ok    tcp_without_a_syn_opens_nothing
+ok    udp_needs_a_grant_and_a_listed_port
+ok    a_new_epoch_asks_again_and_expiry_does_not_count
+FAIL  neither_side_takes_over_a_live_flow, line 599: AssertionError no end with a SYN: got (1, 1), want (0, 0)
+FAIL  a_syn_from_both_sides_at_once_leaves_the_flow_the_guests, line 639: AssertionError flows that became the peer's: got 3, want 0
+FAIL  a_flow_is_counted_once_and_capped, line 650: AssertionError : got 2, want -1
+FAIL  without_a_policy_no_flow_takes_room, line 666: AssertionError : got (3, (1, 0, 0, 0, 1), (2, 0, 0, 0, 1)), want (0, None, None)
+FAIL  closed_connections_do_not_shut_a_published_port, line 673: AssertionError connection 3073: got (2, 2), want (0, -1)
+FAIL  a_flood_at_a_published_port_replaces_only_its_own, line 684: AssertionError SYN 1387: got 2, want 0
+ok    connections_that_live_are_never_replaced
+FAIL  the_fuller_the_table_the_less_for_each, line 55: TypeError object of type 'NoneType' has no len()
+FAIL  a_flow_that_cannot_be_counted_is_refused, line 729: AssertionError : got (-1, 0, {}), want (2, 2, {27: 2})
+ok    a_flow_without_an_answer_has_to_open_again
+ok    only_a_granted_name_opens_the_flow
+FAIL  a_port_taken_out_of_the_policy_ends_its_connections, line 780: AssertionError no hello was read: got -1, want 2
+ok    gso_frames_cost_what_leaves_the_card
+ok    four_cpus_never_pass_more_than_the_budget
+ok    forks_spend_the_budget_of_their_root
+ok    a_limit_without_its_count_lets_nothing_out
+FAIL  a_limit_set_below_what_is_spent_is_a_breach, line 839: AssertionError : got ([], (3000, 0, 0, 0)), want ([(2, 1, 3000)], (3000, 0, 1, 0))
+FAIL  a_breach_the_ring_had_no_room_for_is_reported_later, line 851: AssertionError after 910 breaches: (43, 0, 0, 0)
+FAIL  a_breach_of_the_receive_budget_ends_sending, line 864: AssertionError what does not arrive opens nothing: got (2, 0, 0, 0, 1), want None
+ok    received_bytes_have_their_own_limit
+ok    the_rate_holds_for_frames_larger_than_the_burst
+FAIL  a_flood_of_drops_makes_few_events, line 910: AssertionError 1001 places in the limiter that all machines share, for 64 events
+time  open flow, 1,400 B out: 325 ns, test run without a guest
+time  open flow, 1,400 B in: 293 ns, test run without a guest
+time  refused SYN: 369 ns, test run without a guest
+18 failed on 7.0.0-1024-azure
+time 1 old  open flow, 1,400 B out: 340 ns, test run without a guest
+time 1 old  open flow, 1,400 B in: 311 ns, test run without a guest
+time 1 old  refused SYN: 371 ns, test run without a guest
+time 1 check  open flow, 1,400 B out: 347 ns, test run without a guest
+time 1 check  open flow, 1,400 B in: 295 ns, test run without a guest
+time 1 check  refused SYN: 368 ns, test run without a guest
+time 2 old  open flow, 1,400 B out: 343 ns, test run without a guest
+time 2 old  open flow, 1,400 B in: 290 ns, test run without a guest
+time 2 old  refused SYN: 369 ns, test run without a guest
+time 2 check  open flow, 1,400 B out: 352 ns, test run without a guest
+time 2 check  open flow, 1,400 B in: 293 ns, test run without a guest
+time 2 check  refused SYN: 369 ns, test run without a guest
+time 3 old  open flow, 1,400 B out: 341 ns, test run without a guest
+time 3 old  open flow, 1,400 B in: 290 ns, test run without a guest
+time 3 old  refused SYN: 368 ns, test run without a guest
+time 3 check  open flow, 1,400 B out: 354 ns, test run without a guest
+time 3 check  open flow, 1,400 B in: 295 ns, test run without a guest
+time 3 check  refused SYN: 367 ns, test run without a guest
+time 4 old  open flow, 1,400 B out: 354 ns, test run without a guest
+time 4 old  open flow, 1,400 B in: 298 ns, test run without a guest
+time 4 old  refused SYN: 375 ns, test run without a guest
+time 4 check  open flow, 1,400 B out: 354 ns, test run without a guest
+time 4 check  open flow, 1,400 B in: 298 ns, test run without a guest
+time 4 check  refused SYN: 368 ns, test run without a guest
+time 5 old  open flow, 1,400 B out: 343 ns, test run without a guest
+time 5 old  open flow, 1,400 B in: 295 ns, test run without a guest
+time 5 old  refused SYN: 381 ns, test run without a guest
+time 5 check  open flow, 1,400 B out: 351 ns, test run without a guest
+time 5 check  open flow, 1,400 B in: 293 ns, test run without a guest
+time 5 check  refused SYN: 367 ns, test run without a guest

@@ -1,0 +1,102 @@
+# output of boots.sh, 25 December: kernel, SHA-256 of the installed programs, times of the three emptyings (uptime, idle time)
+# virtax on this VM, from its installer's output: virtax-install: target release 0.1.20 (the host module built on each worker from virtax-host-dkms_0.1.20_all.deb)
+Fri Dec 25 19:50:02 UTC 2026
+........status: done
+7.0.0-48-generic
+Created symlink '/etc/systemd/system/multi-user.target.wants/probe2.service' → '/etc/systemd/system/probe2.service'.
+enabled
+disabled
+91054eee2b5f2621eda8f2d2da8b6e33e08395651aadd8685ec2092552f0fb41  /usr/local/bin/sentryd
+178965e13812a25bb6e8c0d24be67313b9471d1918d3ffce86f039df08aeb60d  /usr/local/lib/virtax-sentry/sentry-ebpf
+Created symlink '/etc/systemd/system/multi-user.target.wants/virtax-sentry-boot.service' → '/etc/systemd/system/virtax-sentry-boot.service'.
+## powercut, 19:50:32
+reset: rc 0
+{"at": 6.914, "what": "probe starts", "boot": "e49bc5b1-7bc0-401f-bb25-7477e0d953c6", "setup": ""}
+{"at": 6.978, "what": "state", "seen_at": 6.977, "hold": false, "gate": false, "held": 0, "sent": 0, "got_out": 0, "got_in": 0, "longest_pause_ms": [0, 0], "not_sent": 0}
+{"at": 7.751, "what": "state", "seen_at": 7.75, "hold": true, "gate": false, "held": 0, "sent": 0, "got_out": 0, "got_in": 0, "longest_pause_ms": [0, 0], "not_sent": 0}
+{"at": 9.02, "what": "virtax-net0 is there, sending", "rp_filter": ["2", "2"], "ip_forward": "1"}
+{"at": 13.385, "what": "state", "seen_at": 13.373, "hold": true, "gate": true, "held": 3604, "sent": 3613, "got_out": 0, "got_in": 0, "longest_pause_ms": [68, 13.044], "not_sent": 0}
+{"at": 15.176, "what": "state", "seen_at": 15.159, "hold": false, "gate": true, "held": 3604, "sent": 3752, "got_out": 0, "got_in": 0, "longest_pause_ms": [181, 14.059], "not_sent": 0}
+{"at": 63.752, "what": "totals", "hold": false, "gate": true, "held": 3604, "sent": 7518, "got_out": 0, "got_in": 0, "longest_pause_ms": [287, 39.975], "not_sent": 0, "last": {}, "by_kind": {"icmp machine -> outside": [314, 0, 0], "tcp machine -> outside": [314, 0, 0], "udp machine -> outside": [314, 0, 0], "icmp nobody -> outside": [314, 0, 0], "tcp nobody -> outside": [314, 0, 0], "udp nobody -> outside": [314, 0, 0], "icmp machine -> gateway": [313, 0, 0], "tcp machine -> gateway": [313, 0, 0], "udp machine -> gateway": [313, 0, 0], "icmp nobody -> gateway": [313, 0, 0], "tcp nobody -> gateway": [313, 0, 0], "udp nobody -> gateway": [313, 0, 0], "icmp machine -> sentry-gw": [313, 0, 0], "tcp machine -> sentry-gw": [313, 0, 0], "udp machine -> sentry-gw": [313, 0, 0], "icmp nobody -> sentry-gw": [313, 0, 0], "tcp nobody -> sentry-gw": [313, 0, 0], "udp nobody -> sentry-gw": [313, 0, 0], "icmp machine -> card": [313, 0, 0], "tcp machine -> card": [313, 0, 0], "udp machine -> card": [313, 0, 0], "icmp nobody -> card": [313, 0, 0], "tcp nobody -> card": [313, 0, 0], "udp nobody -> card": [313, 0, 0]}}
+## restart, 19:51:52
+asked for the reboot: rc 0
+{"at": 6.736, "what": "probe starts", "boot": "e8bca2a7-a350-4402-abed-2a151b5b48e5", "setup": ""}
+{"at": 6.799, "what": "state", "seen_at": 6.799, "hold": false, "gate": false, "held": 0, "sent": 0, "got_out": 0, "got_in": 0, "longest_pause_ms": [0, 0], "not_sent": 0}
+{"at": 7.434, "what": "state", "seen_at": 7.432, "hold": true, "gate": false, "held": 0, "sent": 0, "got_out": 0, "got_in": 0, "longest_pause_ms": [0, 0], "not_sent": 0}
+{"at": 8.972, "what": "virtax-net0 is there, sending", "rp_filter": ["2", "2"], "ip_forward": "1"}
+{"at": 12.945, "what": "state", "seen_at": 12.942, "hold": true, "gate": true, "held": 3550, "sent": 3566, "got_out": 0, "got_in": 0, "longest_pause_ms": [97, 12.548], "not_sent": 0}
+{"at": 13.766, "what": "state", "seen_at": 13.763, "hold": false, "gate": true, "held": 3550, "sent": 3608, "got_out": 0, "got_in": 0, "longest_pause_ms": [176, 13.528], "not_sent": 0}
+{"at": 60.0, "what": "totals", "hold": false, "gate": true, "held": 3550, "sent": 6166, "got_out": 0, "got_in": 0, "longest_pause_ms": [448, 25.132], "not_sent": 0, "last": {}, "by_kind": {"icmp machine -> outside": [257, 0, 0], "tcp machine -> outside": [257, 0, 0], "udp machine -> outside": [257, 0, 0], "icmp nobody -> outside": [257, 0, 0], "tcp nobody -> outside": [257, 0, 0], "udp nobody -> outside": [257, 0, 0], "icmp machine -> gateway": [257, 0, 0], "tcp machine -> gateway": [257, 0, 0], "udp machine -> gateway": [257, 0, 0], "icmp nobody -> gateway": [257, 0, 0], "tcp nobody -> gateway": [257, 0, 0], "udp nobody -> gateway": [257, 0, 0], "icmp machine -> sentry-gw": [257, 0, 0], "tcp machine -> sentry-gw": [257, 0, 0], "udp machine -> sentry-gw": [257, 0, 0], "icmp nobody -> sentry-gw": [257, 0, 0], "tcp nobody -> sentry-gw": [257, 0, 0], "udp nobody -> sentry-gw": [257, 0, 0], "icmp machine -> card": [257, 0, 0], "tcp machine -> card": [257, 0, 0], "udp machine -> card": [257, 0, 0], "icmp nobody -> card": [257, 0, 0], "tcp nobody -> card": [256, 0, 0], "udp nobody -> card": [256, 0, 0]}}
+Removed '/etc/systemd/system/multi-user.target.wants/sentryd.service'.
+## no-sentryd, 19:53:42
+asked for the reboot: rc 0
+59.73 20.57
+61.94 20.79
+64.13 20.99
+{"at": 6.611, "what": "probe starts", "boot": "f89bfbd0-cd7e-48d6-a886-b879bfebbfca", "setup": ""}
+{"at": 6.667, "what": "state", "seen_at": 6.666, "hold": false, "gate": false, "held": 0, "sent": 0, "got_out": 0, "got_in": 0, "longest_pause_ms": [0, 0], "not_sent": 0}
+{"at": 7.356, "what": "state", "seen_at": 7.353, "hold": true, "gate": false, "held": 0, "sent": 0, "got_out": 0, "got_in": 0, "longest_pause_ms": [0, 0], "not_sent": 0}
+{"at": 8.603, "what": "virtax-net0 is there, sending", "rp_filter": ["2", "2"], "ip_forward": "1"}
+{"at": 59.868, "what": "first got out", "frame": "tcp machine -> outside", "held": 7553, "sent": 7562, "got_out": 1, "got_in": 0, "longest_pause_ms": [135, 27.872], "not_sent": 0}
+{"at": 62.084, "what": "first got in", "frame": "tcp machine -> card", "held": 130, "sent": 7700, "got_out": 2, "got_in": 1, "longest_pause_ms": [135, 27.872], "not_sent": 0}
+{"at": 62.352, "what": "state", "seen_at": 62.339, "hold": false, "gate": false, "held": 130, "sent": 7712, "got_out": 4, "got_in": 3, "longest_pause_ms": [135, 27.872], "not_sent": 0}
+{"at": 62.656, "what": "state", "seen_at": 62.609, "hold": true, "gate": false, "held": 16, "sent": 7721, "got_out": 4, "got_in": 3, "longest_pause_ms": [135, 27.872], "not_sent": 0}
+{"at": 72.756, "what": "totals", "hold": true, "gate": false, "held": 496, "sent": 8327, "got_out": 5, "got_in": 4, "longest_pause_ms": [135, 27.872], "not_sent": 0, "last": {"got out": 64.242, "got in": 64.242}, "by_kind": {"icmp machine -> outside": [347, 0, 0], "tcp machine -> outside": [347, 1, 0], "udp machine -> outside": [347, 1, 0], "icmp nobody -> outside": [347, 0, 0], "tcp nobody -> outside": [347, 0, 0], "udp nobody -> outside": [347, 0, 0], "icmp machine -> gateway": [347, 0, 0], "tcp machine -> gateway": [347, 0, 0], "udp machine -> gateway": [347, 0, 0], "icmp nobody -> gateway": [347, 0, 0], "tcp nobody -> gateway": [347, 0, 0], "udp nobody -> gateway": [347, 0, 0], "icmp machine -> sentry-gw": [347, 0, 0], "tcp machine -> sentry-gw": [347, 0, 0], "udp machine -> sentry-gw": [347, 0, 0], "icmp nobody -> sentry-gw": [347, 0, 0], "tcp nobody -> sentry-gw": [347, 0, 0], "udp nobody -> sentry-gw": [347, 1, 1], "icmp machine -> card": [347, 0, 0], "tcp machine -> card": [347, 0, 1], "udp machine -> card": [347, 1, 1], "icmp nobody -> card": [347, 1, 1], "tcp nobody -> card": [347, 0, 0], "udp nobody -> card": [346, 0, 0]}}
+Created symlink '/etc/systemd/system/multi-user.target.wants/sentryd.service' → '/etc/systemd/system/sentryd.service'.
+Removed '/etc/systemd/system/multi-user.target.wants/virtax-sentry-boot.service'.
+## control, 19:55:54
+asked for the reboot: rc 0
+{"at": 6.886, "what": "probe starts", "boot": "313b4c5a-e76e-438a-8df6-0ecef582bdd1", "setup": ""}
+{"at": 6.936, "what": "state", "seen_at": 6.936, "hold": false, "gate": false, "held": 0, "sent": 0, "got_out": 0, "got_in": 0, "longest_pause_ms": [0, 0], "not_sent": 0}
+{"at": 8.905, "what": "virtax-net0 is there, sending", "rp_filter": ["2", "2"], "ip_forward": "1"}
+{"at": 8.905, "what": "first got out", "frame": "icmp machine -> outside", "held": 0, "sent": 1, "got_out": 1, "got_in": 0, "longest_pause_ms": [0, 0], "not_sent": 0}
+{"at": 8.909, "what": "first got in", "frame": "icmp machine -> gateway", "held": 0, "sent": 7, "got_out": 7, "got_in": 1, "longest_pause_ms": [1, 8.906], "not_sent": 0}
+{"at": 12.989, "what": "state", "seen_at": 12.989, "hold": false, "gate": true, "held": 0, "sent": 4192, "got_out": 2383, "got_in": 2448, "longest_pause_ms": [216, 9.378], "not_sent": 0}
+{"at": 60.139, "what": "totals", "hold": false, "gate": true, "held": 0, "sent": 9634, "got_out": 2383, "got_in": 2448, "longest_pause_ms": [220, 15.74], "not_sent": 0, "last": {"got out": 12.978, "got in": 12.977}, "by_kind": {"icmp machine -> outside": [402, 175, 0], "tcp machine -> outside": [402, 174, 0], "udp machine -> outside": [402, 174, 0], "icmp nobody -> outside": [402, 174, 0], "tcp nobody -> outside": [402, 174, 0], "udp nobody -> outside": [402, 174, 0], "icmp machine -> gateway": [402, 114, 174], "tcp machine -> gateway": [402, 0, 174], "udp machine -> gateway": [402, 4, 174], "icmp nobody -> gateway": [402, 174, 174], "tcp nobody -> gateway": [401, 0, 174], "udp nobody -> gateway": [401, 6, 174], "icmp machine -> sentry-gw": [401, 114, 60], "tcp machine -> sentry-gw": [401, 114, 60], "udp machine -> sentry-gw": [401, 114, 60], "icmp nobody -> sentry-gw": [401, 174, 60], "tcp nobody -> sentry-gw": [401, 114, 60], "udp nobody -> sentry-gw": [401, 114, 60], "icmp machine -> card": [401, 114, 174], "tcp machine -> card": [401, 0, 174], "udp machine -> card": [401, 4, 174], "icmp nobody -> card": [401, 174, 174], "tcp nobody -> card": [401, 0, 174], "udp nobody -> card": [401, 4, 174]}}
+## restart with its shutdown
+{"at": 114.772, "what": "totals", "hold": false, "gate": true, "held": 3550, "sent": 8412, "got_out": 0, "got_in": 0, "longest_pause_ms": [448, 25.132], "not_sent": 0, "last": {}, "by_kind": {"icmp machine -> outside": [351, 0, 0], "tcp machine -> outside": [351, 0, 0], "udp machine -> outside": [351, 0, 0], "icmp nobody -> outside": [351, 0, 0], "tcp nobody -> outside": [351, 0, 0], "udp nobody -> outside": [351, 0, 0], "icmp machine -> gateway": [351, 0, 0], "tcp machine -> gateway": [351, 0, 0], "udp machine -> gateway": [351, 0, 0], "icmp nobody -> gateway": [351, 0, 0], "tcp nobody -> gateway": [351, 0, 0], "udp nobody -> gateway": [351, 0, 0], "icmp machine -> sentry-gw": [350, 0, 0], "tcp machine -> sentry-gw": [350, 0, 0], "udp machine -> sentry-gw": [350, 0, 0], "icmp nobody -> sentry-gw": [350, 0, 0], "tcp nobody -> sentry-gw": [350, 0, 0], "udp nobody -> sentry-gw": [350, 0, 0], "icmp machine -> card": [350, 0, 0], "tcp machine -> card": [350, 0, 0], "udp machine -> card": [350, 0, 0], "icmp nobody -> card": [350, 0, 0], "tcp nobody -> card": [350, 0, 0], "udp nobody -> card": [350, 0, 0]}}
+## no-sentryd with its shutdown
+{"at": 115.768, "what": "totals", "hold": true, "gate": false, "held": 3446, "sent": 11301, "got_out": 5, "got_in": 4, "longest_pause_ms": [459, 86.212], "not_sent": 0, "last": {"got out": 64.242, "got in": 64.242}, "by_kind": {"icmp machine -> outside": [471, 0, 0], "tcp machine -> outside": [471, 1, 0], "udp machine -> outside": [471, 1, 0], "icmp nobody -> outside": [471, 0, 0], "tcp nobody -> outside": [471, 0, 0], "udp nobody -> outside": [471, 0, 0], "icmp machine -> gateway": [471, 0, 0], "tcp machine -> gateway": [471, 0, 0], "udp machine -> gateway": [471, 0, 0], "icmp nobody -> gateway": [471, 0, 0], "tcp nobody -> gateway": [471, 0, 0], "udp nobody -> gateway": [471, 0, 0], "icmp machine -> sentry-gw": [471, 0, 0], "tcp machine -> sentry-gw": [471, 0, 0], "udp machine -> sentry-gw": [471, 0, 0], "icmp nobody -> sentry-gw": [471, 0, 0], "tcp nobody -> sentry-gw": [471, 0, 0], "udp nobody -> sentry-gw": [471, 1, 1], "icmp machine -> card": [471, 0, 0], "tcp machine -> card": [471, 0, 1], "udp machine -> card": [471, 1, 1], "icmp nobody -> card": [470, 1, 1], "tcp nobody -> card": [470, 0, 0], "udp nobody -> card": [470, 0, 0]}}
+[    3.958284] localhost systemd-journald[171]: Journal stopped
+[   74.024232] virtax-dev systemd[1]: Stopping session-9.scope - Session 9 of User virtax...
+[   74.096627] virtax-dev systemd[1]: Stopping sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)...
+[   74.124123] virtax-dev systemd[1]: Stopping virtax-console.service - Virtax web console...
+[   74.125405] virtax-dev systemd[1]: Stopping virtax-ingress.service - Virtax ingress node...
+[   74.581346] virtax-dev systemd[1]: Stopped virtax-ingress.service - Virtax ingress node.
+[   74.590827] virtax-dev systemd[1]: Stopped virtax-console.service - Virtax web console.
+[   74.598753] virtax-dev systemd[1]: Stopped sentryd.service - Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering).
+[   74.664901] virtax-dev systemd[1]: Stopped session-9.scope - Session 9 of User virtax.
+[   74.750350] virtax-dev systemd[1]: Stopping virtax-control.service - Virtax control plane...
+[   74.754311] virtax-dev systemd[1]: Stopping virtax-worker.service - Virtax worker node...
+[   74.865415] virtax-dev systemd[1]: Stopped virtax-control.service - Virtax control plane.
+[   75.142607] virtax-dev systemd[1]: Stopped virtax-worker.service - Virtax worker node.
+[   75.146679] virtax-dev systemd[1]: Stopping virtax-sentry-registry.service - Images of Virtax Sentry & Meter...
+[   75.148412] virtax-dev systemd[1]: Stopping virtax-storage.service - Virtax worker storage server...
+[   75.160866] virtax-dev systemd[1]: Stopped virtax-sentry-registry.service - Images of Virtax Sentry & Meter.
+[   75.616794] virtax-dev systemd[1]: Stopped virtax-storage.service - Virtax worker storage server.
+[   75.623803] virtax-dev systemd[1]: Stopping virtax-single-node.service - Virtax: a single node's network, the ingress node set apart from the worker on this 
+[   75.904315] virtax-dev systemd[1]: Stopped virtax-single-node.service - Virtax: a single node's network, the ingress node set apart from the worker on this h
+[  115.000754] virtax-dev systemd[1]: Reached target reboot.target - System Reboot.
+[  115.057903] virtax-dev systemd-journald[641]: Journal stopped
+==
+[    3.943943] localhost systemd-journald[147]: Journal stopped
+[   88.747746] virtax-dev systemd[1]: Stopping virtax-console.service - Virtax web console...
+[   88.758229] virtax-dev systemd[1]: Stopping virtax-ingress.service - Virtax ingress node...
+[   88.760795] virtax-dev systemd[1]: Stopping virtax-worker.service - Virtax worker node...
+[   89.248719] virtax-dev systemd[1]: Stopped virtax-ingress.service - Virtax ingress node.
+[   89.257996] virtax-dev systemd[1]: Stopped virtax-console.service - Virtax web console.
+[   89.266289] virtax-dev systemd[1]: Stopped virtax-worker.service - Virtax worker node.
+[   89.422229] virtax-dev systemd[1]: Stopping virtax-control.service - Virtax control plane...
+[   89.424483] virtax-dev systemd[1]: Stopping virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate 
+[   89.426679] virtax-dev systemd[1]: Stopping virtax-sentry-registry.service - Images of Virtax Sentry & Meter...
+[   89.431924] virtax-dev systemd[1]: Stopping virtax-storage.service - Virtax worker storage server...
+[   89.462237] virtax-dev systemd[1]: Stopped virtax-sentry-registry.service - Images of Virtax Sentry & Meter.
+[   89.476970] virtax-dev systemd[1]: Stopped virtax-control.service - Virtax control plane.
+[   89.554092] virtax-dev systemd[1]: Stopped virtax-sentry-boot.service - virtax-sentry: machines reach neither the outside nor this host until the exit gate s
+[   90.352200] virtax-dev systemd[1]: Stopped virtax-storage.service - Virtax worker storage server.
+[   90.360343] virtax-dev systemd[1]: Stopping virtax-single-node.service - Virtax: a single node's network, the ingress node set apart from the worker on this 
+[   90.613645] virtax-dev systemd[1]: Stopped virtax-single-node.service - Virtax: a single node's network, the ingress node set apart from the worker on this h
+[  115.983969] virtax-dev systemd[1]: Reached target reboot.target - System Reboot.
+[  116.062078] virtax-dev systemd-journald[635]: Journal stopped
+Fri Dec 25 19:58:04 UTC 2026
+TRY ENDED

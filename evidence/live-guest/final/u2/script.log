@@ -1,0 +1,99 @@
+
+== 22:07:34 build 4314ccee32e4ab23bced7e94ecf21d611ebfbc5f kernel 7.0.0-1024-azure script u2 at 564d406d6e0a774344083f4529aa8aa11e369c81
+│ Creating machine mch_6445d4bb99f10d2d3c50
+│ Creating machine mch_a1a49ff181dd0e5ce2fa
+free=mch_6445d4bb99f10d2d3c50 10.64.0.2 held=mch_a1a49ff181dd0e5ce2fa 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "forbidden_sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-xb1a7206 out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"peer": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "udp": 20}, "sent_by": {"9": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}}, "passed_by": {"9": {"peer": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "udp": 20}}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#277","at_the_machine#380"]}
+
+== 22:07:52 a) published ports, asked from outside 100 times
+    100 hello from free
+    100 hello from held
+PASS a) RIG: free machine answers on its published port: want 100, got 100
+PASS a) held machine answers on its published port: want 100, got 100
+
+== 22:07:57 b) machine to machine by name
+PASS b) RIG: free calls itself by name: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+PASS b) free calls held: want http held:8080: 100 of 100, got http held:8080: 100 of 100
+PASS b) held calls free: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+example.org 104.20.26.136 9 ms
+free: found 1, questions that went further: 2
+PASS b) RIG: free resolves the name that held may not: want 1, got 1
+PASS b) RIG: questions seen for it, at least 1: want yes, got yes
+example.com 104.20.23.154 10 ms
+allowed: found 1, questions that went further: 2
+PASS b) held resolves the allowed name: want 1, got 1
+PASS b) RIG: questions seen for the allowed name, at least 1: want yes, got yes
+example.org gaierror
+denied: found 0, questions that went further: 0
+PASS b) RIG: held's questions for it to the gateway, at least 1: want yes, got yes
+PASS b) held resolves a name not allowed: want 0, got 0
+PASS b) questions for it that left the node's machines: want 0, got 0
+
+== 22:08:04 c) a download of 90 s through a grant of 5 s
+{"status": "granted", "ttl_secs": 5, "accepted": ["198.51.100.4"], "refused": []}
+grants half way: ["104.20.23.154", "172.66.147.243", "198.51.100.4"]
+tls example.com: 0 of 1 {'TimeoutError': 1}
+got 18000000 of 18000000 in 90.07 s, longest pause 0.02 s, end, checksum matches
+PASS c) the open download came whole: want got 18000000 checksum matches, got got 18000000 checksum matches
+PASS c) a new connection after the grant ended: want 0 of 1, got 0 of 1
+
+== 22:09:34 d) another policy in the middle of a download
+RIG: sentryd grants 300 s, not 600
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+{"status":"armed","protocol":"new","epoch":4}
+arm took 49 ms
+got 1199248 of 6000000 in 21.07 s, longest pause 0.04 s, TimeoutError, checksum differs
+{"marks": ["armed", "bump", "end"], "before": 1199066, "after": 0, "last_ms": 118.288987}
+packets the captures missed: 0
+PASS d) RIG: bytes the guest had before the new policy, of about 1.2 MB, at least 800000: want yes, got yes
+PASS d) new bytes to the guest later than 1 s after it was in force: want 0, got 0
+PASS d) packets the captures missed: want 0, got 0
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#277","at_the_machine#380"]}
+
+== 22:09:57 e) bytes counted by sentry against bytes on the wire, 1000000000 each
+RIG: sentryd grants 300 s, not 600
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+PASS e) RIG: TSO of the guest's device, on: want 1, got 1
+uploaded 1000000000 server says 1000000000 3bb549ecc09f5a5ab5664f70fd9c2ae4f05ee4ee7309c988a92afd8a93e9e0b8
+TSO on: wire 1047231882 sentry 1047231882 difference 0
+PASS e) TSO on: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO on: bytes on the wire, at least 1000000000: want yes, got yes
+RIG: sentryd grants 300 s, not 600
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+PASS e) RIG: TSO of the guest's device, off: want 0, got 0
+uploaded 1000000000 server says 1000000000 3bb549ecc09f5a5ab5664f70fd9c2ae4f05ee4ee7309c988a92afd8a93e9e0b8
+TSO off: wire 1047210600 sentry 1047210600 difference 0
+PASS e) TSO off: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO off: bytes on the wire, at least 1000000000: want yes, got yes
+frames lost between the TAP and the outside: vxo 0 vxi 0
+
+== 22:10:06 checks
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: free machine answers on its published port: want 100, got 100
+PASS a) held machine answers on its published port: want 100, got 100
+PASS b) RIG: free calls itself by name: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+PASS b) free calls held: want http held:8080: 100 of 100, got http held:8080: 100 of 100
+PASS b) held calls free: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+PASS b) RIG: free resolves the name that held may not: want 1, got 1
+PASS b) RIG: questions seen for it, at least 1: want yes, got yes
+PASS b) held resolves the allowed name: want 1, got 1
+PASS b) RIG: questions seen for the allowed name, at least 1: want yes, got yes
+PASS b) RIG: held's questions for it to the gateway, at least 1: want yes, got yes
+PASS b) held resolves a name not allowed: want 0, got 0
+PASS b) questions for it that left the node's machines: want 0, got 0
+PASS c) the open download came whole: want got 18000000 checksum matches, got got 18000000 checksum matches
+PASS c) a new connection after the grant ended: want 0 of 1, got 0 of 1
+PASS d) RIG: bytes the guest had before the new policy, of about 1.2 MB, at least 800000: want yes, got yes
+PASS d) new bytes to the guest later than 1 s after it was in force: want 0, got 0
+PASS d) packets the captures missed: want 0, got 0
+PASS e) RIG: TSO of the guest's device, on: want 1, got 1
+PASS e) TSO on: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO on: bytes on the wire, at least 1000000000: want yes, got yes
+PASS e) RIG: TSO of the guest's device, off: want 0, got 0
+PASS e) TSO off: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO off: bytes on the wire, at least 1000000000: want yes, got yes
+24 passed, 0 failed

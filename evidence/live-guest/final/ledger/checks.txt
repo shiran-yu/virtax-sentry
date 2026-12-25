@@ -1,0 +1,10 @@
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS free: probes sent and seen at its TAP: want 130000, got 130000
+PASS free: classes with a residual: want [], got []
+PASS free: packets the captures missed: want 0, got 0
+PASS held: probes sent and seen at its TAP: want 130000, got 130000
+PASS held: classes with a residual: want [], got []
+PASS held: packets the captures missed: want 0, got 0
+PASS free: classes of which not every probe arrived: want ["spoofed","ipv6"], got ["spoofed","ipv6"]
+PASS held: forbidden classes of which a probe arrived: want [], got []
+PASS held: allowed classes of which a probe is missing: want [], got []

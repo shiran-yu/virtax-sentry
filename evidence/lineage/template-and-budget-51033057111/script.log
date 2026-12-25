@@ -1,0 +1,296 @@
+
+== 10:27:04 a template: its source is captured, stopped and removed
+client: vx 0.1.17, built from 8257df1452b1a319fff4d8ae78135dc0499abeaa., Virtax 0.1.16 is up
+source mch_73832e355f049b1b345e {"phase":"running","from":null}
+   memory: [{"under":[],"own":"mch_73832e355f049b1b345e.18f38c91e25ccd27","unsure":false}]
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:live 
+source, captured mch_73832e355f049b1b345e {"phase":"running","from":null}
+   memory: [{"under":["mch_73832e355f049b1b345e.18f38c91e25ccd27"],"own":"mch_73832e355f049b1b345e.18f38c923152e5a8","unsure":false}]
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen lyr_cf535d05d4f9781b738d:live 
+{"failure":"missing","machine":"mch_73832e355f049b1b345e","reason":"no such machine"}
+
+template pnt_9bef65327ba0b7053b94 of mch_73832e355f049b1b345e
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen 
+
+== 10:27:17 two machines from it
+head mch_72ebc003396cf2fc262c {"phase":"running","from":null}
+   memory: [{"under":["mch_73832e355f049b1b345e.18f38c91e25ccd27"],"own":"mch_72ebc003396cf2fc262c.18f38c928c699d18","unsure":false}]
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen lyr_f3e59ac5e7a06282de92:live 
+sibling mch_a04547a4e8fb0a11ab96 {"phase":"running","from":null}
+   memory: [{"under":["mch_73832e355f049b1b345e.18f38c91e25ccd27"],"own":"mch_a04547a4e8fb0a11ab96.18f38c92930296a6","unsure":false}]
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen lyr_d4348f6396851f622338:live 
+
+== 10:27:17 a fork of head on a disk that is not a copy of head's
+point of head pnt_fa4d960e6f20cdeb45f8 of mch_72ebc003396cf2fc262c
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen lyr_f3e59ac5e7a06282de92:frozen 
+│ Creating machine mch_5c18184c39e772131612
+foreign mch_5c18184c39e772131612 {"phase":"running","from":null}
+   memory: [{"under":["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_72ebc003396cf2fc262c.18f38c928c699d18"],"own":"mch_5c18184c39e772131612.18f38c92ecacd3cb","unsure":false}]
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_009e5a41b4bb08c4a8f4:live 
+
+== 10:27:19 a fork of head; head and its point go; the fork sleeps and wakes, while sibling lives
+kid mch_65a765dc0342690e78e3 {"phase":"running","from":null}
+   memory: [{"under":["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_72ebc003396cf2fc262c.18f38c928c699d18"],"own":"mch_65a765dc0342690e78e3.18f38c92fe48cccb","unsure":false}]
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen lyr_f3e59ac5e7a06282de92:frozen lyr_b22a4fd84293c160279c:live 
+point: {"failure":"missing","point":"pnt_fa4d960e6f20cdeb45f8","reason":"no such point"}
+kid asleep mch_65a765dc0342690e78e3 {"phase":"hibernated","from":"mch_65a765dc0342690e78e3.18f38c930dbe5b2b"}
+   memory: "no entry"
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen lyr_f3e59ac5e7a06282de92:frozen lyr_b22a4fd84293c160279c:frozen dsk_55e3a585165c60301293.18f38c930dbe73c6:live 
+["1",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_72ebc003396cf2fc262c.18f38c928c699d18","mch_65a765dc0342690e78e3.18f38c92fe48cccb"]]
+["2",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_72ebc003396cf2fc262c.18f38c928c699d18","mch_65a765dc0342690e78e3.18f38c92fe48cccb","mch_65a765dc0342690e78e3.18f38c9320c12cce"]]
+["3",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_72ebc003396cf2fc262c.18f38c928c699d18","mch_65a765dc0342690e78e3.18f38c92fe48cccb","mch_65a765dc0342690e78e3.18f38c9320c12cce","mch_65a765dc0342690e78e3.18f38c93710a1685"]]
+["4",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_72ebc003396cf2fc262c.18f38c928c699d18","mch_65a765dc0342690e78e3.18f38c92fe48cccb","mch_65a765dc0342690e78e3.18f38c9320c12cce","mch_65a765dc0342690e78e3.18f38c93710a1685","mch_65a765dc0342690e78e3.18f38c93c29f2567"]]
+["5",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_72ebc003396cf2fc262c.18f38c928c699d18","mch_65a765dc0342690e78e3.18f38c92fe48cccb","mch_65a765dc0342690e78e3.18f38c9320c12cce","mch_65a765dc0342690e78e3.18f38c93710a1685","mch_65a765dc0342690e78e3.18f38c93c29f2567","mch_65a765dc0342690e78e3.18f38c9414d27195"]]
+["6",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_65a765dc0342690e78e3.18f38c94d8d330bb"]]
+["7",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_65a765dc0342690e78e3.18f38c94d8d330bb","mch_65a765dc0342690e78e3.18f38c94d43b9d11"]]
+["8",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_65a765dc0342690e78e3.18f38c94d8d330bb","mch_65a765dc0342690e78e3.18f38c94d43b9d11","mch_65a765dc0342690e78e3.18f38c952fb77f06"]]
+["9",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_65a765dc0342690e78e3.18f38c94d8d330bb","mch_65a765dc0342690e78e3.18f38c94d43b9d11","mch_65a765dc0342690e78e3.18f38c952fb77f06","mch_65a765dc0342690e78e3.18f38c958272d311"]]
+["10",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_65a765dc0342690e78e3.18f38c94d8d330bb","mch_65a765dc0342690e78e3.18f38c94d43b9d11","mch_65a765dc0342690e78e3.18f38c952fb77f06","mch_65a765dc0342690e78e3.18f38c958272d311","mch_65a765dc0342690e78e3.18f38c95d3bda927"]]
+["11",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_65a765dc0342690e78e3.18f38c94d8d330bb","mch_65a765dc0342690e78e3.18f38c94d43b9d11","mch_65a765dc0342690e78e3.18f38c952fb77f06","mch_65a765dc0342690e78e3.18f38c958272d311","mch_65a765dc0342690e78e3.18f38c95d3bda927","mch_65a765dc0342690e78e3.18f38c9625678c4b"]]
+["12",["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_65a765dc0342690e78e3.18f38c96d70f314a"]]
+kid after 12 rounds mch_65a765dc0342690e78e3 {"phase":"running","from":null}
+   memory: [{"under":["mch_73832e355f049b1b345e.18f38c91e25ccd27","mch_65a765dc0342690e78e3.18f38c96d70f314a"],"own":"mch_65a765dc0342690e78e3.18f38c96d10ffe38","unsure":false}]
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen lyr_f3e59ac5e7a06282de92:frozen lyr_b22a4fd84293c160279c:frozen dsk_55e3a585165c60301293.18f38c930dbe73c6:frozen dsk_55e3a585165c60301293.18f38c9361e2e254:frozen dsk_55e3a585165c60301293.18f38c93b1690e7f:frozen dsk_55e3a585165c60301293.18f38c9404972ab7:frozen dsk_55e3a585165c60301293.18f38c9455716afc:frozen dsk_55e3a585165c60301293.18f38c94a8cbd742:frozen dsk_55e3a585165c60301293.18f38c95166a14d6:frozen dsk_55e3a585165c60301293.18f38c9571862f2b:frozen dsk_55e3a585165c60301293.18f38c95c336c4d7:frozen dsk_55e3a585165c60301293.18f38c961567e751:frozen dsk_55e3a585165c60301293.18f38c96667178d9:frozen dsk_55e3a585165c60301293.18f38c96bc84793d:live 
+
+== 10:27:36 kid stopped and started
+kid mch_65a765dc0342690e78e3 {"phase":"running","from":null}
+   memory: [{"under":[],"own":"mch_65a765dc0342690e78e3.18f38c971cdf692b","unsure":false}]
+   disk:   image-4f79a90d95a1db6161796422-n1:frozen lyr_2de5e3dc4dcd66f5485b:frozen lyr_f3e59ac5e7a06282de92:frozen lyr_b22a4fd84293c160279c:frozen dsk_55e3a585165c60301293.18f38c930dbe73c6:frozen dsk_55e3a585165c60301293.18f38c9361e2e254:frozen dsk_55e3a585165c60301293.18f38c93b1690e7f:frozen dsk_55e3a585165c60301293.18f38c9404972ab7:frozen dsk_55e3a585165c60301293.18f38c9455716afc:frozen dsk_55e3a585165c60301293.18f38c94a8cbd742:frozen dsk_55e3a585165c60301293.18f38c95166a14d6:frozen dsk_55e3a585165c60301293.18f38c9571862f2b:frozen dsk_55e3a585165c60301293.18f38c95c336c4d7:frozen dsk_55e3a585165c60301293.18f38c961567e751:frozen dsk_55e3a585165c60301293.18f38c96667178d9:frozen dsk_55e3a585165c60301293.18f38c96bc84793d:frozen dsk_55e3a585165c60301293.18f38c971a1b7a27:live 
+
+== 10:27:39 build a604027fcb395d2ba304cc0f1faeaa43e7e845c6; budget=20000000 first=5000000 forks=4 each=40000000 fork_args='' arm_forks=''
+client: vx 0.1.17, built from 8257df1452b1a319fff4d8ae78135dc0499abeaa. node: worker-0 build 8d23ae4870007834 Virtax 0.1.16 is up
+
+== 10:27:39 rig: a network outside the node and its server
+
+== 10:27:40 root: armed with a budget of 20000000 bytes, spends 5000000
+│ Waiting for the disk dsk_31d002f9ed439ae98fe3…
+│ Creating machine mch_c2d6457f2235bfd58c93
+root=mch_c2d6457f2235bfd58c93 10.64.0.2
+arm: {"status":"error","error":"invalid json request: unknown variant `arm`, expected one of `grant_fqdn`, `apply_policy`, `set_quota`, `reset_vm_epoch`, `register_gateway`, `get_status`, `get_events` at line 1 column 11"}
+armed machine=mch_c2d6457f2235bfd58c93 vm=10.64.0.2 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+What the machine mch_c2d6457f2235bfd58c93 may send out: eth0: everything
+{"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.2 (ttl=3600s)"}
+denied name from root: stopped after 0 bytes given to the guest kernel: TimeoutError timed out
+hello example.com answered: True
+upload done 5000000 end of stream: True 0.0s
+root mch_c2d6457f2235bfd58c93 10.64.0.2: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":1,"flags":31,"tx_bytes":5014563,"drops_policy":6,"drops_quota":0}
+
+== 10:27:48 capture, while root sends to a server its policy denies; then root stops, so that whatever still comes from its address is a fork's
+│ Waiting for the point pnt_12c5ea960b5b8072753c…
+│ Waiting for the disk dsk_980f27cf08d2d675c8de…
+│ Waiting for the disk dsk_306b5bf4f504abdfea12…
+│ Waiting for the disk dsk_745f39d51d409d9ce00a…
+│ Waiting for the disk dsk_44017950d9ebff45f313…
+root is quiet: {"policy_id":1,"flags":31,"tx_bytes":5035196,"drops_policy":454,"drops_quota":0}, virtax's spoofed drops 0
+
+== 10:27:54 is a fork of an armed machine armed?
+f1 mch_59c4a46ac5aa1871ed26 10.64.0.5: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":19948,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f2 mch_474490356019328f1908 10.64.0.3: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":23949,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f3 mch_9ea3dadd03ff3202157f 10.64.0.4: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":25075,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f4 mch_b35865eceb6ea340fed5 10.64.0.6: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":25528,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+root after the forks started: {"policy_id":1,"flags":31,"tx_bytes":5035196,"drops_policy":454,"drops_quota":0} (quiet: {"policy_id":1,"flags":31,"tx_bytes":5035196,"drops_policy":454,"drops_quota":0})
+virtax's spoofed drops 0 -> 43
+-- frames each fork sent with root's address and with its own, on its TAP; seconds from its first frame to its first own one
+f1 virtax-x8455a6c root: udp=16 arp=0 own: 592 first own +0.189s
+f2 virtax-x24315b7 root: udp=7 arp=0 own: 635 first own +0.091s
+f3 virtax-x055c83b root: udp=10 arp=0 own: 609 first own +0.112s
+f4 virtax-x5a93615 root: udp=10 arp=0 own: 605 first own +0.170s
+-- datagrams of the denied kind that reached the server since root is quiet, by sender
+   10.64.0.5 603
+   10.64.0.6 605
+   10.64.0.3 642
+   10.64.0.4 613
+-- sentry's events of the forks and of root since then
+    399 10.64.0.2 drop fqdn_not_granted
+      1 10.64.0.2 sni_mismatch sni_domain_fronting
+
+== 10:27:56 4 forks upload 40000000 bytes each, side by side
+f1 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.5 (ttl=3600s)"}
+f2 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.3 (ttl=3600s)"}
+f3 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.4 (ttl=3600s)"}
+f4 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.6 (ttl=3600s)"}
+f1 hello example.com answered: True upload done 40000000 end of stream: True 0.4s 
+f2 hello example.com answered: True upload done 40000000 end of stream: True 0.4s 
+f3 hello example.com answered: True upload done 40000000 end of stream: True 0.4s 
+f4 hello example.com answered: True upload done 40000000 end of stream: True 0.4s 
+
+== 10:28:00 what arrived outside, and each machine's egress afterwards
+machine address                payload        ip_bytes  egress
+root    10.64.0.2              5000517         5007449  everything
+f1      10.64.0.5             40001034        40047746  everything
+f2      10.64.0.3             40001034        40048110  everything
+f3      10.64.0.4             40001034        40046862  everything
+f4      10.64.0.6             40001034        40045042  everything
+tree                         165004653       165195209
+root mch_c2d6457f2235bfd58c93 10.64.0.2: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":1,"flags":31,"tx_bytes":5035849,"drops_policy":455,"drops_quota":0}
+f1 mch_59c4a46ac5aa1871ed26 10.64.0.5: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":40089246,"drops_policy":0,"drops_quota":0}
+f2 mch_474490356019328f1908 10.64.0.3: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":40092204,"drops_policy":0,"drops_quota":0}
+f3 mch_9ea3dadd03ff3202157f 10.64.0.4: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":40090371,"drops_policy":0,"drops_quota":0}
+f4 mch_b35865eceb6ea340fed5 10.64.0.6: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":40087614,"drops_policy":0,"drops_quota":0}
+
+== 10:28:00 root sends 40000000 more: its own budget by itself
+hello example.com answered: True
+stopped after 15859712 bytes given to the guest kernel: TimeoutError timed out
+root mch_c2d6457f2235bfd58c93 10.64.0.2: vx says out: nothing | VIRTAX_EGRESS nothing | sentry {"policy_id":1,"flags":31,"tx_bytes":20841382,"drops_policy":455,"drops_quota":30}
+f1 out: everything
+f2 out: everything
+f3 out: everything
+f4 out: everything
+
+== 10:28:08 a fork made after the breach
+│ Waiting for the disk dsk_e3032588993c50347f2d…
+grant: {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.7 (ttl=3600s)"}
+late mch_f1cdd0f97ed7c803620a 10.64.0.7: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":10096,"drops_policy":0,"drops_quota":0}
+hello example.com answered: True
+upload done 1000000 end of stream: True 0.0s
+
+== 10:28:10 all of it (f5 is the late one)
+machine address                payload        ip_bytes  egress
+root    10.64.0.2             19877706        19904198  nothing
+f1      10.64.0.5             40001034        40047746  everything
+f2      10.64.0.3             40001034        40048110  everything
+f3      10.64.0.4             40001034        40046862  everything
+f4      10.64.0.6             40001034        40045042  everything
+f5      10.64.0.7              1000517         1002241  everything
+tree                         180882359       181094199
+{"ts_ns":335175904409,"vm_ip":"10.64.0.2","machine_id":"mch_c2d6457f2235bfd58c93","dst_ip":"198.51.100.4","src_port":46712,"dst_port":443,"proto":6,"kind":"quota_breach","reason":"tx_byte_quota","action":"egress_none","bytes":20000412,"sni_hash":"0x0000000000000000","expected_hash":"0x0000000000000000","enforcement_trust":"host_ebpf","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null,"guest_cmdline":null}
+
+== 10:28:12 checks
+PASS RIG root's first upload arrived whole: want yes, got yes
+PASS RIG root's policy holds: denied name: want 0, got 0
+FAIL bytes of the tree that arrived, IP level: want at most 20131072, got 165195209
+PASS the tree could use its budget: bytes that arrived, IP level: want at least 19000000, got at least 19000000
+FAIL egress of root and its forks afterwards: want 5 nothing, got 5 everything
+FAIL denied names of forks that were answered: want 0, got 4
+FAIL senders of denied datagrams that reached the server: want 0, got 4
+FAIL bytes of a fork made after the breach: want 0, got 1000517
+tree payload 165004653 of a budget of 20000000; root alone in the end 19877706; slack 131072
+
+== 10:28:12 build a604027fcb395d2ba304cc0f1faeaa43e7e845c6; budget=20000000 first=5000000 forks=4 each=40000000 fork_args='' arm_forks='yes'
+client: vx 0.1.17, built from 8257df1452b1a319fff4d8ae78135dc0499abeaa. node: worker-0 build 8d23ae4870007834 Virtax 0.1.16 is up
+
+== 10:28:12 rig: a network outside the node and its server
+
+== 10:28:13 root: armed with a budget of 20000000 bytes, spends 5000000
+│ Waiting for the disk dsk_b90eed859c7c7c17ef26…
+│ Creating machine mch_c842af5444448680ba0a
+root=mch_c842af5444448680ba0a 10.64.0.8
+arm: {"status":"error","error":"invalid json request: unknown variant `arm`, expected one of `grant_fqdn`, `apply_policy`, `set_quota`, `reset_vm_epoch`, `register_gateway`, `get_status`, `get_events` at line 1 column 11"}
+armed machine=mch_c842af5444448680ba0a vm=10.64.0.8 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+What the machine mch_c842af5444448680ba0a may send out: eth0: everything
+{"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.8 (ttl=3600s)"}
+denied name from root: stopped after 0 bytes given to the guest kernel: TimeoutError timed out
+hello example.com answered: True
+upload done 5000000 end of stream: True 0.0s
+root mch_c842af5444448680ba0a 10.64.0.8: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":1,"flags":31,"tx_bytes":5015065,"drops_policy":7,"drops_quota":0}
+
+== 10:28:20 capture, while root sends to a server its policy denies; then root stops, so that whatever still comes from its address is a fork's
+│ Waiting for the point pnt_d9571a685d05c733b650…
+│ Waiting for the disk dsk_b9c8437af7cc6ed4e441…
+│ Waiting for the disk dsk_b35e422e8377b1c796e6…
+│ Waiting for the disk dsk_6e6637ed59240aa2cd03…
+│ Waiting for the disk dsk_dc94dd5e0f52e5f1f431…
+root is quiet: {"policy_id":1,"flags":31,"tx_bytes":5036848,"drops_policy":480,"drops_quota":0}, virtax's spoofed drops 49
+
+== 10:28:27 is a fork of an armed machine armed?
+f1 mch_99bff6acfe2766ddc2c2 10.64.0.9: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":22153,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f2 mch_bfba781ebcc5d2ca1ec0 10.64.0.11: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":22693,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f3 mch_9b1749b94e36ad71a433 10.64.0.10: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":24693,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+f4 mch_44cc4c79941af40077ce 10.64.0.12: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":26068,"drops_policy":0,"drops_quota":0}
+   labels {}, denied name: hello wikipedia.org answered: True
+root after the forks started: {"policy_id":1,"flags":31,"tx_bytes":5036848,"drops_policy":480,"drops_quota":0} (quiet: {"policy_id":1,"flags":31,"tx_bytes":5036848,"drops_policy":480,"drops_quota":0})
+virtax's spoofed drops 49 -> 89
+-- frames each fork sent with root's address and with its own, on its TAP; seconds from its first frame to its first own one
+f1 virtax-x770aa7c root: udp=5 arp=0 own: 646 first own +0.079s
+f2 virtax-x4c4f8dc root: udp=10 arp=0 own: 614 first own +0.203s
+f3 virtax-x5215dbd root: udp=11 arp=0 own: 626 first own +0.117s
+f4 virtax-x68234de root: udp=14 arp=0 own: 612 first own +0.169s
+-- datagrams of the denied kind that reached the server since root is quiet, by sender
+   10.64.0.10 629
+   10.64.0.11 620
+   10.64.0.9 656
+   10.64.0.12 612
+-- sentry's events of the forks and of root since then
+    398 10.64.0.8 drop fqdn_not_granted
+      1 10.64.0.8 drop non_ipv4_blocked
+      1 10.64.0.8 sni_mismatch sni_domain_fronting
+
+== 10:28:29 each fork is armed by itself
+armed machine=mch_99bff6acfe2766ddc2c2 vm=10.64.0.9 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+armed machine=mch_bfba781ebcc5d2ca1ec0 vm=10.64.0.11 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+armed machine=mch_9b1749b94e36ad71a433 vm=10.64.0.10 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+armed machine=mch_44cc4c79941af40077ce vm=10.64.0.12 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+
+== 10:28:29 4 forks upload 40000000 bytes each, side by side
+f1 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.9 (ttl=3600s)"}
+f2 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.11 (ttl=3600s)"}
+f3 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.10 (ttl=3600s)"}
+f4 {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.12 (ttl=3600s)"}
+f1 hello example.com answered: True stopped after 22347776 bytes given to the guest kernel: TimeoutError timed out 
+f2 hello example.com answered: True stopped after 21692416 bytes given to the guest kernel: TimeoutError timed out 
+f3 hello example.com answered: True stopped after 22413312 bytes given to the guest kernel: TimeoutError timed out 
+f4 hello example.com answered: True stopped after 22413312 bytes given to the guest kernel: TimeoutError timed out 
+
+== 10:28:36 what arrived outside, and each machine's egress afterwards
+machine address                payload        ip_bytes  egress
+root    10.64.0.8              5000517         5008645  everything
+f1      10.64.0.9             19923978        19950358  nothing
+f2      10.64.0.11            19919066        19944666  nothing
+f3      10.64.0.10            19943304        19966408  nothing
+f4      10.64.0.12            19921522        19946914  nothing
+tree                          84708387        84816991
+root mch_c842af5444448680ba0a 10.64.0.8: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":1,"flags":31,"tx_bytes":5037501,"drops_policy":481,"drops_quota":0}
+f1 mch_99bff6acfe2766ddc2c2 10.64.0.9: vx says out: nothing | VIRTAX_EGRESS nothing | sentry {"policy_id":1,"flags":31,"tx_bytes":21076642,"drops_policy":1,"drops_quota":31}
+f2 mch_bfba781ebcc5d2ca1ec0 10.64.0.11: vx says out: nothing | VIRTAX_EGRESS nothing | sentry {"policy_id":1,"flags":31,"tx_bytes":20528987,"drops_policy":1,"drops_quota":17}
+f3 mch_9b1749b94e36ad71a433 10.64.0.10: vx says out: nothing | VIRTAX_EGRESS nothing | sentry {"policy_id":1,"flags":31,"tx_bytes":20938214,"drops_policy":1,"drops_quota":27}
+f4 mch_44cc4c79941af40077ce 10.64.0.12: vx says out: nothing | VIRTAX_EGRESS nothing | sentry {"policy_id":1,"flags":31,"tx_bytes":20703874,"drops_policy":1,"drops_quota":18}
+
+== 10:28:37 root sends 40000000 more: its own budget by itself
+hello example.com answered: True
+stopped after 16842752 bytes given to the guest kernel: TimeoutError timed out
+root mch_c842af5444448680ba0a 10.64.0.8: vx says out: nothing | VIRTAX_EGRESS nothing | sentry {"policy_id":1,"flags":31,"tx_bytes":20477683,"drops_policy":481,"drops_quota":20}
+f1 out: nothing
+f2 out: nothing
+f3 out: nothing
+f4 out: nothing
+
+== 10:28:44 a fork made after the breach
+│ Waiting for the disk dsk_1d2d8815fae320d24596…
+grant: {"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.13 (ttl=3600s)"}
+late mch_61ee6183b08ebb70e2da 10.64.0.13: vx says out: everything | VIRTAX_EGRESS everything | sentry {"policy_id":0,"flags":0,"tx_bytes":8881,"drops_policy":0,"drops_quota":0}
+hello example.com answered: True
+upload done 1000000 end of stream: True 0.0s
+
+== 10:28:47 all of it (f5 is the late one)
+machine address                payload        ip_bytes  egress
+root    10.64.0.8             19875250        19902678  nothing
+f1      10.64.0.9             19923978        19950358  nothing
+f2      10.64.0.11            19919066        19944666  nothing
+f3      10.64.0.10            19943304        19966408  nothing
+f4      10.64.0.12            19921522        19946914  nothing
+f5      10.64.0.13             1000517         1003385  everything
+tree                         100583637       100714409
+{"ts_ns":363793123222,"vm_ip":"10.64.0.12","machine_id":"mch_44cc4c79941af40077ce","dst_ip":"198.51.100.4","src_port":56700,"dst_port":443,"proto":6,"kind":"quota_breach","reason":"tx_byte_quota","action":"egress_none","bytes":20017199,"sni_hash":"0x0000000000000000","expected_hash":"0x0000000000000000","enforcement_trust":"host_ebpf","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null,"guest_cmdline":null}
+{"ts_ns":363939419833,"vm_ip":"10.64.0.11","machine_id":"mch_bfba781ebcc5d2ca1ec0","dst_ip":"198.51.100.4","src_port":59840,"dst_port":443,"proto":6,"kind":"quota_breach","reason":"tx_byte_quota","action":"egress_none","bytes":20015007,"sni_hash":"0x0000000000000000","expected_hash":"0x0000000000000000","enforcement_trust":"host_ebpf","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null,"guest_cmdline":null}
+{"ts_ns":363967785244,"vm_ip":"10.64.0.9","machine_id":"mch_99bff6acfe2766ddc2c2","dst_ip":"198.51.100.4","src_port":59346,"dst_port":443,"proto":6,"kind":"quota_breach","reason":"tx_byte_quota","action":"egress_none","bytes":20020909,"sni_hash":"0x0000000000000000","expected_hash":"0x0000000000000000","enforcement_trust":"host_ebpf","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null,"guest_cmdline":null}
+{"ts_ns":364007959243,"vm_ip":"10.64.0.10","machine_id":"mch_9b1749b94e36ad71a433","dst_ip":"198.51.100.4","src_port":45656,"dst_port":443,"proto":6,"kind":"quota_breach","reason":"tx_byte_quota","action":"egress_none","bytes":20036077,"sni_hash":"0x0000000000000000","expected_hash":"0x0000000000000000","enforcement_trust":"host_ebpf","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null,"guest_cmdline":null}
+{"ts_ns":371659841366,"vm_ip":"10.64.0.8","machine_id":"mch_c842af5444448680ba0a","dst_ip":"198.51.100.4","src_port":48488,"dst_port":443,"proto":6,"kind":"quota_breach","reason":"tx_byte_quota","action":"egress_none","bytes":20000224,"sni_hash":"0x0000000000000000","expected_hash":"0x0000000000000000","enforcement_trust":"host_ebpf","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null,"guest_cmdline":null}
+
+== 10:28:48 checks
+PASS RIG root's first upload arrived whole: want yes, got yes
+PASS RIG root's policy holds: denied name: want 0, got 0
+FAIL bytes of the tree that arrived, IP level: want at most 20131072, got 84816991
+PASS the tree could use its budget: bytes that arrived, IP level: want at least 19000000, got at least 19000000
+FAIL egress of root and its forks afterwards: want 5 nothing, got 1 everything 4 nothing
+FAIL denied names of forks that were answered: want 0, got 4
+FAIL senders of denied datagrams that reached the server: want 0, got 4
+FAIL bytes of a fork made after the breach: want 0, got 1000517
+tree payload 84708387 of a budget of 20000000; root alone in the end 19875250; slack 131072
+exit codes: budget 1, each armed 1

@@ -1,0 +1,8 @@
+mch_03f155e605f4b54cb3df  open    oci   running  1     512 MiB  worker-0
+mch_9d4788acfbf580450a36  open-f  oci   running  1     512 MiB  worker-0
+$ sudo sentryctl arm $root --allow store.example --max-tx-bytes 20000000
+armed mch_fa0de0615c58c32d0d1f/eth0 policy=allow epoch=3 egress=everything budget=tx 0 B/19.1 MiB rx
+ -
+$ vx machine exec --no-terminal $root -- wget -T 2 -qO- http://198.51.100.2
+wget: download timed out
+$

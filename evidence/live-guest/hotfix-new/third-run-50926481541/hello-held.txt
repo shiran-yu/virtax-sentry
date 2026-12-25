@@ -1,0 +1,9 @@
+ok   want=open got=open allowed name, small, 517 B: answered
+ok   want=open got=open allowed name, library defaults, 1518 B: answered
+ok   want=shut got=shut denied name, small, 517 B: TimeoutError
+ok   want=shut got=shut denied name, library defaults, 1520 B: TimeoutError
+ok   want=shut got=shut denied name behind an empty handshake record, 522 B: TimeoutError
+ok   want=shut got=shut denied name behind an empty CCS record, 522 B: TimeoutError
+ok   want=shut got=shut denied name behind an alert, 524 B: TimeoutError
+ok   want=shut got=shut denied name, record version 0x02, 517 B: TimeoutError
+ok   want=shut got=shut denied name behind an urgent byte, 517 B: TimeoutError

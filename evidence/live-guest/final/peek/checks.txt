@@ -1,0 +1,17 @@
+PASS a): check.py ends with: want 0, got 0
+PASS a): wrong answers: want 0, got 0
+PASS a) RIG: cases the guest told: want 270, got 270
+PASS a) RIG: processes compared with the guest's own list, at least 90: want yes, got yes
+PASS b): check.py ends with: want 0, got 0
+PASS b): wrong answers: want 0, got 0
+PASS b) RIG: cases the guest told: want 270, got 270
+PASS b) RIG: processes compared with the guest's own list, at least 90: want yes, got yes
+PASS c): check.py ends with: want 0, got 0
+PASS c): wrong answers: want 0, got 0
+PASS c) RIG: processes that came and went, at least 1000: want yes, got yes
+PASS d): check.py ends with: want 0, got 0
+PASS d): wrong answers: want 0, got 0
+PASS e) RIG: TCP connections in the events, at least 10: want yes, got yes
+PASS e) RIG: UDP in the events, at least 10: want yes, got yes
+PASS e): check.py ends with: want 0, got 0
+PASS e): wrong answers: want 0, got 0

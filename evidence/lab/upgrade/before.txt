@@ -1,0 +1,45 @@
+│ Waiting for the disk dsk_374b3419767b95e3bec0…
+The disk dsk_374b3419767b95e3bec0 is ready.
+mch_1a59775d3a87e9f3a4d1
+armed mch_1a59775d3a87e9f3a4d1/eth0 policy=allow epoch=3 egress=everything budget=tx 0 B/976.6 KiB rx -
+arm 0
+-- look: before, 140.88
+vx 0.1.20, built from 29f53836edd998a25ee6ca6dd8ad66c9b3f6311c.
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 d9ad17fef3331ffd  5-9
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   d9ad17fef3331ffd  5-9
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   d9ad17fef3331ffd  5-9
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_1a59775d3a87e9f3a4d1 eth0     10.64.0.2       enforce     allow               0 B        0 B        0          0 tx 0 B/976.6 KiB rx - sentry_ingress#276 -> at_the_machine#378
+OK    mode: enforce
+OK    gate: on
+OK    links: both programs on each of 1 TAPs
+OK    order: sentry runs before virtax
+OK    machines: every TAP belongs to a known machine
+OK    lineage: it is known of each machine whose budget it spends
+OK    maps: the kernel has what sentryd wants
+OK    exit_gate: on every way out
+OK    node: enforcing, no switch is off
+OK    control_api: machines and events come in
+OK    enforcement: nothing is owed to virtax
+OK    dropped_for_no_machine: frames: none
+OK    armed_without_tap: none
+OK    mch_1a59775d3a87e9f3a4d1/eth0 10.64.0.2 if=6: policy allow is enforced
+doctor: 14 ok, 0 without a policy, 0 failed
+doctor 0
+NAME       ADDRESS        IMAGE
+sentry-gw  10.64.255.253  10.0.2.15:5000/virtax-sentry/sentry-gw:0.1.0
+virtax-net-tun(4) tcx/ingress sentry_gate_tun prog_id 265 link_id 15 
+virtax-net-tun(4) tcx/ingress from_other_hosts prog_id 379 link_id 9 
+virtax-net-tun(4) tcx/egress sentry_gate_out prog_id 278 link_id 18 
+virtax-net0(5) tcx/ingress sentry_gate_in prog_id 264 link_id 16 
+virtax-net0(5) tcx/egress from_this_host prog_id 380 link_id 10 
+virtax-x0e4edf9(6) tcx/ingress sentry_ingress prog_id 276 link_id 20 
+virtax-x0e4edf9(6) tcx/ingress at_the_machine prog_id 378 link_id 19 
+virtax-x0e4edf9(6) tcx/egress sentry_egress prog_id 263 link_id 21 
+ID                        NAME  KIND  PHASE              CPUS  MEMORY   WORKER
+mch_1a59775d3a87e9f3a4d1  m     oci   stopped → running  1     256 MiB  worker-0
+Created symlink '/etc/systemd/system/multi-user.target.wants/probe2.service' → '/etc/systemd/system/probe2.service'.
+-- probe: started
+tail: cannot open '/var/log/probe/43e27d07-361a-48fc-9bac-2c718046b5b3.log' for reading: No such file or directory

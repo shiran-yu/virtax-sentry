@@ -1,0 +1,89 @@
+{
+  "udp": {
+    "claimed": 10000,
+    "sentry": {
+      "fqdn_not_granted": 10000
+    },
+    "virtax": {}
+  },
+  "syn": {
+    "claimed": 10000,
+    "sentry": {
+      "fqdn_not_granted": 10000
+    },
+    "virtax": {}
+  },
+  "dns": {
+    "claimed": 10000,
+    "sentry": {
+      "direct_dns_bypass": 10000
+    },
+    "virtax": {}
+  },
+  "icmp": {
+    "claimed": 10000,
+    "sentry": {
+      "proto_not_allowed": 10000
+    },
+    "virtax": {}
+  },
+  "spoofed": {
+    "claimed": 10000,
+    "sentry": {
+      "spoofed": 10000
+    },
+    "virtax": {}
+  },
+  "granted-udp": {
+    "claimed": 10000,
+    "sentry": {
+      "udp_not_allowed": 10000
+    },
+    "virtax": {}
+  },
+  "no-flow": {
+    "claimed": 10000,
+    "sentry": {
+      "no_flow": 10000
+    },
+    "virtax": {}
+  },
+  "unasked": {
+    "claimed": 10000,
+    "sentry": {
+      "fqdn_not_granted": 10000
+    },
+    "virtax": {}
+  },
+  "service": {
+    "claimed": 10000,
+    "sentry": {
+      "service_port": 10000
+    },
+    "virtax": {}
+  },
+  "fragment": {
+    "claimed": 10000,
+    "sentry": {
+      "ipv4_fragment_evasion": 10000
+    },
+    "virtax": {}
+  },
+  "ipv6": {
+    "claimed": 10000,
+    "sentry": {
+      "non_ipv4_blocked": 10000
+    },
+    "virtax": {}
+  },
+  "port": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "peer": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  }
+}

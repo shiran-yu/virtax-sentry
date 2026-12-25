@@ -1,0 +1,71 @@
+{
+  "udp": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "syn": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "dns": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "icmp": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "spoofed": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {
+      "4": 10000
+    }
+  },
+  "granted-udp": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "no-flow": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "unasked": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "service": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "fragment": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "ipv6": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {
+      "2": 10000
+    }
+  },
+  "port": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  },
+  "peer": {
+    "claimed": 10000,
+    "sentry": {},
+    "virtax": {}
+  }
+}

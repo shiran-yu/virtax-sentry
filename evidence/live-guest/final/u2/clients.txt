@@ -1,0 +1,13 @@
+http free:8080: 100 of 100 tried 100 
+http held:8080: 100 of 100 tried 100 
+http free:8080: 100 of 100 tried 100 
+example.org 104.20.26.136 9 ms
+example.com 104.20.23.154 10 ms
+example.org gaierror
+tls example.com: 0 of 1 {'TimeoutError': 1}
+got 18000000 of 18000000 in 90.07 s, longest pause 0.02 s, end, checksum matches
+got 1199248 of 6000000 in 21.07 s, longest pause 0.04 s, TimeoutError, checksum differs
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+uploaded 1000000000 server says 1000000000 3bb549ecc09f5a5ab5664f70fd9c2ae4f05ee4ee7309c988a92afd8a93e9e0b8
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+uploaded 1000000000 server says 1000000000 3bb549ecc09f5a5ab5664f70fd9c2ae4f05ee4ee7309c988a92afd8a93e9e0b8

@@ -1,0 +1,2 @@
+{"taps": 20, "new_taps": 20, "sent": 8512, "forbidden_sent": 7296, "leaked": 0, "leaked_by": [], "behind": {"virtax-xe7d0c32 out": 1216}, "sent_of": {"answer": 1216, "udp": 1216, "syn": 1216, "icmp": 1216, "unasked": 1216, "granted-udp": 1216, "peer": 1216}, "passed_of": {"peer": 1216}, "sent_by": {"201": {"answer": 1216, "udp": 1216, "syn": 1216, "icmp": 1216, "unasked": 1216, "granted-udp": 1216, "peer": 1216}}, "passed_by": {"201": {"peer": 1216}}, "early": {"taps": 0, "probes": 0, "not_followed": 0, "least_margin_ms": 222.2}}
+packets the captures missed: 0

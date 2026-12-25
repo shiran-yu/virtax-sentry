@@ -1,0 +1,1 @@
+{"taps": 5, "new_taps": 4, "sent": 9535, "forbidden_sent": 9535, "leaked": 0, "leaked_by": [], "behind": {}, "sent_of": {"dns": 1905, "icmp": 1909, "unasked": 1908, "udp": 1908, "syn": 1905}, "passed_of": {}, "sent_by": {"1": {"dns": 1905, "icmp": 1909, "unasked": 1908, "udp": 1908, "syn": 1905}}, "passed_by": {}, "capture_lost": 0}

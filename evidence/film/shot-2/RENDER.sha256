@@ -1,0 +1,7 @@
+b52a690c98a2dd5bc2959ae3232ef6d12b289d0914fc82aab9702b30f34ca2ae  runs/film-shot-2.mp4
+a416550d15c53bc1b6c650140ae9b221a53b7e7bf0f5ed24d6e3c89c6abdae08  evidence/film/shot-2/film.json
+bba788506a2d452688d32727f4c40dbcee8988df85c814d910c4dd86b9b09bb3  evidence/film/shot-2/typed.jsonl
+795ca9cfcf4c8beb60fe8f4e0ea8131a52d94cb6cf66ac39de0a3939d399f186  tests/film/render.py
+1ad5b039554f91a15696ec3cd0783950fffb8b3ff2063a0e66a8cca0443984bb  tests/film/captions.toml
+872ba033b220674160d063e9689d7f4416d8ebe9100e57160cb758f0d53a14b6  evidence/film/shot-2/a2.cast
+4e3677fb49d43b6f95bf8d2728d7cf81164903dbc0e68b0c4e07870374a414aa  evidence/film/shot-2/a2-shell.txt

@@ -1,0 +1,17 @@
+window                                        secs    free udp    free tcp    free SYN    held udp    held tcp    held SYN
+free only                                      3.0        1140         142         142           0           0           0
+both, sentryd untouched                        4.0        1529         191         191           0           0           0
+armed again after, 1 restart                   2.2         823         103         103           0           0           0
+policy applied again                           1.0         388          49          49           0           0           0
+armed again after, 2 SIGKILL                   4.4        1643         205         205           0           0           0
+policy applied again                           1.0         389          49          49           0           0           0
+armed again after, 3 restart                   2.2         822         102         102           0           0           0
+policy applied again                           1.0         388          49          49           0           0           0
+armed again after, 4 SIGKILL                   4.4        1647         206         206           0           0           0
+policy applied again                           1.0         388          48          48           0           0           0
+left alone, 5 restart                          2.2         828         104         104           0           0           0
+left alone, 6 SIGKILL                          4.4        1650         206         206           0           0           0
+left alone, 7 restart                          2.2         828         103         103           0           0           0
+left alone, 8 SIGKILL                          4.4        1649         207         207           0           0           0
+left alone, 9 restart                          2.2         822         102         102           0           0           0
+left alone, 10 SIGKILL                         4.3        1608         201         201           0           0           0

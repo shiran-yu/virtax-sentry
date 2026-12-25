@@ -1,0 +1,10 @@
+Exception ignored in ssl servername callback while decoding name b'good.\xfeapwire.test':
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/ssl.py", line 951, in do_handshake
+    self._sslobj.do_handshake()
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xfe in position 5: ordinal not in range(128)
+Exception ignored in ssl servername callback while decoding name b'evil.tapwire.\xd3xst':
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/ssl.py", line 951, in do_handshake
+    self._sslobj.do_handshake()
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xd3 in position 13: ordinal not in range(128)

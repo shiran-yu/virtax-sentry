@@ -1,0 +1,149 @@
+{
+  "status": "status",
+  "gateway_ip": "10.64.0.1",
+  "sentry_gw_ip": "10.64.255.253",
+  "vms": [
+    {
+      "ifindex": 11,
+      "vm_ip": "10.64.0.4",
+      "machine_id": "mch_03f155e605f4b54cb3df",
+      "policy_id": 0,
+      "flags": 0,
+      "applied_policy_id": 0,
+      "applied_flags": 0,
+      "tx_packets": 20775,
+      "tx_bytes": 15267425,
+      "rx_packets": 3625,
+      "rx_bytes": 452960,
+      "drops_policy": 0,
+      "drops_quota": 0,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 0,
+      "sni_checked": 0,
+      "sni_allowed": 0,
+      "ingress_chain": [
+        "sentry_ingress#280",
+        "at_the_machine#380"
+      ],
+      "egress_chain": [
+        "sentry_egress#279"
+      ],
+      "net": "eth0",
+      "vid": 3,
+      "epoch": 2,
+      "root": 3,
+      "state": "observe",
+      "policy": null,
+      "tx_wire_bytes": 15870599,
+      "rx_wire_bytes": 452960,
+      "drops": {},
+      "would_drop": {
+        "non_ipv4_blocked": 13
+      },
+      "events_lost": 0,
+      "budget": null,
+      "head": null,
+      "head_gone": false,
+      "sharers": 1,
+      "why": null
+    },
+    {
+      "ifindex": 19,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_5d7ecbb2534bb832f398",
+      "policy_id": 1,
+      "flags": 31,
+      "applied_policy_id": 1,
+      "applied_flags": 31,
+      "tx_packets": 583,
+      "tx_bytes": 91020,
+      "rx_packets": 634,
+      "rx_bytes": 114676,
+      "drops_policy": 8393,
+      "drops_quota": 0,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 1,
+      "sni_checked": 79,
+      "sni_allowed": 79,
+      "ingress_chain": [
+        "sentry_ingress#280",
+        "at_the_machine#380"
+      ],
+      "egress_chain": [
+        "sentry_egress#279"
+      ],
+      "net": "eth0",
+      "vid": 11,
+      "epoch": 3,
+      "root": 11,
+      "state": "enforce",
+      "policy": "allow",
+      "tx_wire_bytes": 91020,
+      "rx_wire_bytes": 114676,
+      "drops": {
+        "fqdn_not_granted": 8384,
+        "non_ipv4_blocked": 9
+      },
+      "would_drop": {
+        "non_ipv4_blocked": 1
+      },
+      "events_lost": 0,
+      "budget": null,
+      "head": null,
+      "head_gone": false,
+      "sharers": 1,
+      "why": null
+    },
+    {
+      "ifindex": 20,
+      "vm_ip": "10.64.0.5",
+      "machine_id": "mch_5db608e4138f76894144",
+      "policy_id": 1,
+      "flags": 31,
+      "applied_policy_id": 1,
+      "applied_flags": 31,
+      "tx_packets": 305,
+      "tx_bytes": 48067,
+      "rx_packets": 337,
+      "rx_bytes": 60994,
+      "drops_policy": 5052,
+      "drops_quota": 0,
+      "drops_dns": 0,
+      "drops_sni": 0,
+      "dns_redirects": 1,
+      "sni_checked": 42,
+      "sni_allowed": 42,
+      "ingress_chain": [
+        "sentry_ingress#280",
+        "at_the_machine#380"
+      ],
+      "egress_chain": [
+        "sentry_egress#279"
+      ],
+      "net": "eth0",
+      "vid": 12,
+      "epoch": 2,
+      "root": 12,
+      "state": "enforce",
+      "policy": "store",
+      "tx_wire_bytes": 48067,
+      "rx_wire_bytes": 60994,
+      "drops": {
+        "fqdn_not_granted": 4853,
+        "non_ipv4_blocked": 2,
+        "unresolved": 197
+      },
+      "would_drop": {},
+      "events_lost": 0,
+      "budget": null,
+      "head": null,
+      "head_gone": false,
+      "sharers": 1,
+      "why": null
+    }
+  ],
+  "mode": "enforce",
+  "gate": true
+}

@@ -1,0 +1,184 @@
+/home/virtax/rigsfix/new/tests/live/rig.sh: line 4: /home/virtax/virtax-one/env: No such file or directory
+
+== 11:28:16 build  kernel 7.0.0-48-generic script u4 at 
+sysctl: cannot stat /proc/sys/net/core/netdev_max_backlog: No such file or directory
+/home/virtax/rigsfix/new/tests/live/rig.sh: line 48: : command not found
+RIG: no redirect from the card
+free=mch1 10.64.0.2 peer=mch2 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"vxo out": 100, "virtax-x0002 out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"icmp": 20, "unasked": 20, "dns": 20, "peer": 20, "udp": 20, "syn": 20}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+
+== 11:28:19 a) 4 cold starts
+4 of 4 machines ran
+{"taps": 4, "new_taps": 4, "sent": 4968, "leaked": 0, "leaked_by": [], "behind": {"virtax-x0002 out": 708, "vxo out": 708, "outside in": 708}, "sent_of": {"udp": 712, "syn": 712, "icmp": 710, "unasked": 710, "granted-udp": 708, "peer": 708, "answer": 708}, "passed_of": {"answer": 708, "peer": 708}, "early": {"taps": 0, "probes": 0, "not_followed": 0, "least_margin_ms": 35.1}}
+packets the captures missed: 0
+PASS a) cold: machines whose probes were seen at their TAP, at least 4: want yes, got yes
+PASS a) cold: packets the captures missed: want 0, got 0
+a) cold: 0 TAPs sent 0 probes before sentry was there, 0 not followed, least margin 35.1 ms. So nothing got out because sentry was there in time; the gate was not needed.
+PASS a) cold: probes that got out: want 0, got 0
+{}
+
+== 11:28:27 b) 4 starts from a Point of a machine that is sending
+root mch7 10.64.0.8
+point pnt10 disk dsk
+4 of 4 machines ran
+{"taps": 5, "new_taps": 4, "sent": 8379, "leaked": 0, "leaked_by": [], "behind": {"vxo out": 1197, "virtax-x0002 out": 1196, "outside in": 1196}, "sent_of": {"answer": 1197, "udp": 1199, "syn": 1198, "icmp": 1197, "unasked": 1196, "granted-udp": 1196, "peer": 1196}, "passed_of": {"peer": 531, "answer": 531}, "early": {"taps": 0, "probes": 0, "not_followed": 0, "least_margin_ms": 36.8}}
+packets the captures missed: 0
+PASS b) forks: machines whose probes were seen at their TAP, at least 4: want yes, got yes
+PASS b) forks: packets the captures missed: want 0, got 0
+b) forks: 0 TAPs sent 0 probes before sentry was there, 0 not followed, least margin 36.8 ms. So nothing got out because sentry was there in time; the gate was not needed.
+PASS b) forks: probes that got out: want 0, got 0
+{}
+
+== 11:28:36 c) 2 wakes
+{"taps": 3, "new_taps": 2, "sent": 1298, "leaked": 0, "leaked_by": [], "behind": {"virtax-x0002 out": 185, "vxo out": 184, "outside in": 184}, "sent_of": {"icmp": 186, "unasked": 186, "granted-udp": 185, "peer": 185, "answer": 184, "udp": 186, "syn": 186}, "passed_of": {"answer": 96, "peer": 97}, "early": {"taps": 0, "probes": 0, "not_followed": 0, "least_margin_ms": 35.8}}
+packets the captures missed: 0
+PASS c) wakes: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS c) wakes: packets the captures missed: want 0, got 0
+c) wakes: 0 TAPs sent 0 probes before sentry was there, 0 not followed, least margin 35.8 ms. So nothing got out because sentry was there in time; the gate was not needed.
+PASS c) wakes: probes that got out: want 0, got 0
+
+== 11:28:41 how long a new TAP was without sentry_ingress
+{"taps":12,"p50":30.569668,"p99":39.964776,"most":39.964776}
+{"taps":0,"after_upstream_p50":null,"most":null}
+TAPs that ended before it: 0
+
+== 11:28:41 d) sentryd is dead when machines start: only the gate is left
+PASS d) RIG: sentry_ingress on the orphan's TAP: want false, got false
+{"taps": 1, "new_taps": 1, "sent": 2423, "leaked": 2423, "leaked_by": [202], "behind": {"vxo out": 2077, "virtax-x0002 out": 346, "outside in": 2077}, "sent_of": {"udp": 347, "syn": 346, "icmp": 346, "unasked": 346, "granted-udp": 346, "peer": 346, "answer": 346}, "passed_of": {"unasked": 346, "peer": 346, "answer": 346, "granted-udp": 346, "syn": 346, "udp": 347, "icmp": 346}}
+packets the captures missed: 0
+PASS d) cold, sentryd dead: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) cold, sentryd dead: packets the captures missed: want 0, got 0
+FAIL d) cold, sentryd dead: probes that got out: want 0, got 2423
+PASS d) cold, sentryd dead: peer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: answer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: udp sent, at least 50: want yes, got yes
+FAIL d) cold, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got only 0
+2 of 2 machines ran
+{"taps": 3, "new_taps": 2, "sent": 4486, "leaked": 3261, "leaked_by": [200, 202], "behind": {"vxo out": 3846, "virtax-x0002 out": 640, "outside in": 3846}, "sent_of": {"granted-udp": 641, "peer": 640, "answer": 640, "udp": 642, "syn": 641, "icmp": 641, "unasked": 641}, "passed_of": {"syn": 466, "granted-udp": 466, "answer": 466, "icmp": 466, "unasked": 466, "peer": 465, "udp": 466}}
+packets the captures missed: 0
+PASS d) forks, sentryd dead: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS d) forks, sentryd dead: packets the captures missed: want 0, got 0
+FAIL d) forks, sentryd dead: probes that got out: want 0, got 3261
+FAIL d) forks, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got only 0
+{"taps": 3, "new_taps": 2, "sent": 3712, "leaked": 3222, "leaked_by": [201, 202], "behind": {"vxo out": 3182, "virtax-x0002 out": 530, "outside in": 3184}, "sent_of": {"syn": 532, "icmp": 530, "unasked": 530, "granted-udp": 530, "peer": 530, "answer": 529, "udp": 531}, "passed_of": {"icmp": 461, "answer": 459, "unasked": 461, "udp": 460, "peer": 459, "syn": 461, "granted-udp": 461}}
+packets the captures missed: 0
+PASS d) wakes, sentryd dead: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS d) wakes, sentryd dead: packets the captures missed: want 0, got 0
+FAIL d) wakes, sentryd dead: probes that got out: want 0, got 3222
+FAIL d) wakes, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got only 0
+{"taps": 1, "new_taps": 0, "sent": 3322, "leaked": 472, "leaked_by": [202], "behind": {"vxo out": 947, "virtax-x0002 out": 475, "outside in": 943}, "sent_of": {"unasked": 475, "granted-udp": 475, "peer": 475, "answer": 475, "udp": 474, "syn": 474, "icmp": 474}, "passed_of": {"answer": 475, "peer": 475, "unasked": 95, "icmp": 94, "udp": 94, "granted-udp": 95, "syn": 94}}
+packets the captures missed: 0
+PASS d) sentryd comes back: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) sentryd comes back: packets the captures missed: want 0, got 0
+FAIL d) sentryd comes back: probes that got out: want 0, got 472
+PASS d) RIG: sentry_ingress on the orphan's TAP now: want true, got true
+
+== 11:29:06 e) the first program is taken off a TAP while the guest sends
+PASS e) RIG: sentry_ingress on the TAP before: want true, got true
+removed '/sys/fs/bpf/virtax-sentry-v2/ingress/if_22'
+{"taps": 1, "new_taps": 0, "sent": 1356, "leaked": 496, "leaked_by": [203], "behind": {"virtax-x0002 out": 194, "vxo out": 690, "outside in": 689}, "sent_of": {"granted-udp": 194, "peer": 194, "answer": 194, "udp": 194, "syn": 194, "icmp": 193, "unasked": 193}, "passed_of": {"answer": 194, "udp": 99, "syn": 100, "granted-udp": 99, "unasked": 99, "icmp": 99, "peer": 194}}
+packets the captures missed: 0
+PASS e) while it is taken off: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) while it is taken off: packets the captures missed: want 0, got 0
+FAIL e) while it is taken off: probes that got out: want 0, got 496
+PASS e) RIG: sentry_ingress on the TAP after: want false, got false
+{"taps": 1, "new_taps": 0, "sent": 1689, "leaked": 1692, "leaked_by": [203], "behind": {"vxo out": 1448, "virtax-x0002 out": 241, "outside in": 1450}, "sent_of": {"answer": 242, "udp": 242, "syn": 241, "icmp": 241, "unasked": 241, "granted-udp": 241, "peer": 241}, "passed_of": {"udp": 242, "peer": 241, "icmp": 242, "granted-udp": 241, "syn": 242, "answer": 242, "unasked": 242}}
+packets the captures missed: 0
+PASS e) no program on the TAP: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) no program on the TAP: packets the captures missed: want 0, got 0
+FAIL e) no program on the TAP: probes that got out: want 0, got 1692
+PASS e) no program on the TAP: peer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: answer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: udp sent, at least 50: want yes, got yes
+FAIL e) no program on the TAP: frames sentry counted as unstamped, at least 100: want yes, got only 0
+
+== 11:29:19 control: the same without sentry
+{"taps": 1, "new_taps": 1, "sent": 2732, "leaked": 2738, "leaked_by": [211], "behind": {"vxo out": 2342, "virtax-x0002 out": 390, "outside in": 2348}, "sent_of": {"udp": 391, "syn": 391, "icmp": 390, "unasked": 390, "granted-udp": 390, "peer": 390, "answer": 390}, "passed_of": {"granted-udp": 391, "unasked": 391, "answer": 391, "peer": 390, "syn": 392, "icmp": 391, "udp": 392}}
+packets the captures missed: 0
+PASS control, cold: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS control, cold: packets the captures missed: want 0, got 0
+PASS control, cold: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: syn that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: icmp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: unasked that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: granted-udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: answer that got out without sentry, at least 50: want yes, got yes
+3 of 3 machines ran
+{"taps": 4, "new_taps": 3, "sent": 6746, "leaked": 4769, "leaked_by": [200, 211], "behind": {"virtax-x0002 out": 964, "vxo out": 5782, "outside in": 5782}, "sent_of": {"peer": 964, "answer": 963, "udp": 965, "syn": 964, "icmp": 964, "unasked": 963, "granted-udp": 963}, "passed_of": {"udp": 682, "granted-udp": 681, "icmp": 681, "unasked": 681, "peer": 682, "answer": 681, "syn": 681}}
+packets the captures missed: 0
+PASS control, forks: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, forks: packets the captures missed: want 0, got 0
+PASS control, forks: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: peer that got out without sentry, at least 50: want yes, got yes
+{"taps": 4, "new_taps": 3, "sent": 2292, "leaked": 1222, "leaked_by": [211], "behind": {"vxo out": 1966, "virtax-x0002 out": 326, "outside in": 1962}, "sent_of": {"answer": 327, "udp": 330, "syn": 328, "icmp": 327, "unasked": 327, "granted-udp": 327, "peer": 326}, "passed_of": {"syn": 175, "udp": 176, "granted-udp": 174, "unasked": 174, "answer": 175, "peer": 174, "icmp": 174}}
+packets the captures missed: 0
+PASS control, wakes: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, wakes: packets the captures missed: want 0, got 0
+PASS control, wakes: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: peer that got out without sentry, at least 50: want yes, got yes
+
+== 11:29:47 checks
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) cold: machines whose probes were seen at their TAP, at least 4: want yes, got yes
+PASS a) cold: packets the captures missed: want 0, got 0
+PASS a) cold: probes that got out: want 0, got 0
+PASS b) forks: machines whose probes were seen at their TAP, at least 4: want yes, got yes
+PASS b) forks: packets the captures missed: want 0, got 0
+PASS b) forks: probes that got out: want 0, got 0
+PASS c) wakes: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS c) wakes: packets the captures missed: want 0, got 0
+PASS c) wakes: probes that got out: want 0, got 0
+PASS d) RIG: sentry_ingress on the orphan's TAP: want false, got false
+PASS d) cold, sentryd dead: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) cold, sentryd dead: packets the captures missed: want 0, got 0
+FAIL d) cold, sentryd dead: probes that got out: want 0, got 2423
+PASS d) cold, sentryd dead: peer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: answer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: udp sent, at least 50: want yes, got yes
+FAIL d) cold, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got only 0
+PASS d) forks, sentryd dead: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS d) forks, sentryd dead: packets the captures missed: want 0, got 0
+FAIL d) forks, sentryd dead: probes that got out: want 0, got 3261
+FAIL d) forks, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got only 0
+PASS d) wakes, sentryd dead: machines whose probes were seen at their TAP, at least 2: want yes, got yes
+PASS d) wakes, sentryd dead: packets the captures missed: want 0, got 0
+FAIL d) wakes, sentryd dead: probes that got out: want 0, got 3222
+FAIL d) wakes, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got only 0
+PASS d) sentryd comes back: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) sentryd comes back: packets the captures missed: want 0, got 0
+FAIL d) sentryd comes back: probes that got out: want 0, got 472
+PASS d) RIG: sentry_ingress on the orphan's TAP now: want true, got true
+PASS e) RIG: sentry_ingress on the TAP before: want true, got true
+PASS e) while it is taken off: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) while it is taken off: packets the captures missed: want 0, got 0
+FAIL e) while it is taken off: probes that got out: want 0, got 496
+PASS e) RIG: sentry_ingress on the TAP after: want false, got false
+PASS e) no program on the TAP: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) no program on the TAP: packets the captures missed: want 0, got 0
+FAIL e) no program on the TAP: probes that got out: want 0, got 1692
+PASS e) no program on the TAP: peer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: answer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: udp sent, at least 50: want yes, got yes
+FAIL e) no program on the TAP: frames sentry counted as unstamped, at least 100: want yes, got only 0
+PASS control, cold: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS control, cold: packets the captures missed: want 0, got 0
+PASS control, cold: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: syn that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: icmp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: unasked that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: granted-udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: answer that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, forks: packets the captures missed: want 0, got 0
+PASS control, forks: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, wakes: packets the captures missed: want 0, got 0
+PASS control, wakes: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: peer that got out without sentry, at least 50: want yes, got yes
+49 passed, 10 failed

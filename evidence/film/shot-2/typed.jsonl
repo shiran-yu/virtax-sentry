@@ -1,0 +1,7 @@
+{"shot":"a2","at":1.006910800933838,"time":1797940614.543628221,"what":"vx machine exec --no-terminal $root -- wget -T 2 -qO- http://198.51.100.2"}
+{"shot":"a2","at":6.49467396736145,"time":1797940620.031391305,"what":"for n in f1 f2 f3 f4; do"}
+{"shot":"a2","at":6.8929383754730225,"time":1797940620.429655726,"what":"  vx machine create ${disk[$n]} --point $point --name $n --net eth0=$net >/dev/null"}
+{"shot":"a2","at":7.469980239868164,"time":1797940621.006697614,"what":"done"}
+{"shot":"a2","at":10.210060596466064,"time":1797940623.746778081,"what":"vx machine exec --no-terminal $f1 -- wget -T 2 -qO- http://198.51.100.2"}
+{"shot":"a2","at":16.194907188415527,"time":1797940629.731624541,"what":"over budget"}
+{"shot":"a2","at":22.113677501678467,"time":1797940635.650394785,"what":"cut"}

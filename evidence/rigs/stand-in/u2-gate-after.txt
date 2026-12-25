@@ -1,0 +1,97 @@
+/home/virtax/rigsfix/new/tests/live/rig.sh: line 4: /home/virtax/virtax-one/env: No such file or directory
+
+== 11:38:10 build  kernel 7.0.0-48-generic script u2 at 
+sysctl: cannot stat /proc/sys/net/core/netdev_max_backlog: No such file or directory
+/home/virtax/rigsfix/new/tests/live/rig.sh: line 48: : command not found
+RIG: no redirect from the card
+free=mch1 10.64.0.2 held=mch2 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"vxo out": 100, "virtax-x0002 out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"dns": 20, "peer": 20, "syn": 20, "icmp": 20, "unasked": 20, "udp": 20}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+
+== 11:38:16 a) published ports, asked from outside 2 times
+      2 hello from virtax-dev
+      2 curl: (28) Connection timed out after 3003 milliseconds
+PASS a) RIG: free machine answers on its published port: want 2, got 2
+FAIL a) held machine answers on its published port: want 2, got 0
+
+== 11:38:24 b) machine to machine by name
+FAIL b) RIG: free calls itself by name: want http free:8080: 2 of 2, got http free:8080: 0 of 2
+FAIL b) free calls held: want http held:8080: 2 of 2, got http held:8080: 0 of 2
+FAIL b) held calls free: want http free:8080: 2 of 2, got http free:8080: 0 of 2
+example.org gaierror
+free: found 0, questions that went further: 0
+FAIL b) RIG: free resolves the name that held may not: want 1, got 0
+FAIL b) RIG: questions seen for it, at least 1: want yes, got only 0
+example.com gaierror
+allowed: found 0, questions that went further: 0
+FAIL b) held resolves the allowed name: want 1, got 0
+FAIL b) RIG: questions seen for the allowed name, at least 1: want yes, got only 0
+example.org gaierror
+denied: found 0, questions that went further: 0
+PASS b) held resolves a name not allowed: want 0, got 0
+PASS b) questions for it that left the node's machines: want 0, got 0
+
+== 11:38:31 c) a download of 6 s through a grant of 5 s
+{"status": "ok"}
+grants half way: []
+tls example.com: 0 of 1 {'TimeoutError': 1}
+got 0 of 1200000 in 15.01 s, longest pause 0.00 s, TimeoutError, checksum differs
+FAIL c) the open download came whole: want got 1200000 checksum matches, got got 0 checksum differs
+PASS c) a new connection after the grant ended: want 0 of 1, got 0 of 1
+
+== 11:38:46 d) another policy in the middle of a download
+{"status": "ok"}
+{"status":"armed","protocol":"new","epoch":0}
+arm took 52 ms
+got 0 of 6000000 in 15.18 s, longest pause 0.00 s, TimeoutError, checksum differs
+Traceback (most recent call last):
+  File "/home/virtax/rigsfix/new/tests/live/ledger.py", line 207, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/home/virtax/rigsfix/new/tests/live/ledger.py", line 196, in main
+    elif what == "cut": out = cut(logs, *sys.argv[3:5]); print(json.dumps(out))
+                              ^^^
+UnboundLocalError: cannot access local variable 'cut' where it is not associated with a value
+jq: error: Could not open file /home/virtax/rigsfix/new/logs/u2/bump/cut.json: No such file or directory
+FAIL d) RIG: bytes the guest had before the new policy, of about 1.2 MB, at least 800000: want yes, got only nothing
+jq: error: Could not open file /home/virtax/rigsfix/new/logs/u2/bump/cut.json: No such file or directory
+FAIL d) new bytes to the guest later than 1 s after it was in force: want 0, got 
+jq: error: Could not open file /home/virtax/rigsfix/new/logs/u2/bump/cut.json: No such file or directory
+FAIL d) packets the captures missed: want 0, got 
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":[]}
+
+== 11:39:04 e) bytes counted by sentry against bytes on the wire, 100000 each
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+TSO on: wire 0 sentry 0 difference 0
+PASS e) TSO on: bytes on the wire that sentry did not count: want 0, got 0
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+TSO off: wire 70 sentry 0 difference 70
+FAIL e) TSO off: bytes on the wire that sentry did not count: want 0, got 70
+frames lost between the TAP and the outside: vxo 0 vxi 0
+
+== 11:39:27 checks
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: free machine answers on its published port: want 2, got 2
+FAIL a) held machine answers on its published port: want 2, got 0
+FAIL b) RIG: free calls itself by name: want http free:8080: 2 of 2, got http free:8080: 0 of 2
+FAIL b) free calls held: want http held:8080: 2 of 2, got http held:8080: 0 of 2
+FAIL b) held calls free: want http free:8080: 2 of 2, got http free:8080: 0 of 2
+FAIL b) RIG: free resolves the name that held may not: want 1, got 0
+FAIL b) RIG: questions seen for it, at least 1: want yes, got only 0
+FAIL b) held resolves the allowed name: want 1, got 0
+FAIL b) RIG: questions seen for the allowed name, at least 1: want yes, got only 0
+PASS b) held resolves a name not allowed: want 0, got 0
+PASS b) questions for it that left the node's machines: want 0, got 0
+FAIL c) the open download came whole: want got 1200000 checksum matches, got got 0 checksum differs
+PASS c) a new connection after the grant ended: want 0 of 1, got 0 of 1
+FAIL d) RIG: bytes the guest had before the new policy, of about 1.2 MB, at least 800000: want yes, got only nothing
+FAIL d) new bytes to the guest later than 1 s after it was in force: want 0, got 
+FAIL d) packets the captures missed: want 0, got 
+PASS e) TSO on: bytes on the wire that sentry did not count: want 0, got 0
+FAIL e) TSO off: bytes on the wire that sentry did not count: want 0, got 70
+6 passed, 13 failed

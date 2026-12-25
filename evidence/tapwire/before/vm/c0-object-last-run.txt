@@ -1,0 +1,51 @@
+e06d4bf5953ce836bab475e43cda13d059ecd48c600e25230b8b0abba3f1b00f  sentry-tapwire
+aef12164aef2621db21bef4601332440fdb55e05c94d4e5c61c3c359ad5be3fc  sentry-ebpf
+3a3a09f48eb61f79f17670d5730315d36e735c348c2958d2c7950b230fc13c03  c0-ebpf
+SENTRY_NODE
+key:
+00 00 00 00
+value:
+01 00 40 0a fd ff 40 0a  00 00 ff ff 00 00 00 5e
+00 00 00 ff 00 00 00 00  00 00 00 00 c8 00 d0 00
+8c 00 8e 00 80 00 05 00
+Found 1 element
+SENTRY_TAPS_V2
+key:
+02 00 00 00
+value:
+01 00 00 00 02 00 40 0a  1f 00 00 00 01 00 00 00
+01 00 00 00 02 00 00 00  00 00 00 00 00 00 00 00
+Found 1 element
+SENTRY_GRANTS
+key:
+01 00 00 00 0a 64 33 c6
+value:
+de 4f 3a 1e b3 7e 1f ff  ff ff ff ff ff ff ff ff
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+Found 1 element
+SENTRY_FLOWS_MADE
+key: 01 00 00 00  value: 00 00 00 00 00 00 00 00
+Found 1 element
+object c0-ebpf
+kernel 7.0.0-48-generic
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+all                  16079   16079         0        0   16079       0       0   160721       0           0       0
+Error: tail call
+object c0-ebpf
+kernel 7.0.0-48-generic
+seed 1  step 1  4 rigs  163 s
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+all                  65193    4607       329      135   60210    4963   19097   888652       0           0       0
+a13dee4587462f4d57c8e0ad81af7d80  -
+object sentry-ebpf
+kernel 7.0.0-48-generic
+seed 1  step 1  4 rigs  99 s
+family             hostile  DENIED  nameless  not TLS  honest    late  BROKEN   frames    k!=u unaccounted  oracle
+all                  65193    4607       329      135   60210    4963   19097   888652       0           0       0
+a13dee4587462f4d57c8e0ad81af7d80  -
+vx-ingress (id: 0)
+virtax-ingress
+virtax-net
+virtax-single-node

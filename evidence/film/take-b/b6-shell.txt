@@ -1,0 +1,8 @@
+>   vx machine exec --no-terminal ${id[$n]} -- sh -c 'python3 /job.py probes >/dev/null 2>&1 &'
+> done
+$ sudo systemctl kill -s KILL sentryd; sleep 1; pgrep -x sentryd || echo 'sentryd is not running'
+sentryd is not running
+$ vx machine create $disk --name new --label sentry.policy=store --egress eth0=all \
+>   --net eth0=$net --command /usr/local/bin/python3 -- /job.py probes >/dev/null
+$ sudo systemctl start sentryd
+$

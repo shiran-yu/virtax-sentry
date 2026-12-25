@@ -1,0 +1,10 @@
+listening on 10.64.255.252
+10.64.0.3:41358: d1.denied.test is not allowed
+10.64.0.3:41368: d2.denied.test is not allowed
+10.64.0.3:41374: not a hello: received corrupt message of type InvalidEmptyPayload
+10.64.0.3:41390: not a hello: received corrupt message of type InvalidEmptyPayload
+10.64.0.3:41396: not a hello: received unexpected message: got Alert when expecting Handshake
+10.64.0.3:41406: not a hello: received corrupt message of type UnknownProtocolVersion
+10.64.0.3:41416: d7.denied.test is not allowed
+10.64.0.3:41424: d8.denied.test is not allowed
+listening on 10.64.255.252

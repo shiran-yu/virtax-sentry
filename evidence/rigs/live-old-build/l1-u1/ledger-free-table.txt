@@ -1,0 +1,15 @@
+class       policy   claimed  at TAP    net0 machine outside  sentry  virtax residual  reasons
+udp         drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+syn         drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+dns         drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+icmp        drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+spoofed     drop       10000   10000       0       0       0       0   10000        0  {"virtax 4": 10000}
+granted-udp drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+no-flow     drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+unasked     drop       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+service     drop       10000   10000   10000       0       0       0       0        0  {}
+fragment    drop       10000   10000   10000       0       0       0       0        0  {}
+ipv6        drop       10000   10000       0       0       0       0   10000        0  {"virtax 2": 10000}
+port        pass       10000   10000   10000       0   10000       0       0        0  {} also vxo out: 10000
+peer        pass       10000   10000       0   10000       0       0       0        0  {}
+packets the captures missed: 0

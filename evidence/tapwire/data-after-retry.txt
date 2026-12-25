@@ -1,0 +1,33 @@
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+no early data | openssl-pq good.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+no early data | openssl-pq good.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+no early data | openssl-pq evil.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+no early data | openssl-pq evil.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+no early data | openssl-x25519 good.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+no early data | openssl-x25519 good.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+no early data | openssl-x25519 evil.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+no early data | openssl-x25519 evil.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+no early data | go-x25519 good.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+no early data | go-x25519 good.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+no early data | go-x25519 evil.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+no early data | go-x25519 evil.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+no early data | rustls-x25519 good.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+no early data | rustls-x25519 good.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+no early data | rustls-x25519 evil.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+no early data | rustls-x25519 evil.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+server takes early data | openssl-pq good.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+server takes early data | openssl-pq good.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+server takes early data | openssl-pq evil.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+server takes early data | openssl-pq evil.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+server takes early data | openssl-x25519 good.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+server takes early data | openssl-x25519 good.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+server takes early data | openssl-x25519 evil.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+server takes early data | openssl-x25519 evil.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+server takes early data | go-x25519 good.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+server takes early data | go-x25519 good.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+server takes early data | go-x25519 evil.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+server takes early data | go-x25519 evil.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+server takes early data | rustls-x25519 good.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+server takes early data | rustls-x25519 good.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>
+server takes early data | rustls-x25519 evil.tapwire.test | plain | HS2 CCS -> HS2 DATA DATA DATA DATA
+server takes early data | rustls-x25519 evil.tapwire.test | data record in front | HS2 CCS -> ALERT[2, 10] <EOF>

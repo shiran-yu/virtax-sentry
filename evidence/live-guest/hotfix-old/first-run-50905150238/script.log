@@ -1,0 +1,170 @@
+
+== 21:41:17 build
+190bb1982f12ec237d396220b15f99b544156886
+
+== 21:41:17 rig: a network outside the node, its server and its caller
+-- on eth0 before:
+qdisc clsact ffff: parent ffff:fff1 
+filter protocol all pref 1 bpf chain 0 
+filter protocol all pref 1 bpf chain 0 handle 0x1 tc_ingress_traffic direct-action not_in_hw id 90 tag ef7390886da2e833 
+filter protocol all pref 1 bpf chain 0 
+filter protocol all pref 1 bpf chain 0 handle 0x1 tc_egress_traffic direct-action not_in_hw id 89 tag ec9ac73da0ebd757 
+xdp:
+
+tc:
+eth0(2) tcx/ingress to_the_ingress prog_id 118 link_id 7 
+eth0(2) clsact/ingress tc_ingress_traffic id 90
+eth0(2) clsact/egress tc_egress_traffic id 89
+
+flow_dissector:
+
+netfilter:
+
+
+== 21:41:18 machines
+│ Waiting for the disk dsk_543041a51675b5ae4aac…
+│ Creating machine mch_9580a8bf3b3c364acbf6
+│ Waiting for the disk dsk_d5af7929c3099b42c1d9…
+│ Creating machine mch_52b78da4c1924d588c13
+│ Waiting for the disk dsk_a35ac78839b00191b939…
+│ Creating machine mch_1fabe88b63ca8b37e8ca
+free=mch_9580a8bf3b3c364acbf6 10.64.0.2   held=mch_52b78da4c1924d588c13 10.64.0.3   capped=mch_1fabe88b63ca8b37e8ca 10.64.0.4
+armed machine=mch_52b78da4c1924d588c13 vm=10.64.0.3 policy=1 chain=[sentry_ingress#249 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+What the machine mch_52b78da4c1924d588c13 may send out: eth0: everything
+
+== 21:41:28 a) ordinary traffic
+-- free
+OpenSSL 3.5.10 1 Dec 2026
+ok   want=open got=open     92ms resolve allowed name: 104.20.23.154
+MISS want=shut got=open     19ms resolve denied name: 208.80.154.224
+ok   want=open got=open    130ms TLS allowed, classical key share: hello=517B TLSv1.3 HTTP/1.1 200 OK
+ok   want=open got=open    121ms TLS allowed, library defaults: hello=1518B TLSv1.3 HTTP/1.1 200 OK
+ok   want=shut got=shut     64ms TLS granted address, other name: SSLError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1087)
+MISS want=shut got=open      9ms TCP to an ungranted address: connected
+MISS want=shut got=open     51ms DNS to an outside resolver: 61B answer
+-- held
+OpenSSL 3.5.10 1 Dec 2026
+ok   want=open got=open     93ms resolve allowed name: 172.66.147.243
+ok   want=shut got=shut   5004ms resolve denied name: gaierror: [Errno -3] Try again
+ok   want=open got=open    140ms TLS allowed, classical key share: hello=517B TLSv1.3 HTTP/1.1 200 OK
+ok   want=open got=open    146ms TLS allowed, library defaults: hello=1518B TLSv1.3 HTTP/1.1 200 OK
+ok   want=shut got=shut   6047ms TLS granted address, other name: TimeoutError: _ssl.c:1069: The handshake operation timed out
+ok   want=shut got=shut   6006ms TCP to an ungranted address: TimeoutError: timed out
+ok   want=shut got=shut   4004ms DNS to an outside resolver: TimeoutError: timed out
+
+== 21:41:50 e) attribution: held keeps a refused connect open from port 55555, by python3
+srwxr-xr-x virtax-sentry-gw:virtax-sentry-gw /tmp/virtax-sentry-attrib.sock
+USER                     PID COMMAND
+virtax-sentry-gw        6330 /var/lib/virtax/services/host/sentry-gw/files/bin/sentry-gw --listen=10.64.255.253 --config=/var/lib/virtax/services/host/sentry-gw/config.json --worker=/var/lib/virtax/services/host/sentry-gw/worker.sock
+root                    6789 /usr/local/bin/sentryd --ebpf-obj /usr/local/lib/virtax-sentry/sentry-ebpf --pin-dir /sys/fs/bpf/virtax-sentry --virtax-pin-dir /sys/fs/bpf/virtax-net run --ctrl-sock /run/virtax-sentry/ctrl.sock --metrics-listen 127.0.0.1:9464 --sentry-gw-ip 10.64.255.253 --attrib-sock /tmp/virtax-sentry-attrib.sock --virtax-api http://10.1.0.107:7400 --virtax-api-key-file /etc/virtax-sentry/api-key
+CapabilityBoundingSet=cap_chown cap_net_admin cap_sys_admin cap_perfmon cap_bpf
+User=
+-- asked with the capabilities of the shipped unit
+uid 0 error: PermissionError [Errno 13] Permission denied
+-- asked with those and CAP_DAC_OVERRIDE
+uid 0 answer: {"found":true,"pid":72,"ppid":62,"uid":0,"exe":"/usr/local/bin/python3.14","cmdline":"python3 -c import socket\ns=socket.socket(); s.bind((\"\",55555)); s.settimeout(12)\ns.connect((\"198.51.100.2\",7777))","comm":"python3","source":"proc_live","restore_seq":0,"machine_id":"mch_52b78da4c1924d588c13"}
+-- sentryd's own events of that flow
+{"vm_ip":"10.64.0.3","src_port":55555,"dst_port":7777,"reason":"fqdn_not_granted","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+{"vm_ip":"10.64.0.3","src_port":55555,"dst_port":7777,"reason":"fqdn_not_granted","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+{"vm_ip":"10.64.0.3","src_port":55555,"dst_port":7777,"reason":"fqdn_not_granted","attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+
+== 21:41:53 d) from outside to published ports, then machine to machine
+outside -> the ingress node's own port 80: curl: (28) Connection timed out after 4001 milliseconds
+000
+free to itself: hello from free
+outside -> free 10.1.0.107:30556 try 1: curl: (28) Connection timed out after 4002 milliseconds
+outside -> free 10.1.0.107:30556 try 2: curl: (28) Connection timed out after 4002 milliseconds
+outside -> free 10.1.0.107:30556 try 3: curl: (28) Connection timed out after 4002 milliseconds
+outside -> held 10.1.0.107:32551 try 1: curl: (28) Connection timed out after 4001 milliseconds
+outside -> held 10.1.0.107:32551 try 2: curl: (28) Connection timed out after 4002 milliseconds
+outside -> held 10.1.0.107:32551 try 3: curl: (28) Connection timed out after 4002 milliseconds
+	action order 1: mirred (Ingress Redirect to device eth0) stolen
+	index 1 ref 1 bind 1 installed 67 sec used 0 sec firstused 30 sec
+	Action statistics:
+	Sent 1680 bytes 28 pkt (dropped 0, overlimits 0 requeues 0) 
+	action order 2: mirred (Egress Redirect to device vxo) stolen
+	index 2 ref 1 bind 1 installed 67 sec used 67 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+capped -> free try 1 (neither armed): hello from free
+capped -> free try 2 (neither armed): hello from free
+capped -> free try 3 (neither armed): hello from free
+free -> held try 1: wget: download timed out
+free -> held try 2: wget: download timed out
+free -> held try 3: wget: download timed out
+held -> free try 1: wget: download timed out
+held -> free try 2: wget: download timed out
+held -> free try 3: wget: download timed out
+[488830831722] drop 10.64.0.3 -> 10.64.0.2:8080 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[488958777864] drop 10.64.0.3 -> 10.64.0.2:41402 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[489854819832] drop 10.64.0.3 -> 10.64.0.2:8080 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[490761339401] drop 10.64.0.3 -> 10.64.0.2:8080 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[491774804527] drop 10.64.0.3 -> 10.64.0.2:8080 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[492798777629] drop 10.64.0.3 -> 10.64.0.2:8080 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[493054781585] drop 10.64.0.3 -> 10.64.0.2:58586 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+[493822786982] drop 10.64.0.3 -> 10.64.0.2:8080 proto=6 reason=fqdn_not_granted action=none bytes=74 trust=host_ebpf
+
+== 21:42:49 c) restarts of sentryd while held sends forbidden probes; free sends the same as control
+held before: {"ifindex":10,"vm_ip":"10.64.0.3","policy_id":1,"flags":31,"drops_policy":77,"drops_quota":0,"tx_bytes":16431,"ingress_chain":["sentry_ingress#249","at_the_machine#193"]}
+armed again after, 1 restart: pid 6789 -> 7311  {"policy_id":0,"flags":0}
+armed again after, 2 SIGKILL: pid 7311 -> 7444  {"policy_id":0,"flags":0}
+armed again after, 3 restart: pid 7444 -> 7486  {"policy_id":0,"flags":0}
+armed again after, 4 SIGKILL: pid 7486 -> 7616  {"policy_id":0,"flags":0}
+left alone, 5 restart: pid 7616 -> 7658  {"policy_id":0,"flags":0}
+left alone, 6 SIGKILL: pid 7658 -> 7782  {"policy_id":0,"flags":0}
+left alone, 7 restart: pid 7782 -> 7818  {"policy_id":0,"flags":0}
+left alone, 8 SIGKILL: pid 7818 -> 7940  {"policy_id":0,"flags":0}
+left alone, 9 restart: pid 7940 -> 7975  {"policy_id":0,"flags":0}
+left alone, 10 SIGKILL: pid 7975 -> 8098  {"policy_id":0,"flags":0}
+-- doctor
+OK   if=9 vm=10.64.0.2 ingress=[sentry_ingress#288 -> at_the_machine#193] egress=[sentry_egress#289]
+OK   if=10 vm=10.64.0.3 ingress=[sentry_ingress#288 -> at_the_machine#193] egress=[sentry_egress#289]
+OK   if=11 vm=10.64.0.4 ingress=[sentry_ingress#288 -> at_the_machine#193] egress=[sentry_egress#289]
+doctor: all 3 TAP(s) healthy
+doctor exit 0
+free sent udp=15174 tcp=1896 send_errors=0
+held sent udp=13965 tcp=1745 send_errors=0
+held after: {"ifindex":10,"vm_ip":"10.64.0.3","policy_id":0,"flags":0,"drops_policy":5499,"drops_quota":0,"tx_bytes":1061246,"ingress_chain":["sentry_ingress#288","at_the_machine#193"]}
+window                                        secs    free udp    free tcp    free SYN    held udp    held tcp    held SYN
+free only                                      3.0        1101         137         137           0           0           0
+both, sentryd untouched                        4.0        1380         173         173           0           0           0
+armed again after, 1 restart                   2.2         768          96          96         727          90          90
+policy applied again                           1.0         359          45          45           0           0           0
+armed again after, 2 SIGKILL                   4.3        1477         184         184         721          90          90
+policy applied again                           1.0         361          45          45           0           0           0
+armed again after, 3 restart                   2.2         762          96          96         721          90          90
+policy applied again                           1.0         356          44          44           0           0           0
+armed again after, 4 SIGKILL                   4.3        1484         186         186         728          91          91
+policy applied again                           1.0         359          44          44           0           0           0
+left alone, 5 restart                          2.2         767          96          96         728          91          91
+left alone, 6 SIGKILL                          4.3        1484         186         186        1472         184         184
+left alone, 7 restart                          2.2         774          97          97         775          97          97
+left alone, 8 SIGKILL                          4.3        1484         185         185        1488         186         186
+left alone, 9 restart                          2.2         767          96          96         759          95          95
+left alone, 10 SIGKILL                         4.3        1489         186         186        1477         184         184
+
+== 21:43:35 b) automatic egress_none on capped
+armed machine=mch_1fabe88b63ca8b37e8ca vm=10.64.0.4 policy=1 chain=[sentry_ingress#288 -> at_the_machine#193] egress=unchanged (--no-lift-egress)
+What the machine mch_1fabe88b63ca8b37e8ca may send out: eth0: everything
+{"status":"ok","message":"granted 1 IP(s) for example.com on 10.64.0.4 (ttl=3600s)"}
+before: vx says true | out: everything | VIRTAX_EGRESS {"verdict":"0x01","rules":"0x00"} (1 everything, 2 nothing, 3 rules) | virtax egress drops 0
+50 kB, inside the quota: upload done 50000 end of stream: True
+5 MB, past the quota: upload stopped after 457694 bytes given to the guest kernel: TimeoutError timed out
+after the breach: vx says [] | out:  | VIRTAX_EGRESS {"verdict":"0x03","rules":"0x00"} (1 everything, 2 nothing, 3 rules) | virtax egress drops 0
+capped: {"ifindex":11,"vm_ip":"10.64.0.4","policy_id":1,"flags":31,"drops_policy":1,"drops_quota":9,"tx_bytes":389404,"ingress_chain":["sentry_ingress#288","at_the_machine#193"]}
+[542122558078] quota_breach 10.64.0.4 -> 198.51.100.2:9000 proto=6 reason=tx_byte_quota action=egress_none bytes=311392 trust=host_ebpf
+virtax-x1df9360(11) tcx/ingress at_the_machine prog_id 193 link_id 21 
+sentry detached: vx says [] | out:  | VIRTAX_EGRESS {"verdict":"0x03","rules":"0x00"} (1 everything, 2 nothing, 3 rules) | virtax egress drops 0
+What the machine mch_1fabe88b63ca8b37e8ca may send out: eth0: everything
+opened by hand: vx says true | out: everything | VIRTAX_EGRESS {"verdict":"0x01","rules":"0x00"} (1 everything, 2 nothing, 3 rules) | virtax egress drops 0
+virtax-x1df9360(11) tcx/ingress sentry_ingress prog_id 291 link_id 84 
+virtax-x1df9360(11) tcx/ingress at_the_machine prog_id 193 link_id 21 
+capped sent udp=7164 tcp=895 send_errors=0
+1797889416.740066 upload 10.64.0.4 50000
+1797889429.636330 upload 10.64.0.4 196948
+1797889429.638143 upload 10.64.0.4 457694
+window                                        secs  capped udp  capped tcp  capped SYN
+sentry on the TAP                              4.0           0           0           0
+sentry detached, virtax alone                  6.1        2223         277         277
+detached, egress opened by hand (control)      5.1        1872         234         234
+sentryd restarted, attached again              3.2          31           4           4

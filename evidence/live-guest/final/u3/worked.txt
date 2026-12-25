@@ -1,0 +1,1 @@
+allowed connections that worked: 5904 of 6000; SYNs dropped for a port used less than 61 s before: 505

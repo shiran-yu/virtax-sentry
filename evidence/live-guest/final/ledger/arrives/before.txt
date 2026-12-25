@@ -1,0 +1,10 @@
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether 7c:ed:8d:87:ec:87 brd ff:ff:ff:ff:ff:ff\    alias Network Device\    altname enx7ced8d87ec87
+3: ens1: <BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP> mtu 1500 qdisc mq master eth0 state UP mode DEFAULT group default qlen 1000\    link/ether 7c:ed:8d:87:ec:87 brd ff:ff:ff:ff:ff:ff\    altname enp0s0
+4: docker0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc noqueue state DOWN mode DEFAULT group default \    link/ether 12:8d:e9:45:70:09 brd ff:ff:ff:ff:ff:ff
+5: vx-ing@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 72:63:f7:30:11:1e brd ff:ff:ff:ff:ff:ff link-netns vx-ingress
+6: virtax-net-tun: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 65465 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/ether ea:ac:72:87:4e:0b brd ff:ff:ff:ff:ff:ff
+7: virtax-net0: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+8: virtax-x496d957: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+9: virtax-xbcc0986: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc mq state UP mode DEFAULT group default qlen 1000\    link/ether 02:00:0a:40:00:01 brd ff:ff:ff:ff:ff:ff
+4242: vxo@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether b6:ea:dd:92:20:a7 brd ff:ff:ff:ff:ff:ff link-netns out

@@ -1,0 +1,51 @@
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_324bf2c9bb260637c323 eth0     10.64.0.2       observe     -               9.9 KiB    3.7 KiB        0         11 -                    sentry_ingress#324 -> at_the_machine#813
+mch_5b8fd4d024ad6f2312ac eth0     10.64.0.3       enforce     example.com     4.8 MiB   27.2 KiB     3204          7 tx 19.1 MiB/19.1 MiB rx - SPENT shared by 5 sentry_ingress#324 -> at_the_machine#813
+mch_78ecd97309a5d516c681 eth0     10.64.0.4       enforce     example.com     1.4 MiB   60.3 KiB     2002          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac shared by 5 sentry_ingress#324 -> at_the_machine#813
+mch_a15b1f5060bed700c6a2 eth0     10.64.0.6       enforce     example.com     3.4 MiB   28.6 KiB     2102          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac shared by 5 sentry_ingress#324 -> at_the_machine#813
+mch_7ff639044d7f576ea1a6 eth0     10.64.0.5       enforce     example.com     6.1 MiB   28.6 KiB     2102          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac shared by 5 sentry_ingress#324 -> at_the_machine#813
+mch_895e5890176048639f14 eth0     10.64.0.7       enforce     example.com     2.5 MiB   55.4 KiB     2065          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_5b8fd4d024ad6f2312ac shared by 5 sentry_ingress#324 -> at_the_machine#813
+[885657031960] sni_mismatch mch_78ecd97309a5d516c681 10.64.0.4:51230 -> 198.51.100.4:443 proto=6 reason=sni_not_allowed action=none bytes=1591 guest memory: off
+[885661278678] drop mch_78ecd97309a5d516c681 10.64.0.4:51230 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=193 guest memory: off
+[887121803917] drop mch_78ecd97309a5d516c681 10.64.0.4:51230 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=1464 and 2 more like it guest memory: off
+[888785806460] drop mch_78ecd97309a5d516c681 10.64.0.4:51230 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=1464 guest memory: off
+[889351555305] drop mch_a15b1f5060bed700c6a2 10.64.0.6:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[889867620864] drop mch_7ff639044d7f576ea1a6 10.64.0.5:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[889874454585] drop mch_78ecd97309a5d516c681 10.64.0.4:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[889954045533] drop mch_895e5890176048639f14 10.64.0.7:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[890465511158] quota_breach mch_a15b1f5060bed700c6a2 10.64.0.6:37232 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=egress_none bytes=20007816 guest memory: off
+[890465511158] drop mch_a15b1f5060bed700c6a2 10.64.0.6:37232 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=64374 guest memory: off
+[890466732124] drop mch_7ff639044d7f576ea1a6 10.64.0.5:33480 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=64374 guest memory: off
+[890466768881] drop mch_895e5890176048639f14 10.64.0.7:60420 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=64374 guest memory: off
+[890466891488] drop mch_78ecd97309a5d516c681 10.64.0.4:48800 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=64374 guest memory: off
+[891911594970] drop mch_a15b1f5060bed700c6a2 10.64.0.6:37232 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 and 6 more like it guest memory: off
+[891977900485] drop mch_7ff639044d7f576ea1a6 10.64.0.5:33480 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 and 9 more like it guest memory: off
+[892000481075] drop mch_895e5890176048639f14 10.64.0.7:60420 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 and 34 more like it guest memory: off
+[892049811070] drop mch_78ecd97309a5d516c681 10.64.0.4:48800 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 and 19 more like it guest memory: off
+[892113788835] drop mch_78ecd97309a5d516c681 10.64.0.4:51230 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=1464 guest memory: off
+[893575597164] drop mch_a15b1f5060bed700c6a2 10.64.0.6:37232 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[893641871193] drop mch_7ff639044d7f576ea1a6 10.64.0.5:33480 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[893664522055] drop mch_895e5890176048639f14 10.64.0.7:60420 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[893777855116] drop mch_78ecd97309a5d516c681 10.64.0.4:48800 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[896040086735] drop mch_324bf2c9bb260637c323 10.64.0.2:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[896839606453] drop mch_a15b1f5060bed700c6a2 10.64.0.6:37232 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[896969932804] drop mch_7ff639044d7f576ea1a6 10.64.0.5:33480 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[896992510649] drop mch_895e5890176048639f14 10.64.0.7:60420 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[897233886593] drop mch_78ecd97309a5d516c681 10.64.0.4:48800 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[898474718856] drop mch_a15b1f5060bed700c6a2 10.64.0.6:37232 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=66 guest memory: off
+[898502208552] drop mch_78ecd97309a5d516c681 10.64.0.4:48800 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=66 guest memory: off
+[898514038970] drop mch_7ff639044d7f576ea1a6 10.64.0.5:33480 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=66 guest memory: off
+[898521101680] drop mch_895e5890176048639f14 10.64.0.7:60420 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=66 guest memory: off
+[899089830770] drop mch_78ecd97309a5d516c681 10.64.0.4:51230 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=1464 guest memory: off
+[901517900075] drop mch_5b8fd4d024ad6f2312ac 10.64.0.3:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[901893495101] drop mch_78ecd97309a5d516c681 10.64.0.4:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[902929831109] drop mch_78ecd97309a5d516c681 10.64.0.4:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[903953896061] drop mch_78ecd97309a5d516c681 10.64.0.4:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[904199618966] drop mch_a15b1f5060bed700c6a2 10.64.0.6:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[904977838821] drop mch_78ecd97309a5d516c681 10.64.0.4:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[905677732719] drop mch_78ecd97309a5d516c681 10.64.0.4:51230 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=66 guest memory: off
+[905737850908] drop mch_7ff639044d7f576ea1a6 10.64.0.5:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+kernel physical=0x1a400000 slide=0x1b600000 levels=5 found_us=1139 trust=guest_kernel_memory
+took_us=1461 held state=2 match=connection sockets=1 unheld=0 holders=1
+  pid=113/40 ppid=112 uid=0 kernel=false started_ns=32007087622 namespace=first name=python3 exe=/usr/local/bin/python3.14

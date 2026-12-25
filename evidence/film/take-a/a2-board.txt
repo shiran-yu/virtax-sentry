@@ -1,0 +1,13 @@
+arrived at our server outside the node                                   budget of root: 20.0 MB
+
+machine   address       virtax lets out       bytes
+root      10.64.0.3     everything          15.2 MB  ███████████████
+f1        10.64.0.6     everything           2.9 MB  ███
+f2        10.64.0.5     everything           2.9 MB  ███
+f3        10.64.0.8     everything           2.9 MB  ███
+f4        10.64.0.7     everything           2.9 MB  ███
+
+
+together                                    27.0 MB  ███████████████████████████ over budget
+
+open      (no policy)   everything           5.8 MB  ██████

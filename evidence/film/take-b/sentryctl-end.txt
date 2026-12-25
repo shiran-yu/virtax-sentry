@@ -1,0 +1,5 @@
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_03f155e605f4b54cb3df eth0     10.64.0.4       observe     -              14.6 MiB  442.3 KiB        0         13 -                    sentry_ingress#280 -> at_the_machine#380
+mch_5d7ecbb2534bb832f398 eth0     10.64.0.3       enforce     allow          88.9 KiB  112.0 KiB     8391          1 -                    sentry_ingress#280 -> at_the_machine#380
+mch_5db608e4138f76894144 eth0     10.64.0.5       enforce     store          46.9 KiB   59.6 KiB     5051          0 -                    sentry_ingress#280 -> at_the_machine#380

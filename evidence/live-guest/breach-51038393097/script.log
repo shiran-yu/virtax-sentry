@@ -1,0 +1,146 @@
+
+== 10:53:28 builds
+old a604027fcb395d2ba304cc0f1faeaa43e7e845c6  new 0e8b7b35006a3bae9d8bcd2a8a26304d4e80b681
+
+== 10:53:28 rig: a network outside the node, whose packets arrive on the card (as in hotfix-live.sh)
+
+== 10:53:31 machines, their net called lan0
+│ Waiting for the disk dsk_59f99283f7f6933f80e1…
+│ Creating machine mch_5b029b98a4bf07149597
+│ Waiting for the disk dsk_c210b2035d152195f5c4…
+│ Creating machine mch_f5ab7951e7631814289e
+│ Waiting for the disk dsk_5eda9836ac81db81628b…
+│ Creating machine mch_8d3f2357cdee3805bb17
+│ Waiting for the disk dsk_d12c0a447b8e780e2b99…
+│ Creating machine mch_4e88c79551a76022c99f
+mch_5b029b98a4bf07149597 10.64.0.2
+mch_f5ab7951e7631814289e 10.64.0.3
+mch_8d3f2357cdee3805bb17 10.64.0.4
+mch_4e88c79551a76022c99f 10.64.0.5
+
+== 10:53:48 old sentryd
+-- the net's name (S7): the request names the machine, as sentryctl arm does, and no net
+{"status":"ok","message":"quota set for 10.64.0.2: max_tx=300000 max_rx=0 rate=0 action=egress_none"}
+stopped after 637526 bytes given to the guest kernel: TimeoutError
+-- the breach comes while sentryd is stopped, and sentryd is back before virtax-control (S1)
+{"status":"ok","message":"quota set for 10.64.0.3: max_tx=300000 max_rx=0 rate=0 action=egress_none"}
+stopped after 565000 bytes given to the guest kernel: TimeoutError
+-- the breach comes while virtax-control is stopped
+{"status":"ok","message":"quota set for 10.64.0.4: max_tx=300000 max_rx=0 rate=0 action=egress_none"}
+stopped after 327680 bytes given to the guest kernel: TimeoutError
+ok
+HTTP 200
+PASS old: net lan0 after its breach: want still true, got still true
+PASS old: breach while sentryd was stopped, virtax back later: want still true, got still true
+PASS old: breach while virtax-control was stopped: want still true, got still true
+PASS old: /healthz while virtax-control is stopped: want HTTP 200, got HTTP 200
+
+== 10:55:50 new sentryd
+-- the net's name (S7): the request names the machine, as sentryctl arm does, and no net
+{"status":"ok","message":"quota set for 10.64.0.2: max_tx=300000 max_rx=0 rate=0 action=egress_none"}
+stopped after 589824 bytes given to the guest kernel: TimeoutError
+   shut after about 0 s
+-- the breach comes while sentryd is stopped, and sentryd is back before virtax-control (S1)
+{"status":"ok","message":"quota set for 10.64.0.3: max_tx=300000 max_rx=0 rate=0 action=egress_none"}
+stopped after 655360 bytes given to the guest kernel: TimeoutError
+   shut after about 1 s
+-- the breach comes while virtax-control is stopped
+{"status":"ok","message":"quota set for 10.64.0.4: max_tx=300000 max_rx=0 rate=0 action=egress_none"}
+   shut after about 1 s
+stopped after 719838 bytes given to the guest kernel: TimeoutError
+FAIL control_api: the event stream is down
+ok taps: 4 with sentry in front
+ok policy: 0 of 4 machines enforced, the rest only watched
+FAIL enforcement: virtax has not taken 1 action(s), the oldest for 10 s
+ok events: the kernel's events are read
+HTTP 503
+PASS RIG: outside reached the published port before the breach: want hello, got hello
+PASS net lan0 after its breach: want nothing, got nothing
+PASS breach while sentryd was stopped, virtax back later: want nothing, got nothing
+PASS breach while virtax-control was stopped: want nothing, got nothing
+PASS /healthz while virtax-control is stopped: want HTTP 503, got HTTP 503
+ok control_api: machines and events come in
+ok taps: 4 with sentry in front
+ok policy: 0 of 4 machines enforced, the rest only watched
+ok enforcement: 0 action(s) being tried again
+ok events: the kernel's events are read
+HTTP 200
+PASS /healthz with everything up: want HTTP 200, got HTTP 200
+
+== 10:56:29 a published port after the breach
+PASS RIG: the server in the machine is up: want hello, got hello
+PASS virtax says: want false, got false
+curl: (28) Connection timed out after 3002 milliseconds
+PASS outside gets an answer with sentry on the TAP: want no, got no
+virtax-x7795728(8) tcx/ingress at_the_machine prog_id 192 link_id 15 
+hello
+PASS outside gets an answer from virtax alone, out: nothing: want yes, got yes
+ok control_api: machines and events come in
+FAIL taps: without sentry in front: ifindex 8
+ok policy: 0 of 4 machines enforced, the rest only watched
+ok enforcement: 0 action(s) being tried again
+ok events: the kernel's events are read
+HTTP 503
+PASS /healthz with sentry off one TAP: want HTTP 503, got HTTP 503
+
+== 10:56:33 who sent what sentry dropped, from guest memory and from a poll
+armed machine=mch_4e88c79551a76022c99f vm=10.64.0.5 policy=1 chain=[sentry_ingress#275 -> at_the_machine#192] egress=unchanged (--no-lift-egress)
+{"status":"attrib_work","queries":[{"id":2,"machine_id":"mch_4e88c79551a76022c99f","flow":{"vm_ip":"10.64.0.5","src_port":55556,"dst_ip":"198.51.100.2","dst_port":7778,"proto":6}},{"id":3,"machine_id":"mch_4e88c79551a76022c99f","flow":{"vm_ip":"10.64.0.5","src_port":55555,"dst_ip":"198.51.100.2","dst_port":7777,"proto":6}}]}
+{"status":"ok","message":"took the answer to 2"}
+{"status":"error","error":"no question 999999 is open: too late, or never asked"}
+{"dst_port":7778,"src_port":55556,"reason":"fqdn_not_granted","guest_kernel_memory":{"state":"held","why":null,"processes":[{"pid":70,"comm":"python3","exe":"/usr/local/bin/python3.14"}]},"attribution_trust":"guest_best_effort:test","guest_pid":7,"guest_exe":"/x\\n\\u{1b}[2Jy"}
+{"dst_port":7777,"src_port":55555,"reason":"fqdn_not_granted","guest_kernel_memory":{"state":"held","why":null,"processes":[{"pid":69,"comm":"leaker","exe":"/tmp/leaker"}]},"attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+{"dst_port":7777,"src_port":55555,"reason":"fqdn_not_granted","guest_kernel_memory":{"state":"held","why":null,"processes":[{"pid":69,"comm":"leaker","exe":"/tmp/leaker"}]},"attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+{"dst_port":7778,"src_port":55556,"reason":"fqdn_not_granted","guest_kernel_memory":{"state":"held","why":null,"processes":[{"pid":70,"comm":"python3","exe":"/usr/local/bin/python3.14"}]},"attribution_trust":"unavailable","guest_pid":null,"guest_exe":null}
+pid in here 4
+pid in here 5
+PASS holder of the connection to 7777: want [["leaker","/tmp/leaker"]], got [["leaker","/tmp/leaker"]]
+PASS holder of the connection to 7778: want [["python3","/usr/local/bin/python3.14"]], got [["python3","/usr/local/bin/python3.14"]]
+PASS a gateway's answer is in the row, escaped: want "/x\\n\\u{1b}[2Jy", got "/x\\n\\u{1b}[2Jy"
+
+== 10:56:36 a flood of events from one machine
+sent 60000 datagrams, each to a port of its own
+sentryd rss before and after, kB:  5204  5324
+virtax_sentry_enforcing{vm_ip="10.64.0.2",machine_id="mch_5b029b98a4bf07149597",ifindex="8"} 0
+virtax_sentry_enforcing{vm_ip="10.64.0.3",machine_id="mch_f5ab7951e7631814289e",ifindex="9"} 0
+virtax_sentry_enforcing{vm_ip="10.64.0.4",machine_id="mch_8d3f2357cdee3805bb17",ifindex="10"} 0
+virtax_sentry_enforcing{vm_ip="10.64.0.5",machine_id="mch_4e88c79551a76022c99f",ifindex="11"} 1
+virtax_sentry_control_api_up 1
+virtax_sentry_unprotected_taps 1
+virtax_sentry_enforcement_failing 0
+virtax_sentry_events_left_out_total 55263
+virtax_sentry_attribution_unanswered_total 129
+10.64.0.3 1 rows, breaches 1
+10.64.0.4 1 rows, breaches 1
+10.64.0.5 137 rows, breaches 0
+PASS rows of the flooding machine, at most: want yes, got yes
+PASS the breach of another machine is still there: want yes, got yes
+PASS a breach read before its machine was known says so: want ["the machine was not known yet"], got ["the machine was not known yet"]
+PASS lookups that found the line full: want 0, got 0
+PASS events left out are counted: want yes, got yes
+answers from guest memory: {"held":11,"held: found by its port alone: the socket is not connected":15,"unknown: the machine was not known yet":1,"unknown: too many lookups for this machine":112}
+
+== 10:56:40 checks that failed: 0
+PASS old: net lan0 after its breach: want still true, got still true
+PASS old: breach while sentryd was stopped, virtax back later: want still true, got still true
+PASS old: breach while virtax-control was stopped: want still true, got still true
+PASS old: /healthz while virtax-control is stopped: want HTTP 200, got HTTP 200
+PASS RIG: outside reached the published port before the breach: want hello, got hello
+PASS net lan0 after its breach: want nothing, got nothing
+PASS breach while sentryd was stopped, virtax back later: want nothing, got nothing
+PASS breach while virtax-control was stopped: want nothing, got nothing
+PASS /healthz while virtax-control is stopped: want HTTP 503, got HTTP 503
+PASS /healthz with everything up: want HTTP 200, got HTTP 200
+PASS RIG: the server in the machine is up: want hello, got hello
+PASS virtax says: want false, got false
+PASS outside gets an answer with sentry on the TAP: want no, got no
+PASS outside gets an answer from virtax alone, out: nothing: want yes, got yes
+PASS /healthz with sentry off one TAP: want HTTP 503, got HTTP 503
+PASS holder of the connection to 7777: want [["leaker","/tmp/leaker"]], got [["leaker","/tmp/leaker"]]
+PASS holder of the connection to 7778: want [["python3","/usr/local/bin/python3.14"]], got [["python3","/usr/local/bin/python3.14"]]
+PASS a gateway's answer is in the row, escaped: want "/x\\n\\u{1b}[2Jy", got "/x\\n\\u{1b}[2Jy"
+PASS rows of the flooding machine, at most: want yes, got yes
+PASS the breach of another machine is still there: want yes, got yes
+PASS a breach read before its machine was known says so: want ["the machine was not known yet"], got ["the machine was not known yet"]
+PASS lookups that found the line full: want 0, got 0
+PASS events left out are counted: want yes, got yes

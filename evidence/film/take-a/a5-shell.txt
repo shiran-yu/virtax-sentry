@@ -1,0 +1,8 @@
+$ for n in caged open; do vx machine exec --no-terminal ${M[$n]} -- python3 /job.py hide retry one-b
+efore; done
+caged  drop.example in a second hello after a retry: the server answers
+caged  drop.example in a hello behind one old byte: the server answers
+open   drop.example in a second hello after a retry: the server answers
+open   drop.example in a hello behind one old byte: the server answers
+$
+

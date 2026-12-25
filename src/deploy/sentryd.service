@@ -1,0 +1,60 @@
+# install.sh fills in <WORKER_HOST_IP>. Change settings with `systemctl edit sentryd`.
+[Unit]
+Description=Virtax Sentry & Meter (zero-fork eBPF tcx FQDN+SNI firewall & per-VM metering)
+Wants=network-online.target
+After=network-online.target virtax-single-node.service virtax-worker.service virtax-control.service
+# Never give up: without sentryd no new TAP gets a program.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+# "After" only means that the worker's process runs. Its maps come later, and machines right behind them.
+ExecStartPre=/bin/sh -c 'cd /sys/fs/bpf || exit 1; for _ in $(seq 1 600); do [ -e virtax-net/VIRTAX_CONFIG ] && [ -e virtax-net/VIRTAX_TAPS ] && [ -e virtax-net/VIRTAX_NETS ] && [ -e virtax-net/VIRTAX_SERVICES ] && exit 0; sleep 0.05; done; echo "virtax-worker has not pinned its maps in 30 seconds: journalctl -u virtax-worker says why" >&2; exit 1'
+ExecStart=/usr/local/bin/sentryd \
+  --ebpf-obj /usr/local/lib/virtax-sentry/sentry-ebpf \
+  run \
+  --sentry-gw-ip 10.64.255.253 \
+  --virtax-api http://<WORKER_HOST_IP>:7400 \
+  --virtax-api-key-file /etc/virtax-sentry/api-key
+Restart=always
+# At most 1 s, since virtax may pin its maps, and start machines, right after a failed wait.
+RestartSec=200ms
+RestartSteps=10
+RestartMaxDelaySec=1s
+RuntimeDirectory=virtax-sentry
+RuntimeDirectoryMode=0755
+StateDirectory=virtax-sentry
+StateDirectoryMode=0700
+UMask=0077
+LimitNOFILE=65536
+
+# SYS_ADMIN: without it the kernel does not turn a program id into a name (status, doctor), nor let
+# sentryd into the ingress node's network namespace. It includes BPF, PERFMON and NET_ADMIN as far as
+# bpf() asks for them. CHOWN: ctrl.sock's group.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_CHOWN
+NoNewPrivileges=yes
+ProtectSystem=strict
+# Not ProtectKernelTunables: it makes /sys/fs/bpf read-only, and ReadWritePaths does not win over it.
+ReadOnlyPaths=/sys /proc/sys -/proc/sysrq-trigger
+ReadWritePaths=/sys/fs/bpf
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=net
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service bpf
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

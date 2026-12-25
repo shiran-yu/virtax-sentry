@@ -1,0 +1,15 @@
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: cells in which every handshake worked: want 30, got 30
+FAIL b) cells in which every handshake worked: want 30, got 16
+PASS c) RIG: denied names the server read from the free machine, at least 10: want yes, got yes
+PASS d) packets the capture missed: want 0, got 0
+PASS d) cells tried with the other name: want 30, got 30
+PASS d) handshakes that worked with the other name: want 0, got 0
+PASS d) times the server read the other name: want 0, got 0
+PASS d) flows whose whole hello with another name crossed the outside link: want 0, got 0
+PASS d) flows in that capture, at least 600: want yes, got yes
+PASS d) allowed hellos that were answered: want 4, got 4
+PASS d) the allowed hello whose second half came first and was not sent again: no answer: want 1, got 1
+PASS d) denied hellos that were sent and got no answer: want 15, got 15
+PASS d) a denied tail is dropped, and the allowed hello sent after it is answered: want 1, got 1
+PASS d) drops sentry counted for them, at least 16: want yes, got yes

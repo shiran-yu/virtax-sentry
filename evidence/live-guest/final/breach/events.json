@@ -1,0 +1,305 @@
+{
+  "status": "events",
+  "events": [
+    {
+      "ts_ns": 555820171343,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 37792,
+      "dst_port": 7777,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 105,
+            "comm": "leaker",
+            "exe": "/tmp/leaker"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 555820661827,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 42684,
+      "dst_port": 7778,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 106,
+            "comm": "python3",
+            "exe": "/usr/local/bin/python3.14"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 556860430957,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 42684,
+      "dst_port": 7778,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 106,
+            "comm": "python3",
+            "exe": "/usr/local/bin/python3.14"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 556860443877,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 37792,
+      "dst_port": 7777,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 105,
+            "comm": "leaker",
+            "exe": "/tmp/leaker"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 557884441992,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 37792,
+      "dst_port": 7777,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 105,
+            "comm": "leaker",
+            "exe": "/tmp/leaker"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 557884456254,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 42684,
+      "dst_port": 7778,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 106,
+            "comm": "python3",
+            "exe": "/usr/local/bin/python3.14"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 558908429633,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 42684,
+      "dst_port": 7778,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 106,
+            "comm": "python3",
+            "exe": "/usr/local/bin/python3.14"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 558908441951,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 37792,
+      "dst_port": 7777,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 105,
+            "comm": "leaker",
+            "exe": "/tmp/leaker"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 559932490524,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 37792,
+      "dst_port": 7777,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 105,
+            "comm": "leaker",
+            "exe": "/tmp/leaker"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    },
+    {
+      "ts_ns": 559932504976,
+      "vm_ip": "10.64.0.3",
+      "machine_id": "mch_37d6f259d3cae9e6b3ea",
+      "dst_ip": "198.51.100.2",
+      "src_port": 42684,
+      "dst_port": 7778,
+      "proto": 6,
+      "kind": "drop",
+      "reason": "fqdn_not_granted",
+      "action": "none",
+      "bytes": 74,
+      "sni_hash": "0x0000000000000000",
+      "expected_hash": "0x0000000000000000",
+      "enforcement_trust": "host_ebpf",
+      "guest_kernel_memory": {
+        "state": "held",
+        "why": null,
+        "processes": [
+          {
+            "pid": 106,
+            "comm": "python3",
+            "exe": "/usr/local/bin/python3.14"
+          }
+        ]
+      },
+      "net": "eth0",
+      "vid": 6,
+      "suppressed": 0
+    }
+  ]
+}

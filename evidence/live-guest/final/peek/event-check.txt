@@ -1,0 +1,10 @@
+right   case drop-fqdn_not_granted tcp 10.64.0.5:51028 192.0.2.10:443 4 
+    held state=2 match=connection sockets=1 unheld=0 holders=1
+  pid=67/4 ppid=62 uid=0 kernel=false started_ns=93806195325 namespace=first name=denied-0 exe=/usr/local/bin/python3.14
+right   case dns_bypass-direct_dns_bypass udp 10.64.0.5:60982 192.0.2.30:53 5 
+    held state=7 match=port sockets=1 unheld=0 holders=1
+  pid=68/5 ppid=62 uid=0 kernel=false started_ns=93807624527 namespace=first name=asks-0 exe=/usr/local/bin/python3.14
+dns_bypass-direct_dns_bypass right      10
+drop-fqdn_not_granted    right      10
+one lookup, us: median 1640, max 2159, n 20
+wrong answers: 0  right: 20  unknown: 0  port taken: 0

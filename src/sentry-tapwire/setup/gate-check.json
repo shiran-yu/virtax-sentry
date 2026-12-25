@@ -1,0 +1,18 @@
+{
+  "ingress": "from_guest",
+  "egress": "from_server",
+  "tail_calls": [["JUMP", 0, "read_hello"]],
+  "vm": "10.64.0.2",
+  "gateway": "10.64.0.1",
+  "sentry_gw": "10.64.255.253",
+  "grants": { "198.51.100.10": ["good.tapwire.test"] },
+  "writes": [
+    { "map": "CONFIG", "each": "name", "key": ["0u32"], "value": ["hash_key", "hash"] }
+  ],
+  "flush": [],
+  "reset": [
+    { "map": "GATE", "key": ["0u32"], "value": ["..."] },
+    { "map": "PEER", "key": ["0u32"], "value": ["..."] },
+    { "map": "RAW", "key": ["0u32"], "value": ["..."] }
+  ]
+}
