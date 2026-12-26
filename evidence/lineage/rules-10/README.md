@@ -21,3 +21,17 @@ The test then ends with an error, because the patch no longer fills some of the 
 
 Again: `git apply evidence/lineage/rules-10/count.patch`, then in `src`:
 `RULES=10 cargo test --release -p sentry-common --features user --lib never_a_wrong_tree -- --nocapture` (`RULES=9` for the other column).
+
+## A stricter rule, measured and not taken
+
+`stricter.patch` (it holds `count.patch` too): a machine without an answer that was stopped, and whose disk names no armed machine, waits for an order instead of
+counting as free. The same 10,000 lives, disks of rules 10 (`stricter.txt`):
+
+| | submitted rule | stricter rule |
+|---|---|---|
+| A fork of an armed machine counts as free, forks on another disk included | 70 | 22 |
+| A machine spends the budget of one that it does not come from | 66 | 77 |
+| Machines that are nobody's fork, cut off until an order at the end of the lives | 0 | 1,422 |
+
+It would cut off many machines that nobody armed for each fork that it holds, and it does not hold all of them. We kept the submitted rule.
+The way around both: run `sentryctl arm` for a fork that was made, stopped and started while sentryd was down.

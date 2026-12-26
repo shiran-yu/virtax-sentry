@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use anyhow::{Context, Result};
 use aya::programs::TcAttachType;
@@ -497,7 +497,14 @@ async fn sweep(state: &DaemonState) -> Result<()> {
     Ok(())
 }
 
-/// TAPs every 250 ms and at once when one comes or goes; the rest every second and every ten.
+/// How long the flow sweep rests after one that `took` so long. The ports of a flow whose time is up are blocked
+/// until it is removed, so the sweep comes often; a walk of up to half a second gets a twentieth of the
+/// time, a longer one still rests 10 s.
+fn rest(took: Duration) -> Duration {
+    (took * 20).clamp(Duration::from_secs(1), Duration::from_secs(10))
+}
+
+/// TAPs every 250 ms and at once when one comes or goes; the rest every second, the flows see `rest`.
 pub fn spawn(state: &Arc<DaemonState>, mut changes: mpsc::Receiver<LinkChange>, file: PolicyFile) {
     let taps = state.clone();
     tokio::spawn(async move {
@@ -536,13 +543,12 @@ pub fn spawn(state: &Arc<DaemonState>, mut changes: mpsc::Receiver<LinkChange>, 
     });
     let flows = state.clone();
     tokio::spawn(async move {
-        let mut tick = tokio::time::interval(Duration::from_secs(10));
-        tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
         loop {
-            tick.tick().await;
+            let began = Instant::now();
             if let Err(e) = sweep(&flows).await {
                 warn!(error = %format!("{e:#}"), "flow sweep failed");
             }
+            tokio::time::sleep(rest(began.elapsed())).await;
         }
     });
 }
@@ -556,7 +562,6 @@ mod tests {
     use aya::maps::{HashMap, MapData};
     use std::fs;
     use std::io::{Read, Seek};
-    use std::time::Instant;
 
     const WEB: &str = "[policy.web]\nallow = [\"a.com\"]\n";
     const SECOND: u64 = 1_000_000_000;
@@ -564,6 +569,12 @@ mod tests {
     thread_local! {
         /// How often `membarrier` was called, or its second waited for.
         pub static WAITS: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+    }
+
+    #[test]
+    fn a_long_walk_over_the_flows_is_rare_and_a_short_one_is_not() {
+        let rests = [0, 15, 50, 200, 500, 3_000].map(|ms| rest(Duration::from_millis(ms)));
+        assert_eq!(rests.map(|rest| rest.as_secs()), [1, 1, 1, 4, 10, 10]);
     }
 
     #[test]

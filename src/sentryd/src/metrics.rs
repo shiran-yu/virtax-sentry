@@ -4,6 +4,7 @@ use std::time::Duration;
 
 use anyhow::{Context, Result};
 use sentry_common::ctrl::VmStatusRow;
+use sentry_common::v2::node_mode;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::{Mutex, Semaphore};
@@ -30,6 +31,10 @@ struct Look {
     bare_taps: Vec<u32>,
     /// Why the exit gate is not in place.
     no_gate: Option<String>,
+    /// `sentryctl mode observe`: the kernel drops nothing on the whole node.
+    observing: bool,
+    /// `sentryctl gate off`.
+    gate_off: bool,
     /// `Err`: why virtax cannot be heard. `None`: no control API is set.
     control: Option<Result<(), String>>,
     enforcement: enforce::Standing,
@@ -39,9 +44,9 @@ struct Look {
 
 async fn look(state: &DaemonState) -> Result<Look> {
     let vms = maps_io::status(state).await?;
-    let (pin_dir, no_gate) = {
+    let (pin_dir, no_gate, node) = {
         let bpf = state.bpf.lock().await;
-        (bpf.virtax_pin_dir.clone(), bpf.no_gate.clone())
+        (bpf.virtax_pin_dir.clone(), bpf.no_gate.clone(), bpf.node()?)
     };
     let taps = read_virtax_taps(&pin_dir)?;
     let known = |ifindex: &u32| vms.iter().any(|vm| vm.ifindex == *ifindex);
@@ -49,6 +54,8 @@ async fn look(state: &DaemonState) -> Result<Look> {
     Ok(Look {
         bare_taps: bare_taps.collect(),
         no_gate,
+        observing: node.mode != node_mode::ENFORCE,
+        gate_off: node.gate_off != 0,
         control: match &state.virtax_api {
             Some(api) => Some(api.in_touch()),
             None => virtax_api::refused().map(Err),
@@ -119,7 +126,15 @@ fn health(look: &Look) -> (bool, String) {
             )),
         },
     );
-    // Whether it is switched on is not judged here: that is the operator's choice.
+    check(
+        "node",
+        match (look.observing, look.gate_off) {
+            (false, false) => Ok("enforcing, the exit gate is on".into()),
+            (true, false) => Err("observing: nothing is dropped".into()),
+            (false, true) => Err("the exit gate is switched off".into()),
+            (true, true) => Err("observing, and the exit gate is switched off".into()),
+        },
+    );
     check(
         "exit_gate",
         match &look.no_gate {
@@ -129,11 +144,15 @@ fn health(look: &Look) -> (bool, String) {
     );
     let other: Vec<_> = look.vms.iter().filter(|vm| !as_applied(vm)).collect();
     let other: Vec<_> = other.iter().map(|vm| vm.vm_ip.as_str()).collect();
-    let armed = look.vms.iter().filter(|vm| enforcing(vm)).count();
+    let armed = look
+        .vms
+        .iter()
+        .filter(|vm| !look.observing && enforcing(vm))
+        .count();
     let shut = look
         .vms
         .iter()
-        .filter(|vm| vm.state == "unresolved")
+        .filter(|vm| !look.observing && vm.state == "unresolved")
         .count();
     let shut = match shut {
         0 => String::new(),
@@ -266,7 +285,7 @@ fn render_prometheus(look: &Look) -> String {
         "virtax_sentry_enforcing",
         "gauge",
         "1 if the kernel enforces a policy on the machine and it is the one last applied.",
-        &|vm| u64::from(chain_ok(vm) && enforcing(vm) && as_applied(vm)),
+        &|vm| u64::from(!look.observing && chain_ok(vm) && enforcing(vm) && as_applied(vm)),
     );
     let name = "virtax_sentry_drops_total";
     let help = "Packets dropped in kernel eBPF by Virtax Sentry.";
@@ -483,6 +502,11 @@ mod tests {
         let text = render_prometheus(&look);
         let would = "virtax_sentry_would_drop_total{vm_ip=\"10.64.0.2\",machine_id=\"mch_test\",ifindex=\"6\",reason=\"no_sni\"} 7";
         assert!(text.lines().any(|l| l == would), "{text}");
+        look.observing = true;
+        let watched =
+            "virtax_sentry_enforcing{vm_ip=\"10.64.0.2\",machine_id=\"mch_test\",ifindex=\"6\"} 0";
+        assert!(render_prometheus(&look).lines().any(|l| l == watched));
+        look.observing = false;
         // The programs are there, but they let everything pass.
         look.vms[0].flags = 0;
         look.bare_taps = vec![9];
@@ -525,7 +549,7 @@ mod tests {
         assert!(health(&good()).0, "{}", health(&good()).1);
         let late = std::time::Instant::now() - ENFORCED_WITHIN * 2;
         type Spoil = fn(&mut Look, std::time::Instant);
-        let wrongs: [(&str, Spoil); 14] = [
+        let wrongs: [(&str, Spoil); 16] = [
             ("exit_gate", |l, _| {
                 l.no_gate = Some("no device virtax-net-tun".into());
             }),
@@ -539,6 +563,8 @@ mod tests {
                     ..VmStatusRow::default()
                 });
             }),
+            ("node", |l, _| l.observing = true),
+            ("node", |l, _| l.gate_off = true),
             ("control_api", |l, _| l.control = Some(Err("gone".into()))),
             ("taps", |l, _| l.bare_taps = vec![9]),
             ("taps", |l, _| l.vms[0].ingress_chain.reverse()),
@@ -566,6 +592,16 @@ mod tests {
             assert!(render_health(&look).starts_with("HTTP/1.1 503 "));
         }
         assert!(render_health(&good()).starts_with("HTTP/1.1 200 "));
+        let mut off = good();
+        (off.observing, off.gate_off) = (true, true);
+        let lines = health(&off).1;
+        assert!(lines.contains("FAIL node: observing, and the exit gate is switched off\n"));
+        assert!(
+            lines.contains("ok policy: 0 of 1 machines enforced"),
+            "{lines}"
+        );
+        off.vms[0].state = "unresolved".into();
+        assert!(!health(&off).1.contains("dropped until"));
         // Nothing to talk to is said, but it is no fault.
         let alone = Look {
             control: None,

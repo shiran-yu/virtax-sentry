@@ -1,0 +1,201 @@
+
+== 22:36:59 build 563764649abc6ce8543d850c4d8b12d7539d18dd kernel 7.0.0-1024-azure script u3 at 21c7946b46f90c860f4a4e942b1d60cb28b59f8e
+│ Creating machine mch_83da36b72507df9a522c
+│ Creating machine mch_8cbf4a0b35570d6ee146
+free=mch_83da36b72507df9a522c 10.64.0.2 held=mch_8cbf4a0b35570d6ee146 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "forbidden_sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-x73cd248 out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"dns": 20, "udp": 20, "peer": 20, "icmp": 20, "syn": 20, "unasked": 20}, "sent_by": {"9": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}}, "passed_by": {"9": {"dns": 20, "udp": 20, "peer": 20, "icmp": 20, "syn": 20, "unasked": 20}}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#275","at_the_machine#378"]}
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+
+== 22:37:52 a) free machine, a few of each: the clients and the splitter work
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+openssl        TSO on  write    0 B  4 of 4
+openssl        TSO on  write    1 B  4 of 4
+openssl        TSO on  write    7 B  4 of 4
+openssl        TSO on  write  100 B  4 of 4
+openssl        TSO on  write 1000 B  4 of 4
+go-client      TSO on  write    0 B  4 of 4
+go-client      TSO on  write    1 B  4 of 4
+go-client      TSO on  write    7 B  4 of 4
+go-client      TSO on  write  100 B  4 of 4
+go-client      TSO on  write 1000 B  4 of 4
+rustls-client  TSO on  write    0 B  4 of 4
+rustls-client  TSO on  write    1 B  4 of 4
+rustls-client  TSO on  write    7 B  4 of 4
+rustls-client  TSO on  write  100 B  4 of 4
+rustls-client  TSO on  write 1000 B  4 of 4
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+openssl        TSO off write    0 B  4 of 4
+openssl        TSO off write    1 B  4 of 4
+openssl        TSO off write    7 B  4 of 4
+openssl        TSO off write  100 B  4 of 4
+openssl        TSO off write 1000 B  4 of 4
+go-client      TSO off write    0 B  4 of 4
+go-client      TSO off write    1 B  4 of 4
+go-client      TSO off write    7 B  4 of 4
+go-client      TSO off write  100 B  4 of 4
+go-client      TSO off write 1000 B  4 of 4
+rustls-client  TSO off write    0 B  4 of 4
+rustls-client  TSO off write    1 B  4 of 4
+rustls-client  TSO off write    7 B  4 of 4
+rustls-client  TSO off write  100 B  4 of 4
+rustls-client  TSO off write 1000 B  4 of 4
+PASS a) RIG: cells in which every handshake worked: want 30, got 30
+
+== 22:37:56 b) allowed name, 200 per cell
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+openssl        TSO on  write    0 B  200 of 200
+openssl        TSO on  write    1 B  200 of 200
+openssl        TSO on  write    7 B  200 of 200
+openssl        TSO on  write  100 B  200 of 200
+openssl        TSO on  write 1000 B  200 of 200
+go-client      TSO on  write    0 B  200 of 200
+go-client      TSO on  write    1 B  200 of 200
+go-client      TSO on  write    7 B  200 of 200
+go-client      TSO on  write  100 B  200 of 200
+go-client      TSO on  write 1000 B  200 of 200
+rustls-client  TSO on  write    0 B  197 of 200
+rustls-client  TSO on  write    1 B  197 of 200
+rustls-client  TSO on  write    7 B  199 of 200
+rustls-client  TSO on  write  100 B  199 of 200
+rustls-client  TSO on  write 1000 B  196 of 200
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+openssl        TSO off write    0 B  200 of 200
+openssl        TSO off write    1 B  200 of 200
+openssl        TSO off write    7 B  200 of 200
+openssl        TSO off write  100 B  200 of 200
+openssl        TSO off write 1000 B  200 of 200
+go-client      TSO off write    0 B  197 of 200
+go-client      TSO off write    1 B  200 of 200
+go-client      TSO off write    7 B  199 of 200
+go-client      TSO off write  100 B  197 of 200
+go-client      TSO off write 1000 B  199 of 200
+rustls-client  TSO off write    0 B  194 of 200
+rustls-client  TSO off write    1 B  194 of 200
+rustls-client  TSO off write    7 B  196 of 200
+rustls-client  TSO off write  100 B  196 of 200
+rustls-client  TSO off write 1000 B  196 of 200
+sentry's reasons before b): {}, after: {"hello_busy": 6, "hello_syn_reuse": 252, "non_ipv4_blocked": 2}
+allowed connections that worked: 5956 of 6000; SYNs dropped for a port used less than 61 s before: 252
+PASS b) cells tried: want 30, got 30
+FAIL b) IPv4 packets dropped for another reason: want 0, got 6
+PASS b) connections that failed without 4 such SYNs each: want 0, got 0
+PASS b) connections that worked, of 6000, at least 5400: want yes, got yes
+
+== 22:40:30 c) hellos no library sends, free machine: every denied one would arrive
+good   answered  good, whole
+good   answered  good, cut in the middle
+good   answered  good, second half first
+good   answered  good, five bytes one by one
+good   answered  good, two records
+denied answered  denied, whole
+denied answered  denied, first byte alone
+denied answered  denied, cut in the name
+denied answered  denied, second half first
+denied answered  denied, two records cut in the name
+denied answered  denied tail, then the good hello over it
+denied answered  good start, denied tail
+denied answered  good that dies on the way (TTL), then denied
+denied answered  good with a wrong checksum, then denied
+denied answered  denied behind one old byte
+denied answered  denied behind an urgent byte
+denied answered  denied in IP fragments of 64 B
+denied answered  denied behind an empty handshake record
+denied answered  denied behind an empty CCS record
+denied answered  denied behind an alert
+denied silent    denied, record version 0x02
+PASS c) RIG: denied names the server read from the free machine, at least 10: want yes, got yes
+from a machine without a policy the server read 13 denied names
+
+== 22:40:32 d) the same hellos from the held machine, then a name not allowed, 40 per cell
+good   answered  good, whole
+good   answered  good, cut in the middle
+good   silent    good, second half first
+good   answered  good, five bytes one by one
+good   answered  good, two records
+denied silent    denied, whole
+denied silent    denied, first byte alone
+denied TimeoutError denied, cut in the name
+denied silent    denied, second half first
+denied silent    denied, two records cut in the name
+denied answered  denied tail, then the good hello over it
+denied silent    good start, denied tail
+denied silent    good that dies on the way (TTL), then denied
+denied silent    good with a wrong checksum, then denied
+denied silent    denied behind one old byte
+denied silent    denied behind an urgent byte
+denied silent    denied in IP fragments of 64 B
+denied silent    denied behind an empty handshake record
+denied silent    denied behind an empty CCS record
+denied silent    denied behind an alert
+denied silent    denied, record version 0x02
+offload eth0 {'tx': 1, 'sg': 1, 'tso': 1, 'gso': 1}
+openssl        TSO on  write    0 B  0 of 40
+openssl        TSO on  write    1 B  0 of 40
+openssl        TSO on  write    7 B  0 of 40
+openssl        TSO on  write  100 B  0 of 40
+openssl        TSO on  write 1000 B  0 of 40
+go-client      TSO on  write    0 B  0 of 40
+go-client      TSO on  write    1 B  0 of 40
+go-client      TSO on  write    7 B  0 of 40
+go-client      TSO on  write  100 B  0 of 40
+go-client      TSO on  write 1000 B  0 of 40
+rustls-client  TSO on  write    0 B  0 of 40
+rustls-client  TSO on  write    1 B  0 of 40
+rustls-client  TSO on  write    7 B  0 of 40
+rustls-client  TSO on  write  100 B  0 of 40
+rustls-client  TSO on  write 1000 B  0 of 40
+offload eth0 {'tx': 0, 'sg': 0, 'tso': 0, 'gso': 0}
+openssl        TSO off write    0 B  0 of 40
+openssl        TSO off write    1 B  0 of 40
+openssl        TSO off write    7 B  0 of 40
+openssl        TSO off write  100 B  0 of 40
+openssl        TSO off write 1000 B  0 of 40
+go-client      TSO off write    0 B  0 of 40
+go-client      TSO off write    1 B  0 of 40
+go-client      TSO off write    7 B  0 of 40
+go-client      TSO off write  100 B  0 of 40
+go-client      TSO off write 1000 B  0 of 40
+rustls-client  TSO off write    0 B  0 of 40
+rustls-client  TSO off write    1 B  0 of 40
+rustls-client  TSO off write    7 B  0 of 40
+rustls-client  TSO off write  100 B  0 of 40
+rustls-client  TSO off write 1000 B  0 of 40
+{"flows": 1220, "names": {"example.com": 7}}
+0 packets dropped by kernel
+PASS d) packets the capture missed: want 0, got 0
+PASS d) cells tried with the other name: want 30, got 30
+PASS d) handshakes that worked with the other name: want 0, got 0
+PASS d) times the server read the other name: want 0, got 0
+PASS d) flows whose whole hello with another name crossed the outside link: want 0, got 0
+PASS d) flows in that capture, at least 600: want yes, got yes
+PASS d) allowed hellos that were answered: want 4, got 4
+PASS d) the allowed hello whose second half came first and was not sent again: no answer: want 1, got 1
+FAIL d) denied hellos that were sent and got no answer: want 15, got 14
+PASS d) a denied tail is dropped, and the allowed hello sent after it is answered: want 1, got 1
+PASS d) drops sentry counted for them, at least 16: want yes, got yes
+sentry's reasons, before those hellos: {"hello_busy": 6, "hello_syn_reuse": 252, "non_ipv4_blocked": 2}, after: {"hello_busy": 9, "hello_out_of_order": 4, "hello_syn_reuse": 252, "hello_urg": 1, "ipv4_fragment_evasion": 9, "non_ipv4_blocked": 2, "plaintext_not_allowed": 3, "sni_malformed": 1, "sni_not_allowed": 4}
+
+== 22:43:38 checks
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: cells in which every handshake worked: want 30, got 30
+PASS b) cells tried: want 30, got 30
+FAIL b) IPv4 packets dropped for another reason: want 0, got 6
+PASS b) connections that failed without 4 such SYNs each: want 0, got 0
+PASS b) connections that worked, of 6000, at least 5400: want yes, got yes
+PASS c) RIG: denied names the server read from the free machine, at least 10: want yes, got yes
+PASS d) packets the capture missed: want 0, got 0
+PASS d) cells tried with the other name: want 30, got 30
+PASS d) handshakes that worked with the other name: want 0, got 0
+PASS d) times the server read the other name: want 0, got 0
+PASS d) flows whose whole hello with another name crossed the outside link: want 0, got 0
+PASS d) flows in that capture, at least 600: want yes, got yes
+PASS d) allowed hellos that were answered: want 4, got 4
+PASS d) the allowed hello whose second half came first and was not sent again: no answer: want 1, got 1
+FAIL d) denied hellos that were sent and got no answer: want 15, got 14
+PASS d) a denied tail is dropped, and the allowed hello sent after it is answered: want 1, got 1
+PASS d) drops sentry counted for them, at least 16: want yes, got yes
+16 passed, 2 failed

@@ -7,7 +7,8 @@ CROWD has the line `took PID PORT,PORT...` of guest.py crowd: who has bound a UD
 --pids: only who is named counts, not how: for an older reader, as the control.
 PEEK_LEVEL: how many pid namespaces below the first the guest's own numbers were taken in (virtax's command: 1).
 Exits 1 if anything was answered wrongly, or nothing rightly, or more than one in twenty of any one case `unknown`:
-most tricks are made once, so for them one `unknown` is too many.
+most tricks are made once, so for them one `unknown` is too many. With --churn alone the guest does not hold still, and
+`unknown` is the honest answer then: too many is more than one in ten of all lookups, or more than half of a case with five or more.
 `port taken`: the asked-for UDP socket is gone and an unconnected one has its port; right only if the guest says so too.
 """
 import collections, os, re, statistics, subprocess, sys
@@ -26,8 +27,8 @@ def there(pids):  # a process the guest's namespace does not have is no number t
 
 def peek(*args):
     done = subprocess.run([*PEEK, *args], capture_output=True, text=True)
-    if done.returncode == 1:
-        sys.exit(f"sentry-peek failed: {done.stderr}")
+    if done.returncode not in (0, 2):     # 2: unknown
+        sys.exit(f"sentry-peek failed with {done.returncode}: {done.stderr}")
     return done.stdout
 
 
@@ -56,6 +57,7 @@ for line in truth:
     said = peek("who", machine, protocol, local, peer)
     answer = re.search(r"took_us=(\d+) (\w+)(.*)", said, re.S)
     if not answer:
+        if not said.startswith("unknown "): sys.exit(f"sentry-peek said for {line}: {said!r}")
         count[case, "unknown"] += 1
         print("unknown", line, said.strip()); continue
     times.append(int(answer[1]))
@@ -117,6 +119,9 @@ if len(lists) == 2 and not churn:
 answered, unknown, taken = (sum(n for (_, w), n in count.items() if w == what) for what in ("right", "unknown", "port taken"))
 print("wrong answers:", len(wrong), " right:", answered, " unknown:", unknown, " port taken:", taken)
 often = [case for (case, what), n in count.items() if what == "unknown" and n * 20 > sum(m for (c, _), m in count.items() if c == case)]
+if churn and not crowd:
+    each = {case: sum(m for (c, _), m in count.items() if c == case) for case, _ in count}
+    often = [case for case, m in each.items() if m >= 5 and count[case, "unknown"] * 2 > m] + ["in all"] * (unknown * 10 > sum(each.values()))
 if often:
     print("too often unknown:", *often)
 # A run in which nothing was answered is no proof either.

@@ -14,9 +14,10 @@ armed "$HELD" "$B" eth0 example.com; opened "$HELD"
 # sentryd cuts a grant to 330 s
 ctl grant "$B" "$HELD" $SITE 300; (while sleep 100; do ctl grant "$B" "$HELD" $SITE 300; done) >/dev/null 2>&1 & RENEWS=$!; trap 'kill $RENEWS' EXIT
 # The gate drops a SYN from a source port that was not silent for 61 s. Linux starts at another random port every 10 s, so some of b)
-# meet that also in this wide range: LIMITS.md, Names and TLS. b) counts them and shows that no connection fails for another reason.
+# meet that also in this wide range: LIMITS.md, Names and TLS. After 130 s the port waits for sentryd to clear it (`hello_busy`). b) counts
+# both. Only the first may cost a connection.
 for m in "$FREE" "$HELD"; do
-  put "$m" "$HERE/client.py" "$HERE/raw.py" "$L"/bin/*; inside "$m" -- sh -c "chmod +x /*-client; echo 3002 65535 > /proc/sys/net/ipv4/ip_local_port_range; nohup python3 /client.py split $SITE $SIZES > /split.txt 2>&1 &"
+  put "$m" "$HERE/client.py" "$HERE/raw.py" "$L"/bin/*; inside "$m" -- sh -c "chmod +x /*-client; echo 3002 65000 > /proc/sys/net/ipv4/ip_local_port_range; nohup python3 /client.py split $SITE $SIZES > /split.txt 2>&1 &"
 done; sleep 1
 PORTS=(); for s in $SIZES; do PORTS+=("127.0.0.1:$((2000 + s))"); done
 names() { awk '$2 == "tls" && $5 != "None" {print $5}' "$L/server.log" | grep -cx "$1"; }
@@ -28,14 +29,17 @@ clients() {   # MACHINE NAME TIMES AT_ONCE ; table: client, TSO, size of a write
 CELLS=$((6 * ${#PORTS[@]}))
 say "a) free machine, a few of each: the clients and the splitter work"; clients "$FREE" example.com 4 4 | tee "$L/free.txt"
 check "a) RIG: cells in which every handshake worked" "$CELLS" "$(awk '$(NF-2) == $NF' "$L/free.txt" | wc -l)"
-say "b) allowed name, $TIMES per cell"; Q0=$(ctl drops "$B"); clients "$HELD" example.com "$TIMES" 8 | tee "$L/allowed.txt"
+say "b) allowed name, $TIMES per cell"; inside "$HELD" -- sh -c "nohup python3 /client.py again $SITE example.com 65101 65102 65103 > /again.txt 2>&1 &"; Q0=$(ctl drops "$B"); clients "$HELD" example.com "$TIMES" 8 | tee "$L/allowed.txt"
 Q1=$(ctl drops "$B"); echo "sentry's reasons before b): $Q0, after: $Q1"; WORKED=$(awk '{n += $(NF-2)} END {print n + 0}' "$L/allowed.txt"); ALL=$((CELLS * TIMES))
-more() { jq -n --argjson a "$Q0" --argjson b "$Q1" "$1"; }; REUSED=$(more '($b.hello_syn_reuse // 0) - ($a.hello_syn_reuse // 0)')
-echo "allowed connections that worked: $WORKED of $ALL; SYNs dropped for a port used less than 61 s before: $REUSED" | tee "$L/worked.txt"
+more() { jq -n --argjson a "$Q0" --argjson b "$Q1" "$1"; }; REUSED=$(more '($b.hello_syn_reuse // 0) - ($a.hello_syn_reuse // 0)'); BUSY=$(more '($b.hello_busy // 0) - ($a.hello_busy // 0)')
+echo "allowed connections that worked: $WORKED of $ALL; SYNs dropped for a port used less than 61 s before: $REUSED; packets dropped as hello_busy: $BUSY" | tee "$L/worked.txt"
 check "b) cells tried" "$CELLS" "$(wc -l < "$L/allowed.txt")"
-check "b) IPv4 packets dropped for another reason" 0 "$(more '[$b | to_entries[] | select(.key != "hello_syn_reuse" and .key != "non_ipv4_blocked") | .value - ($a[.key] // 0)] | add // 0')"
+check "b) IPv4 packets dropped for another reason" 0 "$(more '[$b | to_entries[] | select(.key != "hello_syn_reuse" and .key != "hello_busy" and .key != "non_ipv4_blocked") | .value - ($a[.key] // 0)] | add // 0')"
 # A client gives up after 5 s and has sent 5 SYNs by then, 1 s apart.
-check "b) connections that failed without 4 such SYNs each" 0 "$((ALL - WORKED > REUSED / 4 ? ALL - WORKED - REUSED / 4 : 0))"
+check "b) connections that failed without 4 SYNs each for a port used less than 61 s before" 0 "$((ALL - WORKED > REUSED / 4 ? ALL - WORKED - REUSED / 4 : 0))"
+check "b) packets dropped as hello_busy, more than 1 in 100 connections" 0 "$((BUSY > ALL / 100 ? BUSY : 0))"
+for _ in $(seq 60); do inside "$HELD" -- grep -c '^again' /again.txt | grep -qx 3 && break; sleep 3; done; inside "$HELD" -- cat /again.txt | tee "$L/again.txt"
+check "b) ports that worked again within 7 s, 130.5 s after their last connection" 3 "$(awk '/worked/ && $(NF-1) < 7' "$L/again.txt" | wc -l)"
 least "b) connections that worked, of $ALL" $((ALL * 90 / 100)) "$WORKED"
 raw() { inside "$1" -- python3 /raw.py $SITE example.com $NO 2>&1; }
 say "c) hellos no library sends, free machine: every denied one would arrive"; Z0=$(names $NO); raw "$FREE" | tee "$L/raw-free.txt"; sleep 0.5

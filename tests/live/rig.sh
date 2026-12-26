@@ -124,7 +124,7 @@ finish() {   # takes away what this script made, so that another can run after i
   local m i k=(); for m in $(sort -u "$L/machines"); do gone "$m" & k+=($!); done
   for i in $(seq 240); do kill -0 "${k[@]}" 2>/dev/null || break; sleep 0.25; done     # the next script needs their memory and addresses; not longer than a minute
   if [ -n "$OLDTOML" ]; then echo "$OLDTOML" | sudo tee $TOML >/dev/null; else sudo rm -f $TOML; fi
-  sudo pkill -f "$HERE/server.py"; sudo bpftool net detach tcx_egress dev "$NIC" 2>/dev/null; sudo rm -f /sys/fs/bpf/rig_answers
+  sudo pkill -f "$HERE/server.py"; sudo pkill -f 'u5-[r]esolver'; sudo bpftool net detach tcx_egress dev "$NIC" 2>/dev/null; sudo rm -f /sys/fs/bpf/rig_answers
   # First the link: a connection the server could not end keeps the namespace, and with it vxo, for minutes.
   sudo ip link del vxo; sudo ip netns del out; sudo ip addr del 192.0.2.77/32 dev lo
   sudo journalctl -u sentryd --no-pager -o short-precise | grep -v 'sentry audit event' > "$L/sentryd.log"

@@ -9,7 +9,7 @@ pins=(/sys/fs/bpf/virtax-sentry /sys/fs/bpf/virtax-sentry-v2)
 
 if [ -z "$force" ] && { [ -e /etc/systemd/system/sentryd.service ] || [ -n "$(find "${pins[@]}" -name 'if_*' -print -quit 2>/dev/null)" ]; }; then
   rows=$(sentryctl --json status) || die "sentryd does not say which machines are armed; --force goes on without that"
-  # It fails for reasons of its own, too; only what it says counts here.
+  # It ends with an error for reasons of its own, too; only what it says of machines without a TAP counts here.
   checks=$(sentryctl --json doctor 2>/dev/null) || true
   # Only a row that is watched and has no policy loses nothing. An empty state is an old sentryd's: unknown.
   armed=$(printf '[%s,%s]' "$rows" "${checks:-null}" | python3 -I -c '
@@ -24,7 +24,7 @@ away = [f["detail"] for f in (doctor or {"found": []})["found"] if f["what"] == 
 for detail in filter(None, away):
     print(ascii("without a TAP: " + detail))
 if not away:
-    print("uninstall.sh: stopped and hibernated machines were NOT checked: an armed one comes back unfiltered", file=sys.stderr)
+    print("stopped and hibernated machines, which sentryctl doctor did not check")
 ') || die "cannot read what sentryctl says; --force goes on without that"
   if [ -n "$armed" ]; then
     echo "$armed" >&2

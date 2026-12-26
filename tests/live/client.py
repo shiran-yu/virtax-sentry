@@ -1,7 +1,7 @@
 """Runs inside a machine: ordinary clients, one line per result.
-  upload ADDR PORT BYTES [wait] (for the server's word before the first byte) | tls ADDR NAME TIMES | get ADDR NAME BYTES [BYTES_A_SECOND]
+  upload ADDR PORT BYTES [wait] (for the server's word before the first byte) | post NAME BYTES [wait] | tls ADDR NAME TIMES | get ADDR NAME BYTES [BYTES_A_SECOND]
   resolve NAME | http HOST PORT TIMES | offload on|off
-  many CLIENT NAME TIMES AT_ONCE ADDR:PORT... | split ADDR SIZE..."""
+  many CLIENT NAME TIMES AT_ONCE ADDR:PORT... | split ADDR SIZE... | again ADDR NAME PORT..."""
 import array, concurrent.futures, fcntl, hashlib, socket, ssl, struct, subprocess, sys, threading, time
 
 
@@ -20,6 +20,21 @@ def handshake(addr, name, timeout=4):
     ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
     host, _, port = addr.partition(":")
     return ctx.wrap_socket(socket.create_connection((host, int(port or 443)), timeout=timeout), server_hostname=name)
+
+
+def post(name, size, wait=""):
+    """Looks NAME up and uploads in one TLS connection to it: nobody tells the machine an address."""
+    size, sent = int(size), 0
+    try:
+        with handshake(name, name, 8) as s:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0)); s.sendall(b"POST / HTTP/1.0\r\nContent-Length: %d\r\n\r\n" % size)
+            if wait:
+                s.settimeout(40)
+                if s.recv(3) != b"go\n": raise ConnectionError
+                s.settimeout(8)
+            while sent < size: sent += s.send(b"x" * min(65536, size - sent))
+            print("posted", sent, "server says", s.recv(20).decode().strip())
+    except OSError as e: print("stopped after", sent, "bytes given to the guest's kernel:", type(e).__name__)
 
 
 def tls(addr, name, times):
@@ -68,6 +83,24 @@ def split(addr, *sizes):
         l = socket.create_server(("127.0.0.1", 2000 + size), backlog=512)
         while True: threading.Thread(target=both, args=(l.accept()[0], size), daemon=True).start()
     for size in map(int, sizes): threading.Thread(target=serve, args=(size,)).start()
+
+
+def again(addr, name, *ports):
+    """A TLS connection from each fixed port, and one more from the same port 130.5 s after its end, when its time is just up.
+    Each begins 3.3 s after the one before: a sweep every 10 s cannot come in time for all three."""
+    def one(port):
+        ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
+        def once():
+            began = time.monotonic()
+            with socket.create_connection((addr, 443), timeout=20, source_address=("", int(port))) as s, ctx.wrap_socket(s, server_hostname=name) as t:
+                took = time.monotonic() - began; t.sendall(b"GET /0 HTTP/1.0\r\n\r\n")
+                while t.recv(4096): pass
+            return took
+        time.sleep(3.3 * ports.index(port))
+        try: once(); time.sleep(130.5); return f"again {port} worked after {once():.1f} s"
+        except OSError as e: return f"again {port} failed {type(e).__name__}"
+    with concurrent.futures.ThreadPoolExecutor(len(ports)) as pool:
+        for line in pool.map(one, ports): print(line, flush=True)
 
 
 def get(addr, name, size, rate="0"):

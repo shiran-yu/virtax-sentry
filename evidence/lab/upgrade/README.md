@@ -14,7 +14,7 @@ set to 0.1.21 and `virtax-install up` of 0.1.21 was run, first with the machine 
 | the machine started again on 0.1.21 | both programs on its new TAP, before virtax's; policy and limit as before; `doctor`: 14 ok, 0 failed | `upgrade.txt` |
 | a restart of the host after it | the same | `after-reboot.txt` |
 
-Controls, on the same VM afterwards (`control.txt`): with `sentryctl gate off` for 3 s the probe saw 1,788 frames leave and 2,655 arrive at the host, and none after `gate on`.
+Controls, on the same VM afterwards (`control.txt`): with `sentryctl gate off` for 3 s the probe saw 1,788 frames leave, the host's answers among them, and 2,655 arrive at the host, and none after `gate on`.
 The loop around `doctor` showed a sentryd that was stopped within 0.3 s.
 
 **Two more things that LIMITS.md had only from reading:**

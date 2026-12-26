@@ -36,18 +36,15 @@ const MOST_PEERS: usize = 256;
 
 /// Resolve a Linux username's `(uid, gid)` from `/etc/passwd` without external crates.
 pub fn lookup_user_uid_gid(username: &str) -> Option<(u32, u32)> {
-    let content = std::fs::read_to_string("/etc/passwd").ok()?;
-    for line in content.lines() {
-        let mut parts = line.split(':');
-        let name = parts.next()?;
-        let _pw = parts.next()?;
-        let uid = parts.next()?.parse::<u32>().ok()?;
-        let gid = parts.next()?.parse::<u32>().ok()?;
-        if name == username {
-            return Some((uid, gid));
-        }
-    }
-    None
+    user_in(&std::fs::read_to_string("/etc/passwd").ok()?, username)
+}
+
+/// Lines of other users are not judged: an empty one or the `+` of NIS may stand before.
+fn user_in(passwd: &str, username: &str) -> Option<(u32, u32)> {
+    let mut users = passwd.lines().map(|line| line.split(':'));
+    let mut fields = users.find_map(|mut f| (f.next() == Some(username)).then_some(f))?;
+    let uid = fields.nth(1)?.parse().ok()?;
+    Some((uid, fields.next()?.parse().ok()?))
 }
 
 /// Kernel `SO_PEERCRED` RBAC policy for `/run/virtax-sentry/ctrl.sock`:
@@ -727,6 +724,14 @@ unsafe extern "C" {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_user_is_found_behind_lines_that_are_no_users() {
+        let passwd = "root:x:0:0:root:/root:/bin/bash\n\n# text\n+::::::\ngwx:x:1:2::/:\ngw:x:999:998::/:/bin/false\n";
+        assert_eq!(user_in(passwd, "gw"), Some((999, 998)));
+        assert_eq!(user_in(passwd, "nobody"), None);
+        assert_eq!(user_in("gw:x::998::/:\n", "gw"), None);
+    }
 
     /// Every local user can connect when no group could be given to the socket.
     #[tokio::test]

@@ -1,5 +1,5 @@
 """The outside network's servers, in the namespace `out`: server.py LOG CERT KEY
-443 any address: TLS for any name, logs the name; GET /N sends N bytes of a known stream, GET /N/RATE at that many a second
+443 any address: TLS for any name, logs the name; GET /N sends N bytes of a known stream, GET /N/RATE at that many a second; POST is counted
 9000: counts what it gets; with a number N in together.txt beside LOG it says "go" to N clients at once, as soon as all are there.
 7000: plain TCP download, the client names the size. One line per event; time is for reading only.
 It also sends a datagram from CALLER:50001 every 50 ms to each "address port" in ask.txt beside LOG, so that answers can be sent there."""
@@ -22,7 +22,7 @@ def stream(send, size, rate=0):
 
 
 def tls(c, peer):
-    name = [None]
+    name, size, got = [None], 0, None     # got: what a POST has brought so far
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); ctx.load_cert_chain(sys.argv[2], sys.argv[3]); ctx.num_tickets = 0
     def asked(sock, sni, _): name[0] = sni
     ctx.sni_callback = asked
@@ -31,11 +31,17 @@ def tls(c, peer):
         with ctx.wrap_socket(c, server_side=True) as s:
             want = b""
             while b"\r\n\r\n" not in want and (d := s.recv(1 << 16)): want += d
+            if want.startswith(b"POST "):
+                head, _, body = want.partition(b"\r\n\r\n"); size, got = int(head.split(b"Content-Length: ")[1].split()[0]), len(body); together(s)
+                while got < size and (d := s.recv(1 << 18)): got += len(d)
+                s.sendall(b"%d\n" % got); return say("post", peer[0], peer[1], name[0], got, "of", size)
             size, _, rate = want.split(b" ")[1].strip(b"/").partition(b"/") if want.startswith(b"GET /") else (b"", b"", b"")
             size, rate = int(size or 0), int(rate or 0)
             s.sendall(b"HTTP/1.0 200 OK\r\nContent-Length: %d\r\n\r\n" % size); stream(s.sendall, size, rate)
             say("tls", peer[0], peer[1], name[0], "done", size)
-    except (OSError, ValueError) as e: say("tls", peer[0], peer[1], name[0], type(e).__name__)
+    except (OSError, ValueError) as e:
+        if got is None: say("tls", peer[0], peer[1], name[0], type(e).__name__)
+        else: say("post", peer[0], peer[1], name[0], got, "of", size, type(e).__name__)
 
 
 GROUPS = {}

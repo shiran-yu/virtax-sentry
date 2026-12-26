@@ -1,0 +1,68 @@
+The stricter rule of stricter.patch, disks of rules 10
+(22196, 111462, 22167, 288931, 0)
+      1 free, a fork of a head: stopped missed   e.g. seed 8314 step 50 mch_1b: Free, not Under("mch_0")
+      1 free, a fork of a head: stopped missed bare   e.g. seed 1306 step 52 mch_2d: Free, not Under("mch_0")
+     11 free, a fork of a head: stopped missed other-disk   e.g. seed 219 step 41 mch_1d: Free, not Under("mch_5")
+      6 free, a fork of a head: stopped missed other-disk bare   e.g. seed 2099 step 60 mch_30: Free, not Under("mch_0")
+      3 free, a fork of a head: stopped other-disk   e.g. seed 5986 step 49 mch_2f: Free, not Under("mch_3")
+      5 under a head, nobody's fork:   e.g. seed 770 step 58 mch_3a: Under("mch_1e"), not Free
+     53 under a head, nobody's fork: as-its-disk   e.g. seed 308 step 58 mch_3a: Under("mch_0"), not Free
+     48 under a head, nobody's fork: missed   e.g. seed 29 step 53 mch_33: Under("mch_4"), not Free
+   1362 under a head, nobody's fork: missed as-its-disk   e.g. seed 18 step 44 mch_24: Under("mch_11"), not Free
+      2 under a head, nobody's fork: missed bare   e.g. seed 4216 step 60 mch_14: Under("mch_21"), not Free
+      1 under a head, nobody's fork: missed bare as-its-disk   e.g. seed 3817 step 44 mch_28: Under("mch_0"), not Free
+     12 under a head, nobody's fork: missed other-disk as-its-disk   e.g. seed 571 step 52 mch_33: Under("mch_8"), not Free
+      1 under a head, nobody's fork: missed other-disk bare   e.g. seed 5061 step 60 mch_3b: Under("mch_0"), not Free
+      7 under a head, nobody's fork: missed other-disk bare as-its-disk   e.g. seed 344 step 28 mch_19: Under("mch_0"), not Free
+     24 under a head, nobody's fork: other-disk as-its-disk   e.g. seed 934 step 24 mch_18: Under("mch_7"), not Free
+      4 under a head, nobody's fork: other-disk bare as-its-disk   e.g. seed 83 step 57 mch_39: Under("mch_0"), not Free
+      4 under a head, nobody's fork: stopped   e.g. seed 3163 step 34 mch_14: Under("mch_1a"), not Free
+     12 under a head, nobody's fork: stopped as-its-disk   e.g. seed 1130 step 55 mch_34: Under("mch_0"), not Free
+      1 under a head, nobody's fork: stopped bare   e.g. seed 453 step 59 mch_28: Under("mch_26"), not Free
+     10 under a head, nobody's fork: stopped missed   e.g. seed 1091 step 47 mch_21: Under("mch_8"), not Free
+     64 under a head, nobody's fork: stopped missed as-its-disk   e.g. seed 215 step 58 mch_f: Under("mch_7"), not Free
+      3 under a head, nobody's fork: stopped missed bare   e.g. seed 1568 step 44 mch_1f: Under("mch_0"), not Free
+      1 under a head, nobody's fork: stopped missed other-disk   e.g. seed 3663 step 55 mch_2d: Under("mch_12"), not Free
+     18 under a head, nobody's fork: stopped missed other-disk as-its-disk   e.g. seed 415 step 22 mch_c: Under("mch_0"), not Free
+      6 under a head, nobody's fork: stopped other-disk as-its-disk   e.g. seed 6385 step 55 mch_35: Under("mch_13"), not Free
+      1 under a head, nobody's fork: stopped other-disk bare as-its-disk   e.g. seed 9286 step 52 mch_30: Under("mch_9"), not Free
+      1 under another head: stopped missed   e.g. seed 7963 step 56 mch_32: Under("mch_0"), not Under("mch_f")
+      1 under another head: stopped missed bare   e.g. seed 7556 step 60 mch_15: Under("mch_0"), not Under("mch_8")
+      3 under another head: stopped missed other-disk as-its-disk   e.g. seed 3584 step 51 mch_15: Under("mch_4"), not Under("mch_b")
+      1 under another head: stopped missed other-disk bare as-its-disk   e.g. seed 4856 step 27 mch_17: Under("mch_0"), not Under("mch_6")
+{"Awaited": 496, "Hidden": 2936, "Hidden, nobody's fork": 1422}
+
+The submitted rule, the same test
+(22144, 114660, 22334, 234442, 0)
+      1 free, a fork of a head: stopped   e.g. seed 9315 step 60 mch_31: Free, not Under("mch_b")
+      1 free, a fork of a head: stopped bare   e.g. seed 9989 step 59 mch_3b: Free, not Under("mch_0")
+      4 free, a fork of a head: stopped missed   e.g. seed 4624 step 53 mch_2d: Free, not Under("mch_0")
+      5 free, a fork of a head: stopped missed bare   e.g. seed 120 step 49 mch_20: Free, not Under("mch_7")
+     36 free, a fork of a head: stopped missed other-disk   e.g. seed 219 step 35 mch_16: Free, not Under("mch_5")
+     18 free, a fork of a head: stopped missed other-disk bare   e.g. seed 938 step 58 mch_35: Free, not Under("mch_2")
+      5 free, a fork of a head: stopped other-disk   e.g. seed 1871 step 44 mch_2a: Free, not Under("mch_0")
+      6 under a head, nobody's fork:   e.g. seed 770 step 58 mch_3a: Under("mch_1e"), not Free
+     53 under a head, nobody's fork: as-its-disk   e.g. seed 308 step 58 mch_3a: Under("mch_0"), not Free
+     43 under a head, nobody's fork: missed   e.g. seed 29 step 53 mch_33: Under("mch_4"), not Free
+   1396 under a head, nobody's fork: missed as-its-disk   e.g. seed 18 step 44 mch_24: Under("mch_11"), not Free
+      2 under a head, nobody's fork: missed bare   e.g. seed 4216 step 60 mch_14: Under("mch_21"), not Free
+     10 under a head, nobody's fork: missed other-disk as-its-disk   e.g. seed 1806 step 54 mch_32: Under("mch_17"), not Free
+      1 under a head, nobody's fork: missed other-disk bare   e.g. seed 5061 step 60 mch_3b: Under("mch_0"), not Free
+      3 under a head, nobody's fork: missed other-disk bare as-its-disk   e.g. seed 344 step 28 mch_19: Under("mch_0"), not Free
+     22 under a head, nobody's fork: other-disk as-its-disk   e.g. seed 1014 step 43 mch_2b: Under("mch_b"), not Free
+      1 under a head, nobody's fork: other-disk bare as-its-disk   e.g. seed 5994 step 49 mch_29: Under("mch_1a"), not Free
+      4 under a head, nobody's fork: stopped   e.g. seed 5368 step 24 mch_12: Under("mch_9"), not Free
+     13 under a head, nobody's fork: stopped as-its-disk   e.g. seed 1130 step 55 mch_34: Under("mch_0"), not Free
+      1 under a head, nobody's fork: stopped bare   e.g. seed 453 step 59 mch_28: Under("mch_26"), not Free
+      4 under a head, nobody's fork: stopped missed   e.g. seed 1091 step 47 mch_21: Under("mch_8"), not Free
+     50 under a head, nobody's fork: stopped missed as-its-disk   e.g. seed 251 step 45 mch_21: Under("mch_8"), not Free
+      3 under a head, nobody's fork: stopped missed bare   e.g. seed 1568 step 44 mch_1f: Under("mch_0"), not Free
+     19 under a head, nobody's fork: stopped missed other-disk as-its-disk   e.g. seed 415 step 22 mch_c: Under("mch_0"), not Free
+      6 under a head, nobody's fork: stopped other-disk as-its-disk   e.g. seed 6319 step 28 mch_1a: Under("mch_0"), not Free
+      1 under a head, nobody's fork: stopped other-disk bare as-its-disk   e.g. seed 9286 step 52 mch_30: Under("mch_9"), not Free
+      1 under another head: missed other-disk as-its-disk   e.g. seed 3584 step 60 mch_15: Under("mch_4"), not Under("mch_b")
+      1 under another head: stopped missed   e.g. seed 7963 step 56 mch_32: Under("mch_0"), not Under("mch_f")
+      1 under another head: stopped missed bare   e.g. seed 7556 step 60 mch_15: Under("mch_0"), not Under("mch_8")
+      2 under another head: stopped missed other-disk as-its-disk   e.g. seed 5953 step 60 mch_18: Under("mch_0"), not Under("mch_b")
+      1 under another head: stopped missed other-disk bare as-its-disk   e.g. seed 4856 step 27 mch_17: Under("mch_0"), not Under("mch_6")
+{"Awaited": 98, "Hidden": 566}

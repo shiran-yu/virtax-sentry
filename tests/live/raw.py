@@ -1,7 +1,7 @@
 """Runs in a machine as root: hellos that no TLS library sends, as raw segments inside a connection the kernel opened.
 raw.py ADDRESS GOOD_NAME DENIED_NAME ; one line per case. "answered" means that the server spoke, its log says to
 which name; "silent" that the connection stood, everything was sent and nothing came back; another word that the case failed."""
-import socket, ssl, struct, sys, time
+import itertools, socket, ssl, struct, sys, time
 
 SITE, GOOD, DENIED = sys.argv[1:4]
 with open("/proc/net/route") as routes: DEV = sorted((l.split() for l in routes.readlines()[1:]), key=lambda r: r[1])[0][0]     # the default route's
@@ -19,11 +19,14 @@ def total(data):
     return ~s & 0xffff
 
 
+PORTS = itertools.count(65001)     # above those of the clients: a port used a moment ago can be refused (LIMITS.md, Names and TLS)
+
+
 class Flow:
     """The kernel's connection, and a view of its frames to know the sequence numbers."""
     def __init__(self):
         self.wire = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(3)); self.wire.bind((DEV, 3)); self.wire.settimeout(2)
-        self.tcp = socket.create_connection((SITE, 443), timeout=3); self.port = self.tcp.getsockname()[1]; self.eth = None
+        self.tcp = socket.create_connection((SITE, 443), timeout=3, source_address=("", next(PORTS))); self.port = self.tcp.getsockname()[1]; self.eth = None
         while self.eth is None:
             f = self.wire.recv(2000); t = 14 + (f[14] & 15) * 4
             if f[12:14] == b"\x08\0" and f[23] == 6 and f[t:t + 2] == struct.pack("!H", self.port) and not f[t + 13] & 2:

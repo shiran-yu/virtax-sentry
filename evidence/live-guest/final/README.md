@@ -17,6 +17,6 @@ All nine `build.txt` are the same: they name the commit, the SHA-256 of each ins
 
 - `checks.txt` has a line for each check; `demo` has them in `script.log`.
 - A check with `RIG` in its name, or `control` at its start, is about the test itself, for example whether the probes arrive where nothing stops them.
-- `script.log` is everything the script printed. Except in `demo`, it begins with the time, the commit of the build and the commit of the test scripts. The second is of the private repository for the runs; the scripts there are the same as in `tests` here.
+- `script.log` is everything the script printed. Except in `demo`, it begins with the time, the commit of the build and the commit of the test scripts. The second is of the private repository for the runs; the scripts there are the same as in `tests` under the tag v0.1.0 here.
 - `sentryd.log` and `sentry-gw.log` are the logs of the two services, `server.log` that of our server in a network namespace on the same host. `demo` has none of them.
 - The packet captures are not kept. `*.pcap.err` is what `tcpdump` said while it made them.

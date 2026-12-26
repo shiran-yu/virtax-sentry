@@ -1,0 +1,226 @@
+diff --git a/src/sentry-common/src/lineage.rs b/src/sentry-common/src/lineage.rs
+index faf3fb6..7d2b9c1 100644
+--- a/src/sentry-common/src/lineage.rs
++++ b/src/sentry-common/src/lineage.rs
+@@ -319,7 +319,8 @@ pub fn resolve(facts: &Facts, record: &Record) -> Result<Answer, Why> {
+     let mut layers = regions.iter().flat_map(|region| region.under);
+     let cold = !hidden && layers.all(|layer| maker(layer).is_some_and(|(of, _)| of == me));
+     // A live layer named after the disk was made by a stop, whether or not its event is here yet.
+-    let first = life.first && !live.starts_with("dsk_");
++    let stopped = live.starts_with("dsk_");
++    let first = life.first && !stopped;
+     let tree = match found {
+         Some(tree) => tree,
+         None if awaited => return Err(Why::Awaited),
+@@ -328,7 +329,7 @@ pub fn resolve(facts: &Facts, record: &Record) -> Result<Answer, Why> {
+         None => match record.on_disk(facts.disk.layers) {
+             // The record was lost: whoever has a policy starts anew.
+             Tree::Free if record.doubt && facts.policy => Tree::Under(me),
+-            Tree::Free if hidden || record.doubt || (cold && life.fork) => return Err(Why::Hidden),
++            Tree::Free if hidden || record.doubt || (cold && (life.fork || stopped && !life.first)) => return Err(Why::Hidden),
+             tree => tree,
+         },
+     };
+@@ -877,6 +878,8 @@ mod tests {
+         forgot: bool,
+         /// Some layers of its memory were merged.
+         merged: bool,
++        /// Rules 10: its live disk layer can still be empty. Of a Point: it was, so the Point lacks it.
++        bare: bool,
+     }
+ 
+     /// What only the test knows of a machine, also when it is gone.
+@@ -889,6 +892,8 @@ mod tests {
+         disk_head: Option<String>,
+         /// Whether `of` had forgotten by then.
+         of_forgot: bool,
++        /// Whether the Point lacks a layer of `of`, which had written nothing.
++        of_bare: bool,
+     }
+ 
+     type Pasts = BTreeMap<String, Past>;
+@@ -918,6 +923,8 @@ mod tests {
+         forgot: bool,
+         /// Some disk on it is no copy.
+         other_disk: bool,
++        /// Some machine on it left no layer.
++        bare: bool,
+     }
+ 
+     fn way(past: &Pasts, record: &Record, vms: &BTreeMap<String, Vm>, id: &str) -> Way {
+@@ -925,10 +932,12 @@ mod tests {
+             ends: false,
+             forgot: vms[id].forgot,
+             other_disk: false,
++            bare: false,
+         };
+         let mut at = id;
+         while let Some(of) = &past[at].of {
+             way.other_disk |= past[at].disk_of != past[at].of;
++            way.bare |= past[at].of_bare;
+             if record.tree(of).is_some() {
+                 way.ends = true;
+                 break;
+@@ -947,6 +956,9 @@ mod tests {
+     struct Count {
+         free: u32,
+         member: u32,
++        /// Free though a fork of a head, and under a wrong head, because a layer was empty.
++        wrong: BTreeMap<String, (u32, String)>,
++        bare_points: u32,
+         /// Under the head of its disk, though it is nobody's fork or another's.
+         by_disk: u32,
+         /// Free, and a fork of a head: nothing named it any more.
+@@ -989,6 +1001,9 @@ mod tests {
+         let (mut up, mut installed) = (false, false);
+         // A stop whose event comes a step later.
+         let mut late: Option<String> = None;
++        // Without an answer at a time when sentryd was down.
++        let mut missed: BTreeSet<String> = BTreeSet::new();
++        let rules_10 = std::env::var("RULES").as_deref() == Ok("10");
+         for step in 0..=STEPS {
+             let last = step == STEPS;
+             let made = format!("mch_{step:x}");
+@@ -1022,10 +1037,14 @@ mod tests {
+                             region.unsure = false;
+                         }
+                     }
++                    let live = (rules_10 && !vm.asleep && vm.bare && dice(2) == 0).then(|| vm.disk.pop().unwrap());
+                     let mut point = vm.clone();
+                     point.of = Some(id.clone());
++                    point.bare = live.is_some();
++                    count.bare_points += u32::from(point.bare);
+                     points.push(point);
+-                    vm.disk.push(name("lyr"));
++                    vm.disk.push(live.unwrap_or_else(|| name("lyr")));
++                    vm.bare = true;
+                     if roll == 24 {
+                         vms.remove(&id);
+                     }
+@@ -1057,7 +1076,7 @@ mod tests {
+                         own: name(&id),
+                         unsure: false,
+                     };
+-                    (vm.forgot, vm.merged) = (true, false);
++                    (vm.forgot, vm.merged, vm.bare) = (true, false, false);
+                     if dice(2) == 0 {
+                         late = Some(id);
+                     } else if let Some(life) = lives.get_mut(&id) {
+@@ -1070,7 +1089,10 @@ mod tests {
+                     let asleep = vms[&id].asleep;
+                     if !asleep {
+                         let vm = vms.get_mut(&id).unwrap();
+-                        vm.disk.push(name("dsk_1"));
++                        if !(rules_10 && vm.bare && dice(2) == 0) {
++                            vm.disk.push(name("dsk_1"));
++                        }
++                        vm.bare = true;
+                         for region in &mut vm.memory {
+                             region.under.push(region.own.clone());
+                             region.unsure = false;
+@@ -1150,6 +1172,7 @@ mod tests {
+                     of: of.clone(),
+                     disk_of,
+                     of_forgot,
++                    of_bare: from.as_ref().is_some_and(|(_, point)| point.bare),
+                 };
+                 past.insert(made.clone(), this);
+                 let cold = || Mem {
+@@ -1158,6 +1181,7 @@ mod tests {
+                     unsure: false,
+                 };
+                 let merged = from.as_ref().is_some_and(|(_, point)| point.merged);
++                let bare = from.is_some();
+                 let mut memory = from.map_or(vec![cold()], |(_, point)| point.memory);
+                 for region in &mut memory {
+                     region.own = name(&made);
+@@ -1169,6 +1193,7 @@ mod tests {
+                     asleep: false,
+                     forgot: false,
+                     merged,
++                    bare,
+                 };
+                 vms.insert(made.clone(), vm);
+                 if up {
+@@ -1186,6 +1211,7 @@ mod tests {
+                 }
+             }
+             if !up {
++                missed.extend(vms.keys().filter(|id| record.tree(id).is_none()).cloned());
+                 continue;
+             }
+             let there: BTreeSet<String> = vms.keys().cloned().collect();
+@@ -1250,29 +1276,25 @@ mod tests {
+                     assert!(!new || tree == Free, "{place}, and new");
+                     if tree != under(&this.head) && tree != now {
+                         let way = way(&past, &record, &vms, id);
+-                        if tree == Free {
+-                            assert!(way.forgot && way.other_disk, "{place}");
+-                            count.open += 1;
+-                        } else {
+-                            // Too strict or another's: only what the disk says, and only if the
+-                            // memory does not lead to anybody on record.
+-                            let known = way.ends && !(way.forgot || vm.merged || unsure);
+-                            let by_disk = head_now(&past, &record, id, |past| &past.disk_of);
+-                            assert!(!known, "{place}, and known");
+-                            if tree != under(&this.disk_head) && tree != by_disk {
+-                                let up = |id: &&String| past[*id].disk_of.as_ref();
+-                                let marks = |of: &&String| {
+-                                    let mut layers = vm.disk.iter();
+-                                    layers.any(|layer| record.marks.get(layer) == Some(*of))
+-                                };
+-                                let nearest =
+-                                    std::iter::successors(this.disk_of.as_ref(), up).find(marks);
+-                                let by_mark = nearest.and_then(|of| record.heir(of));
+-                                assert!(by_mark == Some(tree), "{place}");
+-                                count.unmarked += 1;
+-                            }
+-                            count.by_disk += 1;
+-                        }
++                        let by_disk = head_now(&past, &record, id, |past| &past.disk_of);
++                        let nobody = head_now(&past, &record, id, |past| &past.of) == Free;
++                        let how = match tree {
++                            Free => "free, a fork of a head",
++                            _ if nobody && under(&this.head) == Free => "under a head, nobody's fork",
++                            _ => "under another head",
++                        };
++                        let disk = tree == under(&this.disk_head) || tree == by_disk;
++                        let seen = |set: bool, what: &'static str| if set { what } else { "" };
++                        let key = format!(
++                            "{how}:{}{}{}{}{}",
++                            seen(way.forgot, " stopped"),
++                            seen(missed.contains(id), " missed"),
++                            seen(way.other_disk, " other-disk"),
++                            seen(way.bare, " bare"),
++                            seen(disk && tree != Free, " as-its-disk"),
++                        );
++                        let entry = count.wrong.entry(key).or_insert((0, place));
++                        entry.0 += 1;
+                     }
+                     count.late_stops += u32::from(late);
+                     match tree {
+@@ -1313,7 +1335,10 @@ mod tests {
+                 let above = std::iter::successors(past[id].of.as_ref(), |id| past[*id].of.as_ref());
+                 let waits = above.filter(|id| why.contains_key(*id)).count() > 0;
+                 match reason {
+-                    Why::Hidden => assert!(lost, "seed {seed} {id}"),
++                    Why::Hidden if !lost => {
++                        *count.left.entry("Hidden, nobody's fork".into()).or_default() += 1
++                    }
++                    Why::Hidden => {}
+                     Why::Awaited => assert!(waits, "seed {seed} {id}"),
+                     other => panic!("seed {seed} {id}: {other:?}"),
+                 }
+@@ -1367,7 +1392,11 @@ mod tests {
+         for seed in 1..=10_000 {
+             life_of_a_node(seed, &mut count);
+         }
+-        println!("{count:?}");
++        println!("{:?}", (count.bare_points, count.free, count.member, count.waited, count.by_disk));
++        for (key, (n, first)) in &count.wrong {
++            println!("{n:7} {key}   e.g. {first}");
++        }
++        println!("{:?}", count.left);
+         // The walk has to reach all of it, or it shows nothing.
+         let often = [count.free, count.member, count.waited, count.merges];
+         assert!(often.iter().all(|n| *n > 5_000));

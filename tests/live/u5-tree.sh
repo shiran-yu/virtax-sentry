@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # U5: forks of an armed machine come up under its policy, names included, and spend its budget. Nobody arms them. FORKS=4 BUDGET=20000000 FIRST=5000000 EACH=40000000
+# a) to e) upload to port 9000 at an address this script grants. f) does it again by name and TLS, and nothing is granted by hand.
 # Each fork offers twice the budget, so the sum tells apart: no budget (170 MB), one for each fork (85 MB), one for all (20 MB).
 RUN=u5; . "$(dirname "$0")/rig.sh"; FORKS=${FORKS:-4}; BUDGET=${BUDGET:-20000000}; FIRST=${FIRST:-5000000}; EACH=${EACH:-40000000}
 outside_up; network
@@ -8,10 +9,12 @@ sudo ethtool -K vxo tso off gso off >/dev/null; check "RIG: large frames are cut
 out nft -f - <<'N' || echo "RIG: no counters"
 table ip count {
   set from { type ipv4_addr; size 1024; flags dynamic; }
-  chain in { type filter hook prerouting priority -300; tcp dport 9000 update @from { ip saddr counter }; }
+  counter tls { }
+  chain in { type filter hook prerouting priority -300; tcp dport 9000 update @from { ip saddr counter }; tcp dport 443 counter name tls; }
 }
 N
 wire() { out nft -j list set ip count from | jq --arg ip "$1" '[.nftables[].set?.elem? // empty | .[].elem | select(.val == $ip) | .counter.bytes] | add // 0'; }
+wire_tls() { out nft -j list counter ip count tls | jq '[.nftables[].counter?.bytes // empty] | add // 0'; }     # whoever sent it
 sum() { local s=0 x; for x in "$@"; do s=$((s + $(wire "$x"))); done; echo $s; }
 capture_of() { local p; p=$(json machine capture "$1" | jq -r '.id // .point.id // .point'); vx point wait "$p" >/dev/null 2>&1; echo "$p"; }
 fork() {   # NAME POINT ; as anybody makes one: no label, no egress, no order to sentry
@@ -21,8 +24,10 @@ standing() { ctl raw '{"op":"get_status"}' | jq -c --arg ip "$1" '[.vms[] | sele
 tree_of() { ctl raw '{"op":"get_status"}' | jq -c --arg ip "$1" '.vms[] | select(.vm_ip == $ip) | {head, head_gone, sharers}'; }
 until_known() { local i; for i in $(seq 40); do case "$(standing "$1" | jq -r .state)" in unresolved | null | "") sleep 0.25;; *) return;; esac; done; }
 upload() { T=90 inside "$1" -- python3 /client.py upload $SITE 9000 "$2" ${3:-} 2>&1; }
-at_once() {   # FILE MACHINE... ; the server lets nobody begin before all are connected, or the first would spend the budget alone
-  local f=$1 m j=(); shift; echo $# > "$L/together.txt"; for m in "$@"; do upload "$m" "$EACH" wait > "$L/$f-$m.txt" & j+=($!); done; wait "${j[@]}"; rm "$L/together.txt"; cat "$L/$f"-*.txt; sleep 3
+# If the name led elsewhere, to the real example.com, nothing would be sent.
+post() { [ "$(lookup "$1" example.com)" = "example.com $SITE" ] || { echo "looked up another address"; return; }; T=90 inside "$1" -- python3 /client.py post example.com "$2" ${3:-} 2>&1; }
+at_once() {   # FILE MACHINE... ; HOW=post: by name; the server lets nobody begin before all are connected, or the first would spend the budget alone
+  local f=$1 m j=(); shift; echo $# > "$L/together.txt"; for m in "$@"; do ${HOW:-upload} "$m" "$EACH" wait > "$L/$f-$m.txt" & j+=($!); done; wait "${j[@]}"; rm "$L/together.txt"; cat "$L/$f"-*.txt; sleep 3
 }
 
 FREE=$(made free all)
@@ -49,13 +54,15 @@ check "a) packets the captures missed" 0 "$(jq .capture_lost "$D/strays.json")"
 NO=denied.example.net; F=${IDS[0]}
 say "a2) names: f1 looks up and connects by itself, before anybody opens it or grants it anything. None of this is counted in b): that is port 9000 only"
 # For these checks the resolver that sentry-gw and virtax ask is ours: every name is at SITE.
-sudo ip -n out addr add 1.1.1.1/32 dev vxi; sudo ip route add 1.1.1.1 via $SITE dev vxo
-out timeout 90 python3 -c '
+names_up() { sudo ip route add 1.1.1.1 via $SITE dev vxo; }
+names_down() { sudo ip route del 1.1.1.1; }
+sudo ip -n out addr add 1.1.1.1/32 dev vxi; names_up; out timeout 900 python3 -c '
 import socket, sys
 u = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); u.bind(("1.1.1.1", 53))
 while True:
     q, who = u.recvfrom(2048); end = q.find(b"\0", 12) + 5; a = q[end - 4:end] == b"\0\x01\0\x01"
-    u.sendto(q[:2] + b"\x81\x80\0\x01\0" + bytes([a]) + bytes(4) + q[12:end] + (b"\xc0\x0c\0\x01\0\x01\0\0\0\x3c\0\x04" + socket.inet_aton(sys.argv[1]) if a else b""), who)' $SITE > "$L/resolver.err" 2>&1 &
+    try: u.sendto(q[:2] + b"\x81\x80\0\x01\0" + bytes([a]) + bytes(4) + q[12:end] + (b"\xc0\x0c\0\x01\0\x01\0\0\0\x3c\0\x04" + socket.inet_aton(sys.argv[1]) if a else b""), who)
+    except OSError: pass' $SITE u5-resolver > "$L/resolver.err" 2>&1 &
 sleep 1
 lookup() { T=20 inside "$1" -- python3 /client.py resolve "$2" 2>&1 | tee -a "$L/names.txt" | cut -d' ' -f1,2; }   # MACHINE NAME
 hello() { T=20 inside "$1" -- python3 /client.py tls "$2" "$3" 1 2>&1 | tee -a "$L/names.txt" | grep -o '[01] of 1'; }   # MACHINE ADDRESS|NAME NAME
@@ -69,7 +76,7 @@ check "a2) f1 goes to the server again" "1 of 1" "$(hello "$F" $SITE example.com
 check "a2) f1 looks up the name that is not allowed" "$NO gaierror" "$(lookup "$F" $NO)"
 check "a2) f1 asks for it at the address it may reach" "0 of 1" "$(hello "$F" $SITE $NO)"
 check "a2) times the server read that name from free and from f1" "1 0" "$(read_from "$A" $NO) $(read_from "${IPS[0]}" $NO)"
-sudo ip route del 1.1.1.1; sudo ip -n out addr del 1.1.1.1/32 dev vxi; cat "$L/names.txt"
+names_down; cat "$L/names.txt"
 
 say "b) all forks upload $EACH bytes each, side by side"
 for i in $(seq "$FORKS"); do vx machine egress --all "${IDS[i-1]}" eth0 >/dev/null 2>&1; ctl grant "${IPS[i-1]}" "${IDS[i-1]}" $SITE 3600; done
@@ -125,4 +132,23 @@ armed "$G" "$IG" eth0 example.com port=9000/tcp tx=5000000 action=egress_none; c
 ctl grant "$IF" "$F" $SITE 300; ctl grant "$IG" "$G" $SITE 300
 for m in "$F" "$G"; do check "e) after a reset by f1's name an upload of $([ "$m" = "$F" ] && echo f1 || echo f2) arrives whole" "uploaded 1000000" "$(upload "$m" 1000000 | tee -a "$L/after.txt" | grep -o 'uploaded 1000000')"; done
 ctl raw "{\"op\":\"disarm\",\"machine\":\"$ROOT\"}"; check "e) states of f1 and f2 after a disarm of root" "observe enforce" "$(standing "$IF" | jq -r .state) $(standing "$IG" | jq -r .state)"
+
+say "f) the same by name: a root with one name and a budget, and two forks of it. Each looks the name up and uploads in a TLS connection; this script opens root's egress and grants no address"
+J=(); for m in "${TW[@]}"; do gone "$m" & J+=($!); done; wait "${J[@]}"
+R=$(made named none); IR=$(addr "$R"); put "$R" "$HERE/client.py"; armed "$R" "$IR" eth0 example.com tx="$BUDGET" action=egress_none; opened "$R"
+names_up     # only now: the image of the new machine comes from the real internet
+check "f) RIG: free, without a policy, uploads $EACH bytes by name" "posted $EACH server says $EACH" "$(post "$FREE" "$EACH" | tee "$L/post-free.txt")"
+sleep 1; WAS=$(wire_tls)
+check "f) root uploads $FIRST of $BUDGET by name" "posted $FIRST server says $FIRST" "$(post "$R" "$FIRST" | tee "$L/post-root.txt")"
+P=$(capture_of "$R"); NF=("$(fork n1 "$P")" "$(fork n2 "$P")"); NI=("$(addr "${NF[0]}")" "$(addr "${NF[1]}")"); for ip in "${NI[@]}"; do until_known "$ip"
+  check "f) fork $ip: state, policy and limit are root's" "$V" "$(standing "$ip" | jq -c '{state, policy, limit: .budget.limit_tx}')"; check "f) fork $ip: virtax lets everything out" "0x01 0x00" "$(verdict_of "$ip")"; done
+HOW=post at_once by-name "${NF[@]}"; ALL=$(($(wire_tls) - WAS))
+check "f) RIG: forks whose upload ran into the wall" 2 "$(cat "$L"/by-name-*.txt | grep -cE '^stopped after [1-9][0-9]* bytes.*TimeoutError')"
+check "f) bytes to port 443 over the budget, whoever sent them" 0 $((ALL > BUDGET ? ALL - BUDGET : 0)); least "f) bytes that arrived there" $((BUDGET / 100 * 95)) "$ALL"
+for ip in "$IR" "${NI[@]}"; do check "f) virtax's verdict for $ip afterwards" "0x02 0x00" "$(shut "$ip")"; done
+for _ in $(seq 60); do [ "$(grep -c ' post ' "$L/server.log")" -ge 4 ] && break; sleep 0.5; done     # the server waits 20 s for the rest
+grep ' post ' "$L/server.log" | cut -d' ' -f3- | tee "$L/post-server.txt"; echo "together $ALL bytes of $BUDGET, headers included" | tee "$L/table-names.txt"
+check "f) uploads the server read, free's included, and the names in them" "4 example.com" "$(awk '{print $3}' "$L/post-server.txt" | sort | uniq -c | xargs)"
+least "f) RIG: forks of which the server read more than 10,000 bytes" 1 "$(tail -n +3 "$L/post-server.txt" | awk '$4 > 10000' | wc -l)"
+names_down
 finish

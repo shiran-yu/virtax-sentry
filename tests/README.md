@@ -11,7 +11,7 @@ Fork the repository, enable Actions, choose the workflow **proofs** and give it 
 | `u2-flows` | published ports, neighbours, open connections, 1 GB counted against the wire |
 | `u3-hello` | real TLS clients with split hellos, other names, hellos that no library sends |
 | `u4-gate` | machines that send from their first instruction: 50 cold starts, 50 forks, 20 wakes |
-| `u5-tree` | forks of an armed machine come up under its policy, names included, and share its budget |
+| `u5-tree` | forks of an armed machine come up under its policy, names included, and share its budget; since v0.1.1 also when they look the name up and upload over TLS by themselves (part f) |
 | `breach` | what a spent budget leaves behind, and who spent it |
 | `peek` | sentry-peek against what the guests say themselves |
 | `demo` | `tests/live-demo.sh`: one name, one budget and a fork, against servers on the internet |
@@ -22,8 +22,8 @@ Fork the repository, enable Actions, choose the workflow **proofs** and give it 
 - Leave `node` at `ubuntu-26.04`: all our results are from there. `ubuntu-24.04` has another kernel; we show no result for it.
 - The log and raw files of a node are the artifact `logs-NAME`, kept for 14 days. Those of our final runs are in [evidence](../evidence/live-guest/final/README.md).
 
-- Two checks can fail by chance although sentry did nothing wrong; neither did in our final runs. `peek` c): `sentry-peek` may answer `unknown` while the guest starts processes without pause, and one such answer in a case with fewer than 20 lookups fails the script; `churn.txt` must then still say `wrong answers: 0`. `u3-hello` b): one packet dropped as `hello_busy`, which TCP sends again ([LIMITS.md](../LIMITS.md#names-and-tls)).
-- Our runners had 2 processors, and nothing was tried on more. By the scripts, no other check depends on the number.
+- One check can fail by chance although sentry did nothing wrong: `peek` c). `sentry-peek` may answer `unknown` while the guest starts processes without pause; more than 1 in 10 fail the script. `churn.txt` must then still say `wrong answers: 0`.
+- Our own runs had 2 processors, the public ones 4. The first public runs, of v0.1.0, failed in `u3-hello` and `peek`: [what and why](../evidence/live-guest/public-v0.1.0/README.md).
 
 GitHub's hosted `ubuntu-26.04` runners have `/dev/kvm`, and a public fork pays nothing for them. The workflow builds sentry from
 source, sets up a virtax 0.1.20 node from its stock release, installs sentry as the README says, and runs the script. With a tag in
@@ -49,7 +49,7 @@ runs; if not, its first lines, for the machine without a policy, fail.
 The scripts from `l1-ledger` to `breach` count outside the guest and outside sentry (packet captures, a server in a namespace of its own,
 `nft` counters) and first show that their probes arrive where nothing stops them. `peek` compares with what the guest says itself, and
 `demo` with the answers of the guest, `sentryctl` and `vx`. All nine print a line `PASS` or `FAIL` for each check and end with 1 if one fails.
-If the rig itself does not work, those in `tests/live` end with 3, and `demo` with 2.
+If a script gives up because the rig does not work, it ends with 3, and `demo` with 2; a single failed check of the rig (`RIG` in its name) ends it with 1.
 `tests/live/dry-run.sh` runs `u4-gate.sh` and `u5-tree.sh` on a stand-in without virtax, to show that they can fail.
 
 ## Without guests

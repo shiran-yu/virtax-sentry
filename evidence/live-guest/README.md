@@ -1,13 +1,13 @@
 # Runs with real guests
 
-[`final/`](final/README.md) is the submitted build on virtax 0.1.20, [`virtax-0.1.21/`](virtax-0.1.21/README.md) four of its scripts on the next release. [`hotfix-new/`](hotfix-new/README.md) compares two old builds, `hotfix-old/` has the raw files of the older one. This file is about the other runs. It leaves out two early ones: `first-machine-50896627231.log` (virtax alone, one machine) and `before-hotfix-50901225163/` (one machine armed and one free).
+[`final/`](final/README.md) is the submitted build on virtax 0.1.20, [`virtax-0.1.21/`](virtax-0.1.21/README.md) four of its scripts on the next release, and [`public-v0.1.0/`](public-v0.1.0/README.md) all nine in public on both, with what failed. [`hotfix-new/`](hotfix-new/README.md) compares two old builds, `hotfix-old/` has the raw files of the older one. This file is about the other runs.
 
 ## `u3-hello-51664232975`: a check that failed
 
 The build before the submitted one (`ec38d93`), virtax 0.1.20, kernel 7.0.0-1024-azure, 2026-12-24, 20:53 to 21:02 UTC. `u3-hello.sh` b) then wanted
 all 6,000 allowed connections to work, and 64 timed out (limit 5 s, 62,534 ports): Linux took source ports again that it had used less
 than 61 s before, and sentry drops such a SYN (LIMITS.md, Names and TLS). sentry was not changed for it. The check was: it now
-counts these connections, and fails if one fails for another reason or if fewer than 90 % work. The other 14 checks passed.
+counts the dropped SYNs, and fails if more connections fail than one for every four of them, or if fewer than 90 % work. The other 14 checks passed.
 
 ## Earlier runs, on one build of a part
 

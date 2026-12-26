@@ -58,9 +58,10 @@ def judge(s, m):
 
 def spend(s, m, root, limit=0):
     """The machine spends the budget of this root, a quota of nft that all its TAPs share."""
-    if limit: s["budgets"][str(root)] = limit; subprocess.run(["nft", "add", "quota", "ip", "rig", f"q{root}", "{", "over", str(limit), "bytes", "}"], capture_output=True)
+    # 1 % less, for the Ethernet headers that sentry counts and nft does not
+    if limit: s["budgets"][str(root)] = limit; subprocess.run(["nft", "add", "quota", "ip", "rig", f"q{root}", "{", "over", str(limit - limit // 100), "bytes", "}"], capture_output=True)
     m["root"] = root
-    if m.get("index") and str(root) in s["budgets"]: sh(f"nft add rule ip rig spent iifname {m['tap']} tcp dport 9000 quota name q{root} drop")
+    if m.get("index") and str(root) in s["budgets"]: sh(f"nft add rule ip rig spent iifname {m['tap']} tcp dport 9000 quota name q{root} drop; nft add rule ip rig early iifname {m['tap']} tcp dport 443 quota name q{root} drop")
 
 
 def spent(s, m):
@@ -69,7 +70,7 @@ def spent(s, m):
     q = re.search(r"over (\d+) (\w+) used (\d+) (\w+)|over (\d+) (\w+)", sh(f"nft list quota ip rig q{m['root']}"))
     n = int(q[3]) * dict(bytes=1, kbytes=1 << 10, mbytes=1 << 20)[q[4]] if q[3] else 0
     if os.environ["MODE"] == "heir": n += s["had"].get(m["ip"], 0)
-    return dict(limit_tx=limit, spent_tx=min(n, limit), tripped=n >= limit)     # nft does not count past it
+    return dict(limit_tx=limit, spent_tx=min(n, limit), tripped=n >= limit - limit // 100)     # nft does not count past it
 
 
 def guard(s, m):
@@ -224,6 +225,7 @@ table ip rig {{
     iifname @strict ip daddr 198.51.100.4 tcp dport 443 dnat to 10.64.0.1:8443
   }}
   chain spent {{ }}
+  chain early {{ type filter hook prerouting priority -150; }}
   chain on {{ type filter hook forward priority 0;
     {skips}
     iifname @shut drop
@@ -264,7 +266,7 @@ X""")
             with state() as s: m = next((m for m in s["machines"].values() if m["ip"] == ip), {})
             if not (m.get("asked") and m["open"] and b"example.com" in hello): return
             with socket.create_connection(("198.51.100.4", 443), 5) as far:
-                far.sendall(hello); back = threading.Thread(target=pump, args=(far, c), daemon=True); back.start(); pump(c, far); back.join()
+                c.settimeout(45); far.settimeout(45); far.sendall(hello); back = threading.Thread(target=pump, args=(far, c), daemon=True); back.start(); pump(c, far); back.join()
     def names():
         l = socket.create_server(("10.64.0.1", 8443))
         while True: c, who = l.accept(); threading.Thread(target=tls, args=(c, who[0]), daemon=True).start()

@@ -135,7 +135,7 @@ mkdir "$w/bin"; cat > "$w/bin/sentryctl" <<SH
 #!/bin/sh
 case "\$*" in *status) cat "$w/rows" ;; *doctor) cat "$w/doctor"; exit 1 ;; esac
 SH
-chmod +x "$w/bin/sentryctl"; echo '{"exit":3,"found":[]}' > "$w/doctor"
+chmod +x "$w/bin/sentryctl"; none_away='{"exit":0,"found":[{"level":"ok","what":"armed_without_tap","detail":""}]}'; echo "$none_away" > "$w/doctor"
 rows() { # STATE POLICY, twice for each machine
   local all=; while [ $# -gt 0 ]; do all+=",{\"machine_id\":\"m\",\"net\":\"n\",\"vm_ip\":\"10.64.0.2\",\"state\":\"$1\",\"policy\":$2}"; shift 2; done
   echo "{\"vms\":[${all#,}]}" > "$w/rows"; }
@@ -148,15 +148,16 @@ refuses "an armed machine that is not known now" unresolved '"web"'
 refuses "an unknown machine, which is dropped now" unresolved null
 refuses "an old sentryd's rows" "" null
 echo '{"exit":0,"found":[{"level":"ok","what":"armed_without_tap","detail":"m2/lan web"}]}' > "$w/doctor"
-refuses "an armed machine that is hibernated" observe null
-echo '{"exit":3,"found":[]}' > "$w/doctor"
+refuses "an armed machine that is hibernated" observe null; grep -q 'without a TAP: m2/lan web' "$w/out" || { echo "FAIL does not name it"; bad=1; }
+for said in '{"exit":3,"found":[]}' ''; do echo "$said" > "$w/doctor"
+  refuses "a doctor that says '$said'" observe null; grep -q 'did not check' "$w/out" || { echo "FAIL does not say why"; bad=1; }; done
+echo "$none_away" > "$w/doctor"
 ok "that changed nothing, and without sentryd the TAP stays guarded" [ "$(on_tap)" = 2 ]
 sudo systemctl start sentryd; sleep 1; ok "sentryd runs" chain
 rows observe null unprotected null
 sed -i 's/"machine_id":"m","net":"n",\([^}]*unprotected\)/"net":"routed network, not guarded",\1/' "$w/rows"
 ok "uninstalls beside a running sentryd and a routed network, without --force" remove
 grep -q 'was never guarded' "$w/out" || { echo "FAIL does not name the routed machine"; bad=1; }
-grep -q 'hibernated machines were NOT checked' "$w/out" || { echo "FAIL does not say what it did not check"; bad=1; }
 gone
 echo "== uninstall --force"
 ok "installs once more" sudo "$here/install.sh" --node 127.0.0.1 --key-file "$w/key" --bin "$bin"
