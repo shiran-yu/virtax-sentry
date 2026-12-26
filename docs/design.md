@@ -112,7 +112,7 @@ sentryd can make the same lookup itself after a refusal. That is off unless you 
 
 ## Install in detail
 
-You need a worker with virtax 0.1.20 (v0.1.1 also passed all nine scripts on 0.1.21; see the rules-10 note in [LIMITS.md](../LIMITS.md#forks)) on x86-64, with virtax-control on the same host, python3 and nftables. virtax's installer takes the newest release unless `cluster.toml` says `version = "0.1.20"` under `[release]`; for `install-vx.sh` it is `VIRTAX_VERSION=0.1.20`. We tested with guests on Linux 7.0; virtax itself asks for Linux 6.17, where sentry was tried in the lab only, without guests. Use a cluster with one worker; several have never been tried. Tests, CLAIMS.md and the raw logs are only in [the repository](https://github.com/shiran-yu/virtax-sentry), not in the release.
+You need a worker with virtax 0.1.20 (v0.1.1 also passed all nine scripts on 0.1.21, and all 308 non-`sentry-peek` checks on 0.1.22; see [LIMITS.md](../LIMITS.md#forks)) on x86-64, with virtax-control on the same host, python3 and nftables. virtax's installer takes the newest release unless `cluster.toml` says `version = "0.1.20"` under `[release]`; for `install-vx.sh` it is `VIRTAX_VERSION=0.1.20`. We tested with guests on Linux 7.0; virtax itself asks for Linux 6.17, where sentry was tried in the lab only, without guests. Use a cluster with one worker; several have never been tried. Tests, CLAIMS.md and the raw logs are only in [the repository](https://github.com/shiran-yu/virtax-sentry), not in the release.
 
 Step 2 needs all machines stopped or hibernated. Do that before step 1, and the install cuts no running machine off: otherwise each is cut off until sentryd has read the list of machines from virtax-control.
 
