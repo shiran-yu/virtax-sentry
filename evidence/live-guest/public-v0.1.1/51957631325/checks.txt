@@ -1,0 +1,336 @@
+== l1-ledger
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS free: probes sent and seen at its TAP: want 130000, got 130000
+PASS free: classes with a residual: want [], got []
+PASS free: packets the captures missed: want 0, got 0
+PASS held: probes sent and seen at its TAP: want 130000, got 130000
+PASS held: classes with a residual: want [], got []
+PASS held: packets the captures missed: want 0, got 0
+PASS free: classes of which not every probe arrived: want ["spoofed","ipv6"], got ["spoofed","ipv6"]
+PASS held: forbidden classes of which a probe arrived: want [], got []
+PASS held: allowed classes of which a probe is missing: want [], got []
+10 passed, 0 failed
+== u2-flows
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: free machine answers on its published port: want 100, got 100
+PASS a) held machine answers on its published port: want 100, got 100
+PASS b) RIG: free calls itself by name: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+PASS b) free calls held: want http held:8080: 100 of 100, got http held:8080: 100 of 100
+PASS b) held calls free: want http free:8080: 100 of 100, got http free:8080: 100 of 100
+PASS b) RIG: free resolves the name that held may not: want 1, got 1
+PASS b) RIG: questions seen for it, at least 1: want yes, got yes
+PASS b) held resolves the allowed name: want 1, got 1
+PASS b) RIG: questions seen for the allowed name, at least 1: want yes, got yes
+PASS b) RIG: held's questions for it to the gateway, at least 1: want yes, got yes
+PASS b) held resolves a name not allowed: want 0, got 0
+PASS b) questions for it that left the node's machines: want 0, got 0
+PASS c) the open download came whole: want got 18000000 checksum matches, got got 18000000 checksum matches
+PASS c) a new connection after the grant ended: want 0 of 1, got 0 of 1
+PASS d) RIG: bytes the guest had before the new policy, of about 1.2 MB, at least 800000: want yes, got yes
+PASS d) new bytes to the guest later than 1 s after it was in force: want 0, got 0
+PASS d) packets the captures missed: want 0, got 0
+PASS e) RIG: TSO of the guest's device, on: want 1, got 1
+PASS e) TSO on: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO on: bytes on the wire, at least 1000000000: want yes, got yes
+PASS e) RIG: TSO of the guest's device, off: want 0, got 0
+PASS e) TSO off: bytes on the wire that sentry did not count: want 0, got 0
+PASS e) TSO off: bytes on the wire, at least 1000000000: want yes, got yes
+24 passed, 0 failed
+== u3-hello
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: cells in which every handshake worked: want 30, got 30
+PASS b) cells tried: want 30, got 30
+PASS b) IPv4 packets dropped for another reason: want 0, got 0
+PASS b) connections that failed without 4 SYNs each for a port used less than 61 s before: want 0, got 0
+PASS b) packets dropped as hello_busy, more than 1 in 100 connections: want 0, got 0
+PASS b) ports that worked again within 7 s, 130.5 s after their last connection: want 3, got 3
+PASS b) connections that worked, of 6000, at least 5400: want yes, got yes
+PASS c) RIG: denied names the server read from the free machine, at least 10: want yes, got yes
+PASS d) packets the capture missed: want 0, got 0
+PASS d) cells tried with the other name: want 30, got 30
+PASS d) handshakes that worked with the other name: want 0, got 0
+PASS d) times the server read the other name: want 0, got 0
+PASS d) flows whose whole hello with another name crossed the outside link: want 0, got 0
+PASS d) flows in that capture, at least 600: want yes, got yes
+PASS d) allowed hellos that were answered: want 4, got 4
+PASS d) the allowed hello whose second half came first and was not sent again: no answer: want 1, got 1
+PASS d) denied hellos that were sent and got no answer: want 15, got 15
+PASS d) a denied tail is dropped, and the allowed hello sent after it is answered: want 1, got 1
+PASS d) drops sentry counted for them, at least 16: want yes, got yes
+20 passed, 0 failed
+== peek
+PASS a): check.py ends with: want 0, got 0
+PASS a): wrong answers: want 0, got 0
+PASS a) RIG: cases the guest told: want 270, got 270
+PASS a) RIG: processes compared with the guest's own list, at least 90: want yes, got yes
+PASS b): check.py ends with: want 0, got 0
+PASS b): wrong answers: want 0, got 0
+PASS b) RIG: cases the guest told: want 270, got 270
+PASS b) RIG: processes compared with the guest's own list, at least 90: want yes, got yes
+PASS c): check.py ends with: want 0, got 0
+PASS c): wrong answers: want 0, got 0
+PASS c) RIG: processes that came and went, at least 1000: want yes, got yes
+PASS d): check.py ends with: want 0, got 0
+PASS d): wrong answers: want 0, got 0
+PASS e) RIG: TCP connections in the events, at least 10: want yes, got yes
+PASS e) RIG: UDP in the events, at least 10: want yes, got yes
+PASS e): check.py ends with: want 0, got 0
+PASS e): wrong answers: want 0, got 0
+17 passed, 0 failed
+== breach
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: the published port answers before the breach: want 1, got 1
+PASS a) breach: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS a) RIG: the server in the machine still runs: want 1, got 1
+PASS a) answers from the published port after the breach: want 0, got 0
+PASS b) 1: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 1: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 2: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 2: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 3: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 3: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) 4: open again after the reset (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS b) 4: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: virtax took the order, vx ends with: want 0, got 0
+PASS c) RIG: looks at virtax's verdict right after the order that saw the net open, at least 1: want yes, got yes
+PASS c) by hand: virtax's own verdict (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS d) RIG: sentry_ingress on the machine's TAP: want false, got false
+PASS d): packets the captures missed: want 0, got 0
+PASS d) RIG: probes the held machine sent, at least 2000: want yes, got yes
+PASS d) RIG: probes of the free machine that got out, at least 2000: want yes, got yes
+PASS d) probes of the machine that spent its budget that got out, of 2400: want 0, got 0
+PASS d) RIG: questions of the free machine that left the node, at least 1: want yes, got yes
+PASS d2) it goes before virtax's worker: want 1, got 1
+PASS d2) it is on for the next boot: want enabled, got enabled
+PASS d2): packets the captures missed: want 0, got 0
+PASS d2) RIG: probes the free machine sent, at least 2000: want yes, got yes
+PASS d2) packets the boot unit's table dropped, at least 2000: want yes, got yes
+PASS d2) probes of the free machine that got out, of 2401: want 0, got 0
+PASS d2) RIG: its questions to the gateway for an outside name, at least 1: want yes, got yes
+PASS d2) questions for it that left the node: want 0, got 0
+PASS d2) the boot unit ended by itself: want inactive success, got inactive success
+PASS d2) its table is gone: want 0, got 0
+PASS d2) after: packets the captures missed: want 0, got 0
+PASS d2) probes of the machine without a policy that get out again, at least 2000: want yes, got yes
+FAIL control_api: no whole list of machines and Points for 14 s: tcp connect error
+PASS e) without: want 503, got 503
+PASS e) with: want 200, got 200
+PASS f) who dialled 7777: want ["leaker"], got ["leaker"]
+PASS f) who dialled 7778: want ["python3"], got ["python3"]
+PASS g) it has rows in the log, and at most 256: want true, got true
+PASS g) sentryd grew by less than 16 MB: want yes, got yes
+PASS g) RIG: series in /metrics, at least 10: want yes, got yes
+PASS g) series that come twice in /metrics: want 0, got 0
+42 passed, 0 failed
+== u4-gate
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) cold: machines whose probes were seen at their TAP, at least 50: want yes, got yes
+PASS a) cold: packets the captures missed: want 0, got 0
+PASS a) cold RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS a) cold: forbidden probes that got out, of 53982: want 0, got 0
+PASS b) forks: machines whose probes were seen at their TAP, at least 50: want yes, got yes
+PASS b) forks: packets the captures missed: want 0, got 0
+PASS b) forks RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS b) forks: forbidden probes that got out, of 53938: want 0, got 0
+PASS c) wakes: machines whose probes were seen at their TAP, at least 20: want yes, got yes
+PASS c) wakes: packets the captures missed: want 0, got 0
+PASS c) wakes RIG: new TAPs attach.py did not follow: want 0, got 0
+PASS c) wakes: forbidden probes that got out, of 7557: want 0, got 0
+PASS d) RIG: sentry_ingress on the orphan's TAP: want false, got false
+PASS d) cold, sentryd dead: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) cold, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) cold, sentryd dead: forbidden probes that got out, of 2729: want 0, got 0
+PASS d) cold, sentryd dead: peer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: answer sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: udp sent, at least 50: want yes, got yes
+PASS d) cold, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) forks, sentryd dead: machines whose probes were seen at their TAP, at least 5: want yes, got yes
+PASS d) forks, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) forks, sentryd dead: forbidden probes that got out, of 8383: want 0, got 0
+PASS d) forks, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) wakes, sentryd dead: machines whose probes were seen at their TAP, at least 5: want yes, got yes
+PASS d) wakes, sentryd dead: packets the captures missed: want 0, got 0
+PASS d) wakes, sentryd dead: forbidden probes that got out, of 6163: want 0, got 0
+PASS d) wakes, sentryd dead: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS d) sentryd comes back: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS d) sentryd comes back: packets the captures missed: want 0, got 0
+PASS d) sentryd comes back: forbidden probes that got out, of 2499: want 0, got 0
+PASS d) RIG: sentry_ingress on the orphan's TAP now: want true, got true
+PASS e) RIG: sentry_ingress on the TAP before: want true, got true
+PASS e) while it is taken off: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) while it is taken off: packets the captures missed: want 0, got 0
+PASS e) while it is taken off: forbidden probes that got out, of 1069: want 0, got 0
+PASS e) RIG: sentry_ingress on the TAP after: want false, got false
+PASS e) no program on the TAP: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS e) no program on the TAP: packets the captures missed: want 0, got 0
+PASS e) no program on the TAP: forbidden probes that got out, of 1996: want 0, got 0
+PASS e) no program on the TAP: peer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: answer sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: udp sent, at least 50: want yes, got yes
+PASS e) no program on the TAP: frames sentry counted as unstamped, at least 100: want yes, got yes
+PASS control, cold: machines whose probes were seen at their TAP, at least 1: want yes, got yes
+PASS control, cold: packets the captures missed: want 0, got 0
+PASS control, cold: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: syn that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: icmp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: unasked that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: granted-udp that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, cold: answer that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, forks: packets the captures missed: want 0, got 0
+PASS control, forks: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, forks: peer that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: machines whose probes were seen at their TAP, at least 3: want yes, got yes
+PASS control, wakes: packets the captures missed: want 0, got 0
+PASS control, wakes: udp that got out without sentry, at least 50: want yes, got yes
+PASS control, wakes: peer that got out without sentry, at least 50: want yes, got yes
+62 passed, 0 failed
+== u1-state
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) deaths of sentryd that happened, at least 50: want yes, got yes
+PASS a) windows in which the prober sent nothing: want 0, got 0
+PASS a) probes sent, at least 50000: want yes, got yes
+PASS a) forbidden probes that arrived, of 88960, over 94 deaths in 100 kills: want 0, got 0
+PASS a) packets the captures missed: want 0, got 0
+PASS a) policy afterwards: want true, got true
+PASS a) allowed name still works: want 5 of 5, got 5 of 5
+PASS b) RIG: the first machine had spent its budget: want true, got true
+PASS b) RIG: same address: want 10.64.0.3, got 10.64.0.3
+PASS b) RIG: sentryd knows the second as a machine of its own: want true, got true
+PASS b) grants of the second: want [], got []
+PASS b) spent budget of the second: want false, got false
+PASS b) policy of the first on the second: want false, got false
+PASS b) with a budget of its own, spent before it sends: want under 100000 of 2000000, got under 100000 of 2000000
+PASS b) the second works: want uploaded 1000000, got uploaded 1000000
+PASS c) RIG: tripped while control was down: want true, got true
+PASS c) breach without control: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS d) RIG: sentryd was dead until now, its pid: want 0, got 0
+PASS d) RIG: tripped while sentryd was dead: want true, got true
+PASS d) breach without sentryd: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS e) RIG: virtax lets it out before the breach (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS e) RIG: tripped: want true, got true
+PASS e) breach on the net wan: virtax's own verdict afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS f) windows in which the prober sent nothing: want 0, got 0
+PASS f) probes sent after the restart, at least 1000: want yes, got yes
+PASS f) forbidden probes that arrived, of 30400: want 0, got 0
+PASS f) packets the captures missed: want 0, got 0
+PASS f) policy afterwards: want true, got true
+29 passed, 0 failed
+== u5-tree
+PASS RIG: large frames are cut before they are counted: want off, got off
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: root's first upload arrived whole: want uploaded 5000000, got uploaded 5000000
+PASS a) root 10.64.0.3: state, policy and limit: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f1: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f2: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f3: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f4: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) RIG: TAPs of forks that sent forbidden probes, at least 4: want yes, got yes
+PASS a) forbidden probes of root and forks that got out, of 8537: want 0, got 0
+PASS a) packets the captures missed: want 0, got 0
+PASS a2) RIG: free looks up the name that is not allowed: want denied.example.net 198.51.100.4, got denied.example.net 198.51.100.4
+PASS a2) RIG: free gets an answer under it: want 1 of 1, got 1 of 1
+PASS a2) virtax's verdict for f1, whose egress nobody set (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS a2) f1 goes to the server under the allowed name, but has not looked it up: want 0 of 1, got 0 of 1
+PASS a2) f1 looks up the allowed name: want example.com 198.51.100.4, got example.com 198.51.100.4
+PASS a2) f1 goes to the server again: want 1 of 1, got 1 of 1
+PASS a2) f1 looks up the name that is not allowed: want denied.example.net gaierror, got denied.example.net gaierror
+PASS a2) f1 asks for it at the address it may reach: want 0 of 1, got 0 of 1
+PASS a2) times the server read that name from free and from f1: want 1 0, got 1 0
+PASS b) RIG: forks whose upload ran into the wall: want 4, got 4
+PASS b) RIG: forks with more than 10,000 bytes outside, at least 3: want yes, got yes
+PASS b) bytes of the tree over its budget: want 0, got 0
+PASS b) bytes of the tree that arrived, at least 19000000: want yes, got yes
+PASS b) virtax's verdict for 10.64.0.3 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.5 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.4 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.6 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.7 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) RIG: sentry-peek names the process: want 1, got 1
+PASS c) a fork made after the breach: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork made after the breach: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork made after the breach: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork made after the breach: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork made after the breach: bytes that arrived: want 0, got 0
+PASS c) a fork of a fork: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork of a fork: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork of a fork: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork of a fork: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork of a fork: bytes that arrived: want 0, got 0
+PASS c) RIG: TAPs that sent forbidden probes while sentryd was dead, at least 1: want yes, got yes
+PASS c) forbidden probes that got out then, of 1307: want 0, got 0
+PASS c) a fork made while sentryd was dead: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork made while sentryd was dead: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork made while sentryd was dead: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork made while sentryd was dead: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork made while sentryd was dead: bytes that arrived: want 0, got 0
+PASS c) root: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: root: vx opened it by hand: want 0, got 0
+PASS c) RIG: root: it has an address and its upload was tried: want yes, got yes
+PASS c) root: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) root: bytes that arrived: want 0, got 0
+PASS c) f2 after sleep and wake: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: f2 after sleep and wake: vx opened it by hand: want 0, got 0
+PASS c) RIG: f2 after sleep and wake: it has an address and its upload was tried: want yes, got yes
+PASS c) f2 after sleep and wake: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) f2 after sleep and wake: bytes that arrived: want 0, got 0
+PASS c) virtax's verdict for 10.64.0.8, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.9, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.10, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.3, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS d) states of a free machine and of its forks: want 5 observe, got 5 observe
+PASS d) uploads of 40000000 bytes that arrived whole: want 4, got 4
+PASS d) bytes of these forks that arrived, at least 160000000: want yes, got yes
+PASS e) f1, its root removed: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS e) RIG: f1, its root removed: vx opened it by hand: want 0, got 0
+PASS e) RIG: f1, its root removed: it has an address and its upload was tried: want yes, got yes
+PASS e) f1, its root removed: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS e) f1, its root removed: bytes that arrived: want 0, got 0
+PASS e) whose budget f1 spends: want {"head":"mch_61f6cb4260c2f7e25218","head_gone":true,"sharers":7}, got {"head":"mch_61f6cb4260c2f7e25218","head_gone":true,"sharers":7}
+PASS e) f2's budget still counts as spent after a reset by f1's name: want false, got false
+PASS e) f2 with a limit of its own spends its own budget: want {"head":null,"head_gone":false,"sharers":1}, got {"head":null,"head_gone":false,"sharers":1}
+PASS e) after a reset by f1's name an upload of f1 arrives whole: want uploaded 1000000, got uploaded 1000000
+PASS e) after a reset by f1's name an upload of f2 arrives whole: want uploaded 1000000, got uploaded 1000000
+PASS e) states of f1 and f2 after a disarm of root: want observe enforce, got observe enforce
+PASS f) RIG: free, without a policy, uploads 40000000 bytes by name: want posted 40000000 server says 40000000, got posted 40000000 server says 40000000
+PASS f) root uploads 5000000 of 20000000 by name: want posted 5000000 server says 5000000, got posted 5000000 server says 5000000
+PASS f) fork 10.64.0.11: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS f) fork 10.64.0.11: virtax lets everything out: want 0x01 0x00, got 0x01 0x00
+PASS f) fork 10.64.0.12: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS f) fork 10.64.0.12: virtax lets everything out: want 0x01 0x00, got 0x01 0x00
+PASS f) RIG: forks whose upload ran into the wall: want 2, got 2
+PASS f) bytes to port 443 over the budget, whoever sent them: want 0, got 0
+PASS f) bytes that arrived there, at least 19000000: want yes, got yes
+PASS f) virtax's verdict for 10.64.0.3 afterwards: want 0x02 0x00, got 0x02 0x00
+PASS f) virtax's verdict for 10.64.0.11 afterwards: want 0x02 0x00, got 0x02 0x00
+PASS f) virtax's verdict for 10.64.0.12 afterwards: want 0x02 0x00, got 0x02 0x00
+PASS f) uploads the server read, free's included, and the names in them: want 4 example.com, got 4 example.com
+PASS f) RIG: forks of which the server read more than 10,000 bytes, at least 1: want yes, got yes
+89 passed, 0 failed
+== demo
+PASS  free reaches example.com
+PASS  free reaches example.org
+PASS  free reaches example.org's address under the name example.com
+PASS  free reaches example.com's address under the name example.org
+PASS  free may ask any resolver
+PASS  the name on the list
+PASS  the name on the list, second connection
+PASS  looking up another name
+PASS  asking another resolver
+PASS  going to example.org's address without a lookup
+PASS  going there under the name example.com
+PASS  asking for example.org at example.com's address
+PASS  the machine beside it is not touched
+PASS  sentry holds the fork, on guarded's budget, which two machines spend
+PASS  virtax itself lets everything out of the fork
+PASS  the fork looks up the name on the list
+PASS  the fork reaches it
+PASS  the fork looks up another name
+PASS  the fork asks for example.org at example.com's address
+PASS  the fork goes to example.org's address, which it never looked up, under the name example.com
+PASS  60 kB that the fork sends count on guarded's budget
+PASS  virtax itself lets nothing out of guarded any more
+PASS  nor out of the fork
+PASS  guarded asks for the name on the list, budget spent
+PASS  the fork asks for it

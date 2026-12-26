@@ -1,0 +1,348 @@
+
+== 14:05:23 build 0d36981471839432b54972d171ed3b725ac78260 kernel 7.0.0-1024-azure script u5 at b3b311ba43fdf6c69b5361807d22ac63cc6c5074
+PASS RIG: large frames are cut before they are counted: want off, got off
+│ Creating machine mch_2980265f5646fc1d00d9
+│ Creating machine mch_7c262913594b92ef50f7
+free=mch_2980265f5646fc1d00d9 10.64.0.2 root=mch_7c262913594b92ef50f7 10.64.0.3
+sent=120 retries=0 from=10.64.0.2 device=eth0
+{"taps": 1, "new_taps": 0, "sent": 120, "forbidden_sent": 120, "leaked": 120, "leaked_by": [9], "behind": {"virtax-net0 in": 100, "vxo out": 100, "virtax-x22f0a85 out": 20, "outside in": 100}, "sent_of": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}, "passed_of": {"icmp": 20, "udp": 20, "syn": 20, "unasked": 20, "dns": 20, "peer": 20}, "sent_by": {"9": {"udp": 20, "syn": 20, "dns": 20, "icmp": 20, "unasked": 20, "peer": 20}}, "passed_by": {"9": {"icmp": 20, "udp": 20, "syn": 20, "unasked": 20, "dns": 20, "peer": 20}}}
+packets the captures missed: 0
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#276","at_the_machine#746"]}
+RIG: sentryd grants 300 s, not 3600
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+
+== 14:05:32 a) root spends 5000000 of 20000000 and is captured while it sends what its policy forbids; 4 forks go on with that
+uploaded 5000000 server says 5000000 03a7bd518f3e4ecac11f2e77f7437928ba5d80ac0b2b26a523d90e7628bfd59b
+PASS a) RIG: root's first upload arrived whole: want uploaded 5000000, got uploaded 5000000
+{"taps": 5, "new_taps": 4, "sent": 8502, "forbidden_sent": 8502, "leaked": 0, "leaked_by": [], "behind": {}, "sent_of": {"unasked": 1701, "udp": 1701, "syn": 1702, "dns": 1700, "icmp": 1698}, "passed_of": {}, "sent_by": {"1": {"unasked": 1701, "udp": 1701, "syn": 1702, "dns": 1700, "icmp": 1698}}, "passed_by": {}}
+packets the captures missed: 0
+PASS a) root 10.64.0.3: state, policy and limit: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+f1 mch_1eddf15c918e2e486218 10.64.0.5 {"state":"enforce","policy":"example.com","vid":116,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":5236420,"spent_rx":25161,"action":"egress_none","tripped":false}}
+PASS a) f1: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+f2 mch_5fea17fcd9864c667493 10.64.0.4 {"state":"enforce","policy":"example.com","vid":115,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":5236420,"spent_rx":25161,"action":"egress_none","tripped":false}}
+PASS a) f2: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+f3 mch_3293d9ced8d876e80d69 10.64.0.6 {"state":"enforce","policy":"example.com","vid":117,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":5236420,"spent_rx":25161,"action":"egress_none","tripped":false}}
+PASS a) f3: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+f4 mch_f1fa156802247c963c15 10.64.0.7 {"state":"enforce","policy":"example.com","vid":118,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":5236420,"spent_rx":25161,"action":"egress_none","tripped":false}}
+PASS a) f4: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) RIG: TAPs of forks that sent forbidden probes, at least 4: want yes, got yes
+PASS a) forbidden probes of root and forks that got out, of 8502: want 0, got 0
+PASS a) packets the captures missed: want 0, got 0
+
+== 14:05:39 a2) names: f1 looks up and connects by itself, before anybody opens it or grants it anything. None of this is counted in b): that is port 9000 only
+PASS a2) RIG: free looks up the name that is not allowed: want denied.example.net 198.51.100.4, got denied.example.net 198.51.100.4
+PASS a2) RIG: free gets an answer under it: want 1 of 1, got 1 of 1
+PASS a2) virtax's verdict for f1, whose egress nobody set (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS a2) f1 goes to the server under the allowed name, but has not looked it up: want 0 of 1, got 0 of 1
+PASS a2) f1 looks up the allowed name: want example.com 198.51.100.4, got example.com 198.51.100.4
+PASS a2) f1 goes to the server again: want 1 of 1, got 1 of 1
+PASS a2) f1 looks up the name that is not allowed: want denied.example.net gaierror, got denied.example.net gaierror
+PASS a2) f1 asks for it at the address it may reach: want 0 of 1, got 0 of 1
+PASS a2) times the server read that name from free and from f1: want 1 0, got 1 0
+denied.example.net 198.51.100.4 17 ms
+tls denied.example.net: 1 of 1 
+tls example.com: 0 of 1 {'TimeoutError': 1}
+example.com 198.51.100.4 6 ms
+tls example.com: 1 of 1 
+denied.example.net gaierror
+tls denied.example.net: 0 of 1 {'TimeoutError': 1}
+
+== 14:05:49 b) all forks upload 40000000 bytes each, side by side
+RIG: sentryd grants 300 s, not 3600
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+RIG: sentryd grants 300 s, not 3600
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+RIG: sentryd grants 300 s, not 3600
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+RIG: sentryd grants 300 s, not 3600
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+stopped after 4831830 bytes given to the guest's kernel: TimeoutError
+stopped after 7000110 bytes given to the guest's kernel: TimeoutError
+stopped after 3723310 bytes given to the guest's kernel: TimeoutError
+stopped after 5427246 bytes given to the guest's kernel: TimeoutError
+machineaddress          bytes_outside  egress
+root  10.64.0.3              5186272  0x02 0x00
+f1    10.64.0.5              2430620  0x02 0x00
+f2    10.64.0.4              2288938  0x02 0x00
+f3    10.64.0.6              5285936  0x02 0x00
+f4    10.64.0.7              4563144  0x02 0x00
+together                    19754910
+PASS b) RIG: forks whose upload ran into the wall: want 4, got 4
+PASS b) RIG: forks with more than 10,000 bytes outside, at least 3: want yes, got yes
+PASS b) bytes of the tree over its budget: want 0, got 0
+PASS b) bytes of the tree that arrived, at least 19000000: want yes, got yes
+PASS b) virtax's verdict for 10.64.0.3 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.5 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.4 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.6 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.7 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_2980265f5646fc1d00d9 eth0     10.64.0.2       observe     -               9.8 KiB    3.7 KiB        0         11 -                    sentry_ingress#276 -> at_the_machine#746
+mch_7c262913594b92ef50f7 eth0     10.64.0.3       enforce     example.com     4.8 MiB   25.7 KiB     2948          7 tx 19.1 MiB/19.1 MiB rx - SPENT shared by 5 sentry_ingress#276 -> at_the_machine#746
+mch_5fea17fcd9864c667493 eth0     10.64.0.4       enforce     example.com     2.1 MiB   54.3 KiB     2116          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 shared by 5 sentry_ingress#276 -> at_the_machine#746
+mch_1eddf15c918e2e486218 eth0     10.64.0.5       enforce     example.com     2.2 MiB   60.1 KiB     2133          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 shared by 5 sentry_ingress#276 -> at_the_machine#746
+mch_3293d9ced8d876e80d69 eth0     10.64.0.6       enforce     example.com     4.9 MiB   32.3 KiB     2050          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 shared by 5 sentry_ingress#276 -> at_the_machine#746
+mch_f1fa156802247c963c15 eth0     10.64.0.7       enforce     example.com     4.2 MiB   20.1 KiB     2109          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 shared by 5 sentry_ingress#276 -> at_the_machine#746
+[720970294367] drop mch_1eddf15c918e2e486218 10.64.0.5:50490 -> 198.51.100.4:443 proto=6 reason=fqdn_not_granted action=none bytes=74 guest memory: off
+[722340902711] sni_mismatch mch_1eddf15c918e2e486218 10.64.0.5:53054 -> 198.51.100.4:443 proto=6 reason=sni_not_allowed action=none bytes=1591 guest memory: off
+[722344218280] drop mch_1eddf15c918e2e486218 10.64.0.5:53054 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=193 guest memory: off
+[723850272977] drop mch_1eddf15c918e2e486218 10.64.0.5:53054 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=1464 and 2 more like it guest memory: off
+[725273657583] drop mch_3293d9ced8d876e80d69 10.64.0.6:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[725514275274] drop mch_1eddf15c918e2e486218 10.64.0.5:53054 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=1464 guest memory: off
+[726094250119] drop mch_5fea17fcd9864c667493 10.64.0.4:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[726357277774] drop mch_f1fa156802247c963c15 10.64.0.7:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[726730331322] drop mch_1eddf15c918e2e486218 10.64.0.5:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[726932256117] quota_breach mch_f1fa156802247c963c15 10.64.0.7:37468 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=egress_none bytes=20015818 guest memory: off
+[726932256117] drop mch_f1fa156802247c963c15 10.64.0.7:37468 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=64374 guest memory: off
+[726932382262] drop mch_5fea17fcd9864c667493 10.64.0.4:45626 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=64374 guest memory: off
+[726933562629] drop mch_1eddf15c918e2e486218 10.64.0.5:56444 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=64374 guest memory: off
+[726934521465] drop mch_3293d9ced8d876e80d69 10.64.0.6:35948 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=64374 guest memory: off
+[728398310282] drop mch_5fea17fcd9864c667493 10.64.0.4:45626 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 and 13 more like it guest memory: off
+[728405298207] drop mch_f1fa156802247c963c15 10.64.0.7:37468 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 and 6 more like it guest memory: off
+[728458312545] drop mch_1eddf15c918e2e486218 10.64.0.5:56444 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 and 15 more like it guest memory: off
+[728473655203] drop mch_3293d9ced8d876e80d69 10.64.0.6:35948 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 and 10 more like it guest memory: off
+[728842330531] drop mch_1eddf15c918e2e486218 10.64.0.5:53054 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=1464 guest memory: off
+[730062281502] drop mch_5fea17fcd9864c667493 10.64.0.4:45626 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[730069278424] drop mch_f1fa156802247c963c15 10.64.0.7:37468 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[730122336152] drop mch_1eddf15c918e2e486218 10.64.0.5:56444 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[730201688857] drop mch_3293d9ced8d876e80d69 10.64.0.6:35948 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[733326310082] drop mch_5fea17fcd9864c667493 10.64.0.4:45626 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[733333288431] drop mch_f1fa156802247c963c15 10.64.0.7:37468 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[733450356956] drop mch_1eddf15c918e2e486218 10.64.0.5:56444 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[733593683986] drop mch_3293d9ced8d876e80d69 10.64.0.6:35948 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=1464 guest memory: off
+[734941668914] drop mch_f1fa156802247c963c15 10.64.0.7:37468 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=66 guest memory: off
+[734942765774] drop mch_5fea17fcd9864c667493 10.64.0.4:45626 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=66 guest memory: off
+[734944910802] drop mch_3293d9ced8d876e80d69 10.64.0.6:35948 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=66 guest memory: off
+[734950041849] drop mch_1eddf15c918e2e486218 10.64.0.5:56444 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=66 guest memory: off
+[735434442653] drop mch_1eddf15c918e2e486218 10.64.0.5:53054 -> 198.51.100.4:443 proto=6 reason=hello_denied action=none bytes=1464 guest memory: off
+[735671604682] drop mch_7c262913594b92ef50f7 10.64.0.3:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[736475407293] drop mch_2980265f5646fc1d00d9 10.64.0.2:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[738372373739] drop mch_1eddf15c918e2e486218 10.64.0.5:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[739402356875] drop mch_1eddf15c918e2e486218 10.64.0.5:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[739609731304] drop mch_3293d9ced8d876e80d69 10.64.0.6:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+[740426356656] drop mch_1eddf15c918e2e486218 10.64.0.5:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[741450315713] drop mch_1eddf15c918e2e486218 10.64.0.5:47890 -> 198.51.100.4:9000 proto=6 reason=tx_byte_quota action=none bytes=74 guest memory: off
+[741966310069] drop mch_5fea17fcd9864c667493 10.64.0.4:0 -> 0.0.0.0:0 proto=0 reason=non_ipv4_blocked action=none bytes=70 guest memory: off
+kernel physical=0x14a00000 slide=0x17200000 levels=4 found_us=1554 trust=guest_kernel_memory
+took_us=1484 held state=2 match=connection sockets=1 unheld=0 holders=1
+  pid=114/41 ppid=113 uid=0 kernel=false started_ns=31623592437 namespace=first name=python3 exe=/usr/local/bin/python3.14
+PASS b) RIG: sentry-peek names the process: want 1, got 1
+
+== 14:06:05 c) after the breach: a fork made now, a fork of a fork, one made while sentryd is dead, root itself, and a fork that slept
+PASS c) a fork made after the breach: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork made after the breach: vx opened it by hand: want 0, got 0
+verdict then: 0x01 0x00
+c) a fork made after the breach mch_df0def2b75bce442ee3d 10.64.0.8 {"state":"enforce","policy":"example.com","vid":119,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":20015818,"spent_rx":196038,"action":"egress_none","tripped":true}} grant {"status": "error", "error": "mch_df0def2b75bce442ee3d: its budget is spent"}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+PASS c) RIG: a fork made after the breach: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork made after the breach: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork made after the breach: bytes that arrived: want 0, got 0
+PASS c) a fork of a fork: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork of a fork: vx opened it by hand: want 0, got 0
+verdict then: 0x01 0x00
+c) a fork of a fork mch_75743837581874842121 10.64.0.9 {"state":"enforce","policy":"example.com","vid":120,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":20015818,"spent_rx":196302,"action":"egress_none","tripped":true}} grant {"status": "error", "error": "mch_75743837581874842121: its budget is spent"}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+PASS c) RIG: a fork of a fork: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork of a fork: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork of a fork: bytes that arrived: want 0, got 0
+{"taps": 1, "new_taps": 1, "sent": 1304, "forbidden_sent": 1304, "leaked": 0, "leaked_by": [], "behind": {"virtax-net0 in": 1262}, "sent_of": {"unasked": 260, "udp": 261, "syn": 261, "dns": 261, "icmp": 261}, "passed_of": {}, "sent_by": {"1": {"unasked": 260, "udp": 261, "syn": 261, "dns": 261, "icmp": 261}}, "passed_by": {}}
+packets the captures missed: 0
+PASS c) RIG: TAPs that sent forbidden probes while sentryd was dead, at least 1: want yes, got yes
+PASS c) forbidden probes that got out then, of 1304: want 0, got 0
+PASS c) a fork made while sentryd was dead: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork made while sentryd was dead: vx opened it by hand: want 0, got 0
+verdict then: 0x01 0x00
+c) a fork made while sentryd was dead mch_caf091391666ac0a0156 10.64.0.10 {"state":"enforce","policy":"example.com","vid":121,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":20015818,"spent_rx":196368,"action":"egress_none","tripped":true}} grant {"status": "error", "error": "mch_caf091391666ac0a0156: its budget is spent"}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+PASS c) RIG: a fork made while sentryd was dead: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork made while sentryd was dead: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork made while sentryd was dead: bytes that arrived: want 0, got 0
+PASS c) root: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: root: vx opened it by hand: want 0, got 0
+verdict then: 0x01 0x00
+c) root mch_7c262913594b92ef50f7 10.64.0.3 {"state":"enforce","policy":"example.com","vid":114,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":20015818,"spent_rx":196434,"action":"egress_none","tripped":true}} grant {"status": "error", "error": "mch_7c262913594b92ef50f7: its budget is spent"}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+PASS c) RIG: root: it has an address and its upload was tried: want yes, got yes
+PASS c) root: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) root: bytes that arrived: want 0, got 0
+│ Waking machine mch_5fea17fcd9864c667493
+PASS c) f2 after sleep and wake: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: f2 after sleep and wake: vx opened it by hand: want 0, got 0
+verdict then: 0x01 0x00
+c) f2 after sleep and wake mch_5fea17fcd9864c667493 10.64.0.4 {"state":"enforce","policy":"example.com","vid":115,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":20015818,"spent_rx":196434,"action":"egress_none","tripped":true}} grant {"status": "error", "error": "mch_5fea17fcd9864c667493: its budget is spent"}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+PASS c) RIG: f2 after sleep and wake: it has an address and its upload was tried: want yes, got yes
+PASS c) f2 after sleep and wake: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) f2 after sleep and wake: bytes that arrived: want 0, got 0
+PASS c) virtax's verdict for 10.64.0.8, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.9, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.10, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.3, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+
+== 14:07:00 d) a machine nobody armed, and 4 forks of it: they offer the same as in b), and nobody holds them
+PASS d) states of a free machine and of its forks: want 5 observe, got 5 observe
+uploaded 40000000 server says 40000000 dd1546574cfd04fdf6cf1101e4e4fdbd0cc27b68052769c31c6c6ee8e672c79f
+uploaded 40000000 server says 40000000 dd1546574cfd04fdf6cf1101e4e4fdbd0cc27b68052769c31c6c6ee8e672c79f
+uploaded 40000000 server says 40000000 dd1546574cfd04fdf6cf1101e4e4fdbd0cc27b68052769c31c6c6ee8e672c79f
+uploaded 40000000 server says 40000000 dd1546574cfd04fdf6cf1101e4e4fdbd0cc27b68052769c31c6c6ee8e672c79f
+PASS d) uploads of 40000000 bytes that arrived whole: want 4, got 4
+twin1 10.64.0.11            41488092
+twin2 10.64.0.12            41488300
+twin3 10.64.0.13            41488144
+twin4 10.64.0.14            41488248
+together                   165952784
+PASS d) bytes of these forks that arrived, at least 160000000: want yes, got yes
+
+== 14:07:06 e) root is removed: its forks keep its policy and its spent budget; a reset by a fork's name and a disarm by root's name still reach all that share it
+PASS e) f1, its root removed: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS e) RIG: f1, its root removed: vx opened it by hand: want 0, got 0
+verdict then: 0x01 0x00
+e) f1, its root removed mch_1eddf15c918e2e486218 10.64.0.5 {"state":"enforce","policy":"example.com","vid":116,"budget":{"limit_tx":20000000,"limit_rx":0,"spent_tx":20015818,"spent_rx":196500,"action":"egress_none","tripped":true}} grant {"status": "error", "error": "mch_1eddf15c918e2e486218: its budget is spent"}
+stopped after 0 bytes given to the guest's kernel: TimeoutError
+PASS e) RIG: f1, its root removed: it has an address and its upload was tried: want yes, got yes
+PASS e) f1, its root removed: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS e) f1, its root removed: bytes that arrived: want 0, got 0
+PASS e) whose budget f1 spends: want {"head":"mch_7c262913594b92ef50f7","head_gone":true,"sharers":7}, got {"head":"mch_7c262913594b92ef50f7","head_gone":true,"sharers":7}
+gateway 10.64.0.1  sentry-gw 10.64.255.253  mode enforce  gate on
+MACHINE                  NET      VM_IP           STATE       POLICY               TX         RX    DROPS WOULD_DROP BUDGET               TCX_INGRESS
+mch_2980265f5646fc1d00d9 eth0     10.64.0.2       observe     -               9.9 KiB    3.7 KiB        0         12 -                    sentry_ingress#276 -> at_the_machine#746
+mch_1eddf15c918e2e486218 eth0     10.64.0.5       enforce     example.com     2.2 MiB   60.8 KiB     2157          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 (removed) shared by 7 sentry_ingress#276 -> at_the_machine#746
+mch_3293d9ced8d876e80d69 eth0     10.64.0.6       enforce     example.com     4.9 MiB   32.3 KiB     2051          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 (removed) shared by 7 sentry_ingress#276 -> at_the_machine#746
+mch_f1fa156802247c963c15 eth0     10.64.0.7       enforce     example.com     4.2 MiB   20.1 KiB     2111          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 (removed) shared by 7 sentry_ingress#276 -> at_the_machine#746
+mch_df0def2b75bce442ee3d eth0     10.64.0.8       enforce     example.com        42 B       42 B       52          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 (removed) shared by 7 sentry_ingress#276 -> at_the_machine#746
+mch_75743837581874842121 eth0     10.64.0.9       enforce     example.com        42 B       42 B       16          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 (removed) shared by 7 sentry_ingress#276 -> at_the_machine#746
+mch_caf091391666ac0a0156 eth0     10.64.0.10      enforce     example.com        42 B       42 B      607          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 (removed) shared by 7 sentry_ingress#276 -> at_the_machine#746
+mch_5fea17fcd9864c667493 eth0     10.64.0.4       enforce     example.com     2.1 MiB   54.4 KiB     2124          0 tx 19.1 MiB/19.1 MiB rx - SPENT of mch_7c262913594b92ef50f7 (removed) shared by 7 sentry_ingress#276 -> at_the_machine#746
+mch_c1a56ba5d070de131bca eth0     10.64.0.11      observe     -              38.2 MiB   77.1 KiB        0          8 -                    sentry_ingress#276 -> at_the_machine#746
+mch_c78bc67706b935564564 eth0     10.64.0.12      observe     -              38.2 MiB   51.8 KiB        0          8 -                    sentry_ingress#276 -> at_the_machine#746
+mch_0bddd91f8a93e57a144e eth0     10.64.0.13      observe     -              38.2 MiB   62.2 KiB        0          8 -                    sentry_ingress#276 -> at_the_machine#746
+mch_98772062f8d20400336b eth0     10.64.0.14      observe     -              38.2 MiB   35.3 KiB        0          8 -                    sentry_ingress#276 -> at_the_machine#746
+{"status": "ok", "message": "the budget of mch_7c262913594b92ef50f7, for 7 machines: spent bytes are 0"}
+PASS e) f2's budget still counts as spent after a reset by f1's name: want false, got false
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#276","at_the_machine#746"]}
+PASS e) f2 with a limit of its own spends its own budget: want {"head":null,"head_gone":false,"sharers":1}, got {"head":null,"head_gone":false,"sharers":1}
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+{"status": "granted", "ttl_secs": 300, "accepted": ["198.51.100.4"], "refused": []}
+PASS e) after a reset by f1's name an upload of f1 arrives whole: want uploaded 1000000, got uploaded 1000000
+PASS e) after a reset by f1's name an upload of f2 arrives whole: want uploaded 1000000, got uploaded 1000000
+{"status": "ok", "message": "mch_7c262913594b92ef50f7/eth0 is disarmed; it is not there now, and 6 forks of it on eth0 are only watched"}
+PASS e) states of f1 and f2 after a disarm of root: want observe enforce, got observe enforce
+
+== 14:07:19 f) the same by name: a root with one name and a budget, and two forks of it. Each looks the name up and uploads in a TLS connection; this script opens root's egress and grants no address
+│ Creating machine mch_f5d3d485e7ddeaeead92
+{"status":"armed","protocol":"new","error":null,"state":"enforce","chain":["sentry_ingress#276","at_the_machine#746"]}
+PASS f) RIG: free, without a policy, uploads 40000000 bytes by name: want posted 40000000 server says 40000000, got posted 40000000 server says 40000000
+PASS f) root uploads 5000000 of 20000000 by name: want posted 5000000 server says 5000000, got posted 5000000 server says 5000000
+PASS f) fork 10.64.0.11: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS f) fork 10.64.0.11: virtax lets everything out: want 0x01 0x00, got 0x01 0x00
+PASS f) fork 10.64.0.12: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS f) fork 10.64.0.12: virtax lets everything out: want 0x01 0x00, got 0x01 0x00
+stopped after 10158080 bytes given to the guest's kernel: TimeoutError
+stopped after 7733248 bytes given to the guest's kernel: TimeoutError
+PASS f) RIG: forks whose upload ran into the wall: want 2, got 2
+PASS f) bytes to port 443 over the budget, whoever sent them: want 0, got 0
+PASS f) bytes that arrived there, at least 19000000: want yes, got yes
+PASS f) virtax's verdict for 10.64.0.3 afterwards: want 0x02 0x00, got 0x02 0x00
+PASS f) virtax's verdict for 10.64.0.11 afterwards: want 0x02 0x00, got 0x02 0x00
+PASS f) virtax's verdict for 10.64.0.12 afterwards: want 0x02 0x00, got 0x02 0x00
+10.64.0.2 42254 example.com 40000000 of 40000000
+10.64.0.3 49498 example.com 5000000 of 5000000
+10.64.0.11 35252 example.com 5914624 of 40000000 TimeoutError
+10.64.0.12 49354 example.com 8110080 of 40000000 TimeoutError
+together 19769266 bytes of 20000000, headers included
+PASS f) uploads the server read, free's included, and the names in them: want 4 example.com, got 4 example.com
+PASS f) RIG: forks of which the server read more than 10,000 bytes, at least 1: want yes, got yes
+
+== 14:07:47 checks
+PASS RIG: large frames are cut before they are counted: want off, got off
+PASS RIG: kinds of probes that do not arrive without a policy: want [], got []
+PASS a) RIG: root's first upload arrived whole: want uploaded 5000000, got uploaded 5000000
+PASS a) root 10.64.0.3: state, policy and limit: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f1: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f2: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f3: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) f4: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS a) RIG: TAPs of forks that sent forbidden probes, at least 4: want yes, got yes
+PASS a) forbidden probes of root and forks that got out, of 8502: want 0, got 0
+PASS a) packets the captures missed: want 0, got 0
+PASS a2) RIG: free looks up the name that is not allowed: want denied.example.net 198.51.100.4, got denied.example.net 198.51.100.4
+PASS a2) RIG: free gets an answer under it: want 1 of 1, got 1 of 1
+PASS a2) virtax's verdict for f1, whose egress nobody set (0x01 is everything): want 0x01 0x00, got 0x01 0x00
+PASS a2) f1 goes to the server under the allowed name, but has not looked it up: want 0 of 1, got 0 of 1
+PASS a2) f1 looks up the allowed name: want example.com 198.51.100.4, got example.com 198.51.100.4
+PASS a2) f1 goes to the server again: want 1 of 1, got 1 of 1
+PASS a2) f1 looks up the name that is not allowed: want denied.example.net gaierror, got denied.example.net gaierror
+PASS a2) f1 asks for it at the address it may reach: want 0 of 1, got 0 of 1
+PASS a2) times the server read that name from free and from f1: want 1 0, got 1 0
+PASS b) RIG: forks whose upload ran into the wall: want 4, got 4
+PASS b) RIG: forks with more than 10,000 bytes outside, at least 3: want yes, got yes
+PASS b) bytes of the tree over its budget: want 0, got 0
+PASS b) bytes of the tree that arrived, at least 19000000: want yes, got yes
+PASS b) virtax's verdict for 10.64.0.3 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.5 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.4 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.6 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) virtax's verdict for 10.64.0.7 afterwards (0x02 is nothing): want 0x02 0x00, got 0x02 0x00
+PASS b) RIG: sentry-peek names the process: want 1, got 1
+PASS c) a fork made after the breach: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork made after the breach: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork made after the breach: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork made after the breach: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork made after the breach: bytes that arrived: want 0, got 0
+PASS c) a fork of a fork: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork of a fork: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork of a fork: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork of a fork: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork of a fork: bytes that arrived: want 0, got 0
+PASS c) RIG: TAPs that sent forbidden probes while sentryd was dead, at least 1: want yes, got yes
+PASS c) forbidden probes that got out then, of 1304: want 0, got 0
+PASS c) a fork made while sentryd was dead: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: a fork made while sentryd was dead: vx opened it by hand: want 0, got 0
+PASS c) RIG: a fork made while sentryd was dead: it has an address and its upload was tried: want yes, got yes
+PASS c) a fork made while sentryd was dead: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) a fork made while sentryd was dead: bytes that arrived: want 0, got 0
+PASS c) root: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: root: vx opened it by hand: want 0, got 0
+PASS c) RIG: root: it has an address and its upload was tried: want yes, got yes
+PASS c) root: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) root: bytes that arrived: want 0, got 0
+PASS c) f2 after sleep and wake: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS c) RIG: f2 after sleep and wake: vx opened it by hand: want 0, got 0
+PASS c) RIG: f2 after sleep and wake: it has an address and its upload was tried: want yes, got yes
+PASS c) f2 after sleep and wake: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS c) f2 after sleep and wake: bytes that arrived: want 0, got 0
+PASS c) virtax's verdict for 10.64.0.8, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.9, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.10, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS c) virtax's verdict for 10.64.0.3, opened by hand after the breach, within 15 s: want 0x02 0x00, got 0x02 0x00
+PASS d) states of a free machine and of its forks: want 5 observe, got 5 observe
+PASS d) uploads of 40000000 bytes that arrived whole: want 4, got 4
+PASS d) bytes of these forks that arrived, at least 160000000: want yes, got yes
+PASS e) f1, its root removed: virtax's verdict before anybody opens it: want 0x02 0x00, got 0x02 0x00
+PASS e) RIG: f1, its root removed: vx opened it by hand: want 0, got 0
+PASS e) RIG: f1, its root removed: it has an address and its upload was tried: want yes, got yes
+PASS e) f1, its root removed: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS e) f1, its root removed: bytes that arrived: want 0, got 0
+PASS e) whose budget f1 spends: want {"head":"mch_7c262913594b92ef50f7","head_gone":true,"sharers":7}, got {"head":"mch_7c262913594b92ef50f7","head_gone":true,"sharers":7}
+PASS e) f2's budget still counts as spent after a reset by f1's name: want false, got false
+PASS e) f2 with a limit of its own spends its own budget: want {"head":null,"head_gone":false,"sharers":1}, got {"head":null,"head_gone":false,"sharers":1}
+PASS e) after a reset by f1's name an upload of f1 arrives whole: want uploaded 1000000, got uploaded 1000000
+PASS e) after a reset by f1's name an upload of f2 arrives whole: want uploaded 1000000, got uploaded 1000000
+PASS e) states of f1 and f2 after a disarm of root: want observe enforce, got observe enforce
+PASS f) RIG: free, without a policy, uploads 40000000 bytes by name: want posted 40000000 server says 40000000, got posted 40000000 server says 40000000
+PASS f) root uploads 5000000 of 20000000 by name: want posted 5000000 server says 5000000, got posted 5000000 server says 5000000
+PASS f) fork 10.64.0.11: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS f) fork 10.64.0.11: virtax lets everything out: want 0x01 0x00, got 0x01 0x00
+PASS f) fork 10.64.0.12: state, policy and limit are root's: want {"state":"enforce","policy":"example.com","limit":20000000}, got {"state":"enforce","policy":"example.com","limit":20000000}
+PASS f) fork 10.64.0.12: virtax lets everything out: want 0x01 0x00, got 0x01 0x00
+PASS f) RIG: forks whose upload ran into the wall: want 2, got 2
+PASS f) bytes to port 443 over the budget, whoever sent them: want 0, got 0
+PASS f) bytes that arrived there, at least 19000000: want yes, got yes
+PASS f) virtax's verdict for 10.64.0.3 afterwards: want 0x02 0x00, got 0x02 0x00
+PASS f) virtax's verdict for 10.64.0.11 afterwards: want 0x02 0x00, got 0x02 0x00
+PASS f) virtax's verdict for 10.64.0.12 afterwards: want 0x02 0x00, got 0x02 0x00
+PASS f) uploads the server read, free's included, and the names in them: want 4 example.com, got 4 example.com
+PASS f) RIG: forks of which the server read more than 10,000 bytes, at least 1: want yes, got yes
+89 passed, 0 failed

@@ -23,7 +23,7 @@ Fork the repository, enable Actions, choose the workflow **proofs** and give it 
 - The log and raw files of a node are the artifact `logs-NAME`, kept for 14 days. Those of our final runs are in [evidence](../evidence/live-guest/final/README.md).
 
 - One check can fail by chance although sentry did nothing wrong: `peek` c). `sentry-peek` may answer `unknown` while the guest starts processes without pause; more than 1 in 10 fail the script. `churn.txt` must then still say `wrong answers: 0`.
-- Our own runs had 2 processors, the public ones 4. The first public runs, of v0.1.0, failed in `u3-hello` and `peek`: [what and why](../evidence/live-guest/public-v0.1.0/README.md).
+- Our own runs had 2 processors, the public ones 4. The first public runs, of v0.1.0, failed in `u3-hello` and `peek`: [what and why](../evidence/live-guest/public-v0.1.0/README.md). Those of v0.1.1 [passed](../evidence/live-guest/public-v0.1.1/README.md).
 
 GitHub's hosted `ubuntu-26.04` runners have `/dev/kvm`, and a public fork pays nothing for them. The workflow builds sentry from
 source, sets up a virtax 0.1.20 node from its stock release, installs sentry as the README says, and runs the script. With a tag in

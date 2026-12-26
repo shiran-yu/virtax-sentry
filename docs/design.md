@@ -222,4 +222,4 @@ Most of the single ideas here are known. We looked on 22 December 2026; the sear
 | `src/sentry-peek` | guest process lookup from the host |
 | `src/sentry-tapwire` | the rig |
 | `tests/live`, `tests/node`, `.github/workflows/proofs.yml` | the scripts behind the live results, the node they run on, and the workflow that runs them |
-| `evidence` | raw logs. The commits of sentry and the run numbers in them are of private repositories, except the two runs in `evidence/live-guest/public-v0.1.0`, which are of this one ([more](../evidence/README.md)) |
+| `evidence` | raw logs. The commits of sentry and the run numbers in them are of private repositories, except the runs in `evidence/live-guest/public-v0.1.0` and `public-v0.1.1`, which are of this one ([more](../evidence/README.md)) |

@@ -1,6 +1,6 @@
 # Runs with real guests
 
-[`final/`](final/README.md) is the submitted build on virtax 0.1.20, [`virtax-0.1.21/`](virtax-0.1.21/README.md) four of its scripts on the next release, and [`public-v0.1.0/`](public-v0.1.0/README.md) all nine in public on both, with what failed. [`hotfix-new/`](hotfix-new/README.md) compares two old builds, `hotfix-old/` has the raw files of the older one. This file is about the other runs.
+[`final/`](final/README.md) is the submitted build on virtax 0.1.20, [`virtax-0.1.21/`](virtax-0.1.21/README.md) four of its scripts on the next release, and [`public-v0.1.0/`](public-v0.1.0/README.md) all nine in public on both, with what failed; in [`public-v0.1.1/`](public-v0.1.1/README.md) all nine passed. [`hotfix-new/`](hotfix-new/README.md) compares two old builds, `hotfix-old/` has the raw files of the older one. This file is about the other runs.
 
 ## `u3-hello-51664232975`: a check that failed
 
