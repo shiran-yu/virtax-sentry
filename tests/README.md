@@ -22,7 +22,7 @@ Fork the repository, enable Actions, choose the workflow **proofs** and give it 
 - Leave `node` at `ubuntu-26.04`: all our results are from there. `ubuntu-24.04` has another kernel; we show no result for it.
 - The log and raw files of a node are the artifact `logs-NAME`, kept for 14 days. Those of our final runs are in [evidence](../evidence/live-guest/final/README.md).
 
-- One check can fail by chance although sentry did nothing wrong: `peek` c). `sentry-peek` may answer `unknown` while the guest starts processes without pause; more than 1 in 10 fail the script. `churn.txt` must then still say `wrong answers: 0`.
+- One check can fail by chance although sentry did nothing wrong: `peek` c). `sentry-peek` may answer `unknown` while the guest starts processes without pause; more than 1 in 10 overall, or more than half of any case with five or more, fails the script. `churn.txt` must then still say `wrong answers: 0`.
 - Our own runs had 2 processors, the public ones 4. The first public runs, of v0.1.0, failed in `u3-hello` and `peek`: [what and why](../evidence/live-guest/public-v0.1.0/README.md). Those of v0.1.1 [passed](../evidence/live-guest/public-v0.1.1/README.md).
 
 GitHub's hosted `ubuntu-26.04` runners have `/dev/kvm`, and a public fork pays nothing for them. The workflow builds sentry from
@@ -50,7 +50,7 @@ The scripts from `l1-ledger` to `breach` count outside the guest and outside sen
 `nft` counters) and first show that their probes arrive where nothing stops them. `peek` compares with what the guest says itself, and
 `demo` with the answers of the guest, `sentryctl` and `vx`. All nine print a line `PASS` or `FAIL` for each check and end with 1 if one fails.
 If a script gives up because the rig does not work, it ends with 3, and `demo` with 2; a single failed check of the rig (`RIG` in its name) ends it with 1.
-`tests/live/dry-run.sh` runs `u4-gate.sh` and `u5-tree.sh` on a stand-in without virtax, to show that they can fail.
+`tests/live/dry-run.sh SCRIPT [MODE]` runs `u4-gate.sh` or `u5-tree.sh` on a stand-in without virtax, to show that they can fail.
 
 ## Without guests
 

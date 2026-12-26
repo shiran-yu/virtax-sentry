@@ -16,9 +16,9 @@ In both runs no forbidden probe arrived, no byte left over the budget, and the s
 - **`u3-hello` d), 0.1.21:** one of 15 forbidden hellos was never sent, because its connection did not open for the same reason.
 - **`peek` c), 0.1.21:** `sentry-peek` answered 255 of 270 lookups rightly, none wrongly, and 15 with `unknown`, while the guest started processes without pause. The script allowed 1 in 20 for each case.
 
-**v0.1.1** shortens the first in `sentryd/src/sweep.rs`: it removes such entries about once a second ([its public runs](../public-v0.1.1/README.md)). The kernel programs are the same. The scripts changed too, so that you can judge it:
+**v0.1.1** shortens the first in `sentryd/src/sweep.rs`: it removes such entries about once a second ([its public runs](../public-v0.1.1/README.md)), along with small user-space fixes listed in [CLAIMS.md](../../../CLAIMS.md). The kernel programs are the same. The scripts changed too, so that you can judge it:
 
-- `u3-hello` b) allows one failed connection for every four SYNs dropped for the wait of 61 s, no longer counts a few `hello_busy` as an error (at most 1 in 100 connections), and tries three ports again 130.5 s after their last connection (within 7 s; with the old sweep one of the three would fail).
+- `u3-hello` b) (which already in v0.1.0 allowed one failed connection per four SYNs dropped for the 61 s wait) no longer counts a few `hello_busy` drops as an error (at most 1 in 100 connections), narrows `ip_local_port_range` to `3002 65000`, and adds a check that tries three ports again 130.5 s after their last connection (within 7 s; with the old sweep at least one of the three fails).
 - `raw.py`, used in c) and d), takes ports nobody used before.
 - `peek` c) allows 1 `unknown` in 10 lookups, and no more than half of a case with five or more. The other parts are as strict as before, and a crash of `sentry-peek` no longer counts as `unknown`.
 - `u5-tree` has a new part f): a root and two forks spend one budget by uploads over TLS to a name they look up themselves. Until then the large uploads went to a port without the name check.
