@@ -3,7 +3,7 @@
 # FOR A THROWAWAY HOST: installs packages, opens /dev/kvm to every user, sets rp_filter to 2, stops Docker, opens the firewall's FORWARD chain, lets this user log in to itself over ssh, and with
 # MAKE_ROOM=yes deletes the hosted runner's preinstalled SDKs. The cluster is in ~/virtax-one; its `env` sets up `vx`.
 set -euo pipefail
-VERSION=${VIRTAX_VERSION:-0.1.20}; DIR=$HOME/virtax-one; REL=https://storage.googleapis.com/virtax-releases
+VERSION=${VIRTAX_VERSION:-0.1.25}; DIR=$HOME/virtax-one; REL=https://storage.googleapis.com/virtax-releases
 NIC=$(ip route get 1.1.1.1 | sed -n 's/.* dev \([^ ]*\).*/\1/p'); IP=$(ip route get 1.1.1.1 | sed -n 's/.* src \([^ ]*\).*/\1/p')
 free() { df --output=avail / | tail -1; }
 
