@@ -6,7 +6,7 @@ use std::time::Instant;
 
 use crate::abi::PAGE;
 use crate::memory::{ADDRESS, Known, MOST_TIME, Root, Source, Unknown, View};
-use crate::table::{BANNER, BUILD_ID, at, of};
+use crate::table::{TABLES, Table};
 
 const HUGE: u64 = 2 << 20;
 const MOST_TASKS: usize = 65_536;
@@ -71,9 +71,10 @@ pub enum Answer {
     Absent,
 }
 
-/// Where this boot of the guest put its kernel.
+/// Where this boot of the guest put its kernel, and which offset table matched it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Placed {
+    pub table: usize,
     pub physical: u64,
     pub slide: u64,
     pub root: Root,
@@ -85,20 +86,22 @@ pub struct Guest<'a> {
 }
 
 impl<'a> Guest<'a> {
-    /// Finds the kernel by its own banner and build id; any other kernel is refused.
+    /// Finds a known kernel by its own banner and build id; any other kernel is refused.
     pub fn find(source: &'a dyn Source) -> Known<Self> {
         let view = View::new(source, None);
         let mut why = Unknown::Kernel("this kernel is not the one the table is for");
         let mut fitting = Vec::new();
         for physical in (HUGE..view.top()).step_by(HUGE as usize) {
-            if !Self::known(&view, physical) {
-                continue;
-            }
-            // Any process can fill its memory with these bytes. Page tables that lead back here take a guess of where it
-            // lies, and even then the real kernel fits as well: two that fit are refused below.
-            match Self::place(&view, physical) {
-                Ok(placed) => fitting.push(placed),
-                Err(e) => why = e,
+            for (idx, table) in TABLES.iter().enumerate() {
+                if !Self::known(table, &view, physical) {
+                    continue;
+                }
+                // Any process can fill its memory with these bytes. Page tables that lead back here take a guess of where it
+                // lies, and even then the real kernel fits as well: two that fit are refused below.
+                match Self::place(idx, table, &view, physical) {
+                    Ok(placed) => fitting.push(placed),
+                    Err(e) => why = e,
+                }
             }
         }
         match fitting[..] {
@@ -110,42 +113,48 @@ impl<'a> Guest<'a> {
 
     /// The kernel `find` found before, for as long as it lies there: another start of the machine is an error.
     pub fn again(source: &'a dyn Source, placed: Placed) -> Known<Self> {
+        let Some(table) = TABLES.get(placed.table) else {
+            return Err(Unknown::Kernel("unknown offset table"));
+        };
         let view = View::new(source, None);
-        if Self::known(&view, placed.physical) && Self::place(&view, placed.physical)? == placed {
+        if Self::known(table, &view, placed.physical)
+            && Self::place(placed.table, table, &view, placed.physical)? == placed
+        {
             Ok(Self { source, placed })
         } else {
             Err(Unknown::Kernel("the kernel is no longer where it was"))
         }
     }
 
-    /// Whether the banner and the build id of the table's kernel are here.
-    fn known(view: &View, physical: u64) -> bool {
-        let mut banner = [0; BANNER.len()];
-        let mut id = [0; BUILD_ID.len()];
-        let here = |symbol: u64| physical + (symbol - at::TEXT);
-        view.physical(here(at::LINUX_BANNER), &mut banner).is_ok()
-            && banner == *BANNER.as_bytes()
-            && view.physical(here(at::BUILD_ID), &mut id).is_ok()
-            && id == BUILD_ID
+    /// Whether the banner and the build id of `table`'s kernel are here.
+    fn known(table: &Table, view: &View, physical: u64) -> bool {
+        let mut banner = vec![0; table.banner.len()];
+        let mut id = [0; 20];
+        let here = |symbol: u64| physical + (symbol - table.at.text);
+        view.physical(here(table.at.linux_banner), &mut banner)
+            .is_ok()
+            && banner == table.banner.as_bytes()
+            && view.physical(here(table.at.build_id), &mut id).is_ok()
+            && id == table.build_id
     }
 
-    fn place(view: &View, physical: u64) -> Known<Placed> {
-        let here = |symbol: u64| physical + (symbol - at::TEXT);
-        let top = view.physical_u64(here(at::INIT_TOP_PGT) + 511 * 8)? & ADDRESS;
+    fn place(idx: usize, table: &Table, view: &View, physical: u64) -> Known<Placed> {
+        let here = |symbol: u64| physical + (symbol - table.at.text);
+        let top = view.physical_u64(here(table.at.init_top_pgt) + 511 * 8)? & ADDRESS;
         let levels = match top {
-            t if t == here(at::LEVEL4_KERNEL_PGT) => 5,
-            t if t == here(at::LEVEL3_KERNEL_PGT) => 4,
+            t if t == here(table.at.level4_kernel_pgt) => 5,
+            t if t == here(table.at.level3_kernel_pgt) => 4,
             _ => return Err(Unknown::Kernel("the page tables do not fit")),
         };
         let root = Root {
-            table: here(at::INIT_TOP_PGT),
+            table: here(table.at.init_top_pgt),
             levels,
         };
         view.root.set(Some(root));
         let slides: Vec<u64> = (0..512)
             .map(|n| n * HUGE)
             .filter(|slide| {
-                [at::TEXT, at::LINUX_BANNER]
+                [table.at.text, table.at.linux_banner]
                     .iter()
                     .all(|s| view.translate(s + slide) == Ok(here(*s)))
             })
@@ -154,20 +163,25 @@ impl<'a> Guest<'a> {
             return Err(Unknown::Kernel("the kernel is not mapped once"));
         };
         // The offsets must fit the one task every kernel has.
-        let first = at::INIT_TASK + slide;
+        let first = table.at.init_task + slide;
         let mut name = [0; 8];
-        view.read(first, of::TASK_COMM, &mut name)?;
+        view.read(first, table.of.task_comm, &mut name)?;
         if &name != b"swapper/" && &name != b"swapper\0"
-            || view.u32(first, of::TASK_PID)? != 0
-            || view.u64(first, of::TASK_GROUP_LEADER)? != first
+            || view.u32(first, table.of.task_pid)? != 0
+            || view.u64(first, table.of.task_group_leader)? != first
         {
             return Err(Unknown::Kernel("the first task does not fit the table"));
         }
         Ok(Placed {
+            table: idx,
             physical,
             slide,
             root,
         })
+    }
+
+    fn table(&self) -> &'static Table {
+        &TABLES[self.placed.table]
     }
 
     fn symbol(&self, link: u64) -> u64 {
@@ -218,43 +232,49 @@ impl<'a> Guest<'a> {
 
     /// Every process: the leaders on the task list, the first (idle) task left out.
     fn leaders(&self, view: &View) -> Known<Vec<u64>> {
+        let t = self.table();
         self.list(
             view,
-            self.symbol(at::INIT_TASK) + of::TASK_TASKS,
-            of::TASK_TASKS,
+            self.symbol(t.at.init_task) + t.of.task_tasks,
+            t.of.task_tasks,
             MOST_TASKS,
         )
     }
 
     fn process(&self, view: &View, task: u64) -> Known<Process> {
-        let pid = view.u32(task, of::TASK_PID)?;
-        if view.u32(task, of::TASK_TGID)? != pid || view.u64(task, of::TASK_GROUP_LEADER)? != task {
+        let t = self.table();
+        let pid = view.u32(task, t.of.task_pid)?;
+        if view.u32(task, t.of.task_tgid)? != pid || view.u64(task, t.of.task_group_leader)? != task
+        {
             return Err(Unknown::Torn("a task that does not lead its group"));
         }
         let mut name = [0; 16];
-        view.read(task, of::TASK_COMM, &mut name)?;
+        view.read(task, t.of.task_comm, &mut name)?;
         let end = name
             .iter()
             .position(|b| *b == 0)
             .ok_or(Unknown::Torn("a name without an end"))?;
-        let numbers = view.u64(task, of::TASK_THREAD_PID)?;
+        let numbers = view.u64(task, t.of.task_thread_pid)?;
         // An exiting task has already given its pid back.
         let mut pids = Vec::new();
         if numbers != 0 {
-            let level = view.u32(numbers, of::PID_LEVEL)?;
+            let level = view.u32(numbers, t.of.pid_level)?;
             if level > 32 {
                 return Err(Unknown::Torn("a pid too deep"));
             }
             for l in 0..=u64::from(level) {
-                pids.push(view.u32(numbers, of::PID_NUMBERS + l * of::UPID_SIZE + of::UPID_NR)?);
+                pids.push(view.u32(
+                    numbers,
+                    t.of.pid_numbers + l * t.of.upid_size + t.of.upid_nr,
+                )?);
             }
         }
         if pids.first() != Some(&pid) {
             return Err(Unknown::Torn("a pid that is not its task's"));
         }
-        let kernel = u64::from(view.u32(task, of::TASK_FLAGS)?) & of::FLAG_KTHREAD != 0;
-        let user = view.u64(task, of::TASK_CRED)?;
-        let apart = view.u64(user, of::CRED_USER_NS)? != self.symbol(at::INIT_USER_NS);
+        let kernel = u64::from(view.u32(task, t.of.task_flags)?) & t.of.flag_kthread != 0;
+        let user = view.u64(task, t.of.task_cred)?;
+        let apart = view.u64(user, t.of.cred_user_ns)? != self.symbol(t.at.init_user_ns);
         let exe = if kernel {
             None
         } else {
@@ -262,58 +282,60 @@ impl<'a> Guest<'a> {
         };
         Ok(Process {
             pids,
-            parent: view.u32(view.u64(task, of::TASK_REAL_PARENT)?, of::TASK_TGID)?,
+            parent: view.u32(view.u64(task, t.of.task_real_parent)?, t.of.task_tgid)?,
             name: String::from_utf8_lossy(&name[..end]).into_owned(),
-            uid: view.u32(user, of::CRED_UID)?,
+            uid: view.u32(user, t.of.cred_uid)?,
             apart: apart || exe.as_ref().is_some_and(|(_, apart)| *apart),
             exe: exe.map(|(path, _)| path),
-            started_ns: view.u64(task, of::TASK_START)?,
+            started_ns: view.u64(task, t.of.task_start)?,
             kernel,
         })
     }
 
     fn threads(&self, view: &View, leader: u64) -> Known<Vec<u64>> {
+        let t = self.table();
         let head = view
-            .u64(leader, of::TASK_SIGNAL)?
-            .wrapping_add(of::SIGNAL_THREADS);
-        self.list(view, head, of::TASK_THREAD_NODE, MOST_TASKS)
+            .u64(leader, t.of.task_signal)?
+            .wrapping_add(t.of.signal_threads);
+        self.list(view, head, t.of.task_thread_node, MOST_TASKS)
     }
 
     /// The program's path, and whether its mount belongs to another user namespace than the first.
     fn exe(&self, view: &View, task: u64) -> Known<(String, bool)> {
+        let t = self.table();
         // The first thread can end before the others and has no memory then.
-        let mut memory = view.u64(task, of::TASK_MM)?;
+        let mut memory = view.u64(task, t.of.task_mm)?;
         if memory == 0 {
             for thread in self.threads(view, task)? {
-                memory = memory.max(view.u64(thread, of::TASK_MM)?);
+                memory = memory.max(view.u64(thread, t.of.task_mm)?);
             }
         }
-        let file = view.u64(memory, of::MM_EXE_FILE)?;
-        let mut mount = view.u64(file, of::FILE_MNT)?.wrapping_sub(of::MOUNT_MNT);
+        let file = view.u64(memory, t.of.mm_exe_file)?;
+        let mut mount = view.u64(file, t.of.file_mnt)?.wrapping_sub(t.of.mount_mnt);
         // Null for a mount taken off the tree, an error number for one that never was on it, as a memfd's.
-        let space = view.u64(mount, of::MOUNT_NS)?;
+        let space = view.u64(mount, t.of.mount_ns)?;
         let apart = space == 0
             || space > u64::MAX - 4096
-            || view.u64(space, of::MOUNT_NS_USER_NS)? != self.symbol(at::INIT_USER_NS);
-        let mut entry = view.u64(file, of::FILE_DENTRY)?;
+            || view.u64(space, t.of.mount_ns_user_ns)? != self.symbol(t.at.init_user_ns);
+        let mut entry = view.u64(file, t.of.file_dentry)?;
         let mut names: Vec<String> = Vec::new();
         for _ in 0..MOST_NAMES {
-            let up = view.u64(entry, of::DENTRY_PARENT)?;
-            if entry == view.u64(mount, of::MOUNT_MNT + of::VFSMOUNT_ROOT)? {
-                let below = view.u64(mount, of::MOUNT_PARENT)?;
+            let up = view.u64(entry, t.of.dentry_parent)?;
+            if entry == view.u64(mount, t.of.mount_mnt + t.of.vfsmount_root)? {
+                let below = view.u64(mount, t.of.mount_parent)?;
                 if below == mount {
                     names.reverse();
                     return Ok((format!("/{}", names.join("/")), apart));
                 }
-                entry = view.u64(mount, of::MOUNT_MOUNTPOINT)?;
+                entry = view.u64(mount, t.of.mount_mountpoint)?;
                 mount = below;
                 continue;
             }
             if up == entry {
                 return Err(Unknown::Torn("a path that ends below its mount"));
             }
-            let mut name = vec![0; view.u32(entry, of::DENTRY_NAME_LEN)?.min(255) as usize];
-            view.read(view.u64(entry, of::DENTRY_NAME)?, 0, &mut name)?;
+            let mut name = vec![0; view.u32(entry, t.of.dentry_name_len)?.min(255) as usize];
+            view.read(view.u64(entry, t.of.dentry_name)?, 0, &mut name)?;
             names.push(String::from_utf8_lossy(&name).into_owned());
             if names.iter().map(String::len).sum::<usize>() > MOST_PATH {
                 return Err(Unknown::TooMuch("a path"));
@@ -335,38 +357,41 @@ impl<'a> Guest<'a> {
 
     /// Whether the socket at `sk` can have sent what the host sees as `wanted`.
     fn fits(&self, view: &View, sk: u64, wanted: &Connection) -> Known<bool> {
-        let family = view.u16(sk, of::SK_FAMILY)?;
-        if !matches!(family, AF_INET | AF_INET6) || view.u16(sk, of::SK_NUM)? != wanted.local.port()
+        let t = self.table();
+        let family = view.u16(sk, t.of.sk_family)?;
+        if !matches!(family, AF_INET | AF_INET6)
+            || view.u16(sk, t.of.sk_num)? != wanted.local.port()
         {
             return Ok(false);
         }
         // Any process can make a network namespace and the same addresses in it; the machine's interface is in the first.
-        if view.u64(sk, of::SK_NET)? != self.symbol(at::INIT_NET) {
+        if view.u64(sk, t.of.sk_net)? != self.symbol(t.at.init_net) {
             return Ok(false);
         }
         Ok(match wanted.protocol {
             // Whatever interface it is bound to: that can be changed after the packet has left.
             Protocol::Tcp => {
-                view.four(sk, of::SK_DADDR)? == wanted.peer.ip().octets()
-                    && u16::from_be(view.u16(sk, of::SK_DPORT)?) == wanted.peer.port()
-                    && view.four(sk, of::SK_RCV_SADDR)? == wanted.local.ip().octets()
+                view.four(sk, t.of.sk_daddr)? == wanted.peer.ip().octets()
+                    && u16::from_be(view.u16(sk, t.of.sk_dport)?) == wanted.peer.port()
+                    && view.four(sk, t.of.sk_rcv_saddr)? == wanted.local.ip().octets()
             }
             // Its own addresses and peer say nothing: with each datagram any process can choose another source address
             // of the machine and another destination. An IPv6-only socket is the one kind that cannot send this.
             Protocol::Udp => {
-                family == AF_INET || u64::from(view.u8(sk, of::SK_BITS)?) & of::BIT_V6ONLY == 0
+                family == AF_INET || u64::from(view.u8(sk, t.of.sk_bits)?) & t.of.bit_v6only == 0
             }
         })
     }
 
     /// Which of the files in `open` one table has.
     fn files(&self, view: &View, files: u64, open: &HashSet<u64>) -> Known<HashSet<u64>> {
-        let table = view.u64(files, of::FILES_FDT)?;
-        let most = view.u32(table, of::FDT_MAX)?;
+        let t = self.table();
+        let table = view.u64(files, t.of.files_fdt)?;
+        let most = view.u32(table, t.of.fdt_max)?;
         if most > MOST_FILES {
             return Err(Unknown::TooMuch("open files"));
         }
-        let (slots, size) = (view.u64(table, of::FDT_FD)?, u64::from(most) * 8);
+        let (slots, size) = (view.u64(table, t.of.fdt_fd)?, u64::from(most) * 8);
         let mut its = HashSet::new();
         for at in (0..size).step_by(PAGE) {
             let mut part = [0; PAGE];
@@ -380,11 +405,12 @@ impl<'a> Guest<'a> {
 
     /// The socket's structure behind a file, None for any other file.
     fn socket(&self, view: &View, file: u64) -> Known<Option<u64>> {
-        if view.u64(file, of::FILE_OP)? != self.symbol(at::SOCKET_FILE_OPS) {
+        let t = self.table();
+        if view.u64(file, t.of.file_op)? != self.symbol(t.at.socket_file_ops) {
             return Ok(None);
         }
-        let socket = view.u64(file, of::FILE_PRIVATE)?;
-        if view.u64(socket, of::SOCKET_FILE)? != file {
+        let socket = view.u64(file, t.of.file_private)?;
+        if view.u64(socket, t.of.socket_file)? != file {
             return Err(Unknown::Torn("a socket that is not its file's"));
         }
         Ok(Some(socket))
@@ -395,24 +421,26 @@ impl<'a> Guest<'a> {
     }
 
     fn look(&self, view: &View, wanted: &Connection) -> Known<Answer> {
+        let t = self.table();
         let sockets = self.sockets(view, wanted)?;
         let (mut states, mut files) = (HashSet::new(), Vec::new());
         for sk in &sockets {
-            let state = view.u8(*sk, of::SK_STATE)?;
+            let state = view.u8(*sk, t.of.sk_state)?;
             states.insert(state);
             // These two states are smaller structures, without a socket.
             if wanted.protocol == Protocol::Tcp && matches!(state, TIME_WAIT | NEW_SYN) {
                 continue;
             }
-            let socket = view.u64(*sk, of::SK_SOCKET)?;
+            let socket = view.u64(*sk, t.of.sk_socket)?;
             if socket == 0 {
                 continue;
             }
-            let file = view.u64(socket, of::SOCKET_FILE)?;
+            let file = view.u64(socket, t.of.socket_file)?;
             if file == 0 {
                 continue;
             }
-            if view.u64(socket, of::SOCKET_SK)? != *sk || self.socket(view, file)? != Some(socket) {
+            if view.u64(socket, t.of.socket_sk)? != *sk || self.socket(view, file)? != Some(socket)
+            {
                 return Err(Unknown::Torn("a socket that is not its file's"));
             }
             files.push(file);
@@ -429,13 +457,13 @@ impl<'a> Guest<'a> {
             false => self.leaders(view)?,
         };
         for leader in leaders {
-            if u64::from(view.u32(leader, of::TASK_FLAGS)?) & of::FLAG_KTHREAD != 0 {
+            if u64::from(view.u32(leader, t.of.task_flags)?) & t.of.flag_kthread != 0 {
                 continue;
             }
             // Threads share one table of files unless one asked for its own.
             let mut tables = HashSet::new();
             for thread in self.threads(view, leader)? {
-                tables.insert(view.u64(thread, of::TASK_FILES)?);
+                tables.insert(view.u64(thread, t.of.task_files)?);
             }
             // An exiting thread has no files left.
             tables.remove(&0);
@@ -466,24 +494,25 @@ impl<'a> Guest<'a> {
 
     /// The sockets that fit, out of the kernel's own tables, which need no process to hold them.
     fn sockets(&self, view: &View, wanted: &Connection) -> Known<Vec<u64>> {
+        let t = self.table();
         let (table, mask, size, node) = match wanted.protocol {
             Protocol::Tcp => {
-                let info = self.symbol(at::TCP_HASHINFO);
+                let info = self.symbol(t.at.tcp_hashinfo);
                 (
-                    view.u64(info, of::HASHINFO_EHASH)?,
-                    view.u32(info, of::HASHINFO_EHASH_MASK)?,
-                    of::EHASH_BUCKET_SIZE,
-                    of::SK_NULLS_NODE,
+                    view.u64(info, t.of.hashinfo_ehash)?,
+                    view.u32(info, t.of.hashinfo_ehash_mask)?,
+                    t.of.ehash_bucket_size,
+                    t.of.sk_nulls_node,
                 )
             }
             Protocol::Udp => {
-                let info = self.symbol(at::UDP_TABLE);
+                let info = self.symbol(t.at.udp_table);
                 (
-                    view.u64(info, of::UDP_HASH)?
-                        .wrapping_add(of::UDP_BUCKET_HEAD),
-                    view.u32(info, of::UDP_MASK)?,
-                    of::UDP_BUCKET_SIZE,
-                    of::SK_NODE,
+                    view.u64(info, t.of.udp_hash)?
+                        .wrapping_add(t.of.udp_bucket_head),
+                    view.u32(info, t.of.udp_mask)?,
+                    t.of.udp_bucket_size,
+                    t.of.sk_node,
                 )
             }
         };
@@ -619,8 +648,9 @@ mod tests {
             Guest::again(&honest, guest.placed).unwrap().who(&wanted),
             truth
         );
+        let t = &TABLES[guest.placed.table];
         // One byte of the build id off, and the kernel is another one.
-        let id = guest.placed.physical + (at::BUILD_ID - at::TEXT);
+        let id = guest.placed.physical + (t.at.build_id - t.at.text);
         let turned = raw_word(&raw, id & !7) ^ 1 << ((id & 7) * 8);
         let forged = Forged {
             under: &raw,
@@ -646,15 +676,15 @@ mod tests {
         };
         let mut words = HashMap::new();
         for base in
-            (HUGE..raw.size - (at::BUILD_ID - at::TEXT) - PAGE as u64).step_by(HUGE as usize)
+            (HUGE..raw.size - (t.at.build_id - t.at.text) - PAGE as u64).step_by(HUGE as usize)
         {
             let apart = base.abs_diff(guest.placed.physical);
             if apart > 64 << 20 {
                 words.extend(spray(
-                    base + (at::LINUX_BANNER - at::TEXT),
-                    BANNER.as_bytes(),
+                    base + (t.at.linux_banner - t.at.text),
+                    t.banner.as_bytes(),
                 ));
-                words.extend(spray(base + (at::BUILD_ID - at::TEXT), &BUILD_ID));
+                words.extend(spray(base + (t.at.build_id - t.at.text), &t.build_id));
             }
         }
         let count = words.len();
@@ -677,20 +707,23 @@ mod tests {
                 .step_by(HUGE as usize)
                 .find(|b| b.abs_diff(guest.placed.physical) > 64 << 20)
                 .unwrap();
-            let there = |symbol: u64| base + (symbol - at::TEXT);
-            let mut words = spray(there(at::LINUX_BANNER), BANNER.as_bytes());
-            words.extend(spray(there(at::BUILD_ID), &BUILD_ID));
-            words.extend(spray(there(at::INIT_TASK) + of::TASK_COMM, b"swapper\0"));
-            words.extend(spray(there(at::INIT_TASK) + of::TASK_PID, &[0; 4]));
-            words.insert(there(at::INIT_TASK) + of::TASK_GROUP_LEADER, at::INIT_TASK);
-            let mut above = there(at::INIT_TOP_PGT);
+            let there = |symbol: u64| base + (symbol - t.at.text);
+            let mut words = spray(there(t.at.linux_banner), t.banner.as_bytes());
+            words.extend(spray(there(t.at.build_id), &t.build_id));
+            words.extend(spray(there(t.at.init_task) + t.of.task_comm, b"swapper\0"));
+            words.extend(spray(there(t.at.init_task) + t.of.task_pid, &[0; 4]));
+            words.insert(
+                there(t.at.init_task) + t.of.task_group_leader,
+                t.at.init_task,
+            );
+            let mut above = there(t.at.init_top_pgt);
             if guest.placed.root.levels == 5 {
-                words.insert(above + 511 * 8, there(at::LEVEL4_KERNEL_PGT) | 3);
-                above = there(at::LEVEL4_KERNEL_PGT);
+                words.insert(above + 511 * 8, there(t.at.level4_kernel_pgt) | 3);
+                above = there(t.at.level4_kernel_pgt);
             }
-            words.insert(above + 511 * 8, there(at::LEVEL3_KERNEL_PGT) | 3);
-            let middle = there(at::LEVEL3_KERNEL_PGT) + PAGE as u64;
-            words.insert(there(at::LEVEL3_KERNEL_PGT) + 510 * 8, middle | 3);
+            words.insert(above + 511 * 8, there(t.at.level3_kernel_pgt) | 3);
+            let middle = there(t.at.level3_kernel_pgt) + PAGE as u64;
+            words.insert(there(t.at.level3_kernel_pgt) + 510 * 8, middle | 3);
             for n in 0..512 {
                 // Mapped once: at the link address, and nowhere else.
                 let to = if (8..40).contains(&n) {
@@ -701,6 +734,8 @@ mod tests {
                 words.insert(middle + n * 8, to);
             }
             let alone = Guest::place(
+                guest.placed.table,
+                t,
                 &View::new(
                     &Forged {
                         under: &raw,
@@ -732,21 +767,22 @@ mod tests {
             let view = guest.view();
             let file = view
                 .u64(
-                    view.u64(guest.sockets(&view, &wanted).unwrap()[0], of::SK_SOCKET)
+                    view.u64(guest.sockets(&view, &wanted).unwrap()[0], t.of.sk_socket)
                         .unwrap(),
-                    of::SOCKET_FILE,
+                    t.of.socket_file,
                 )
                 .unwrap();
             let slots = |task: u64| {
                 let table = view
-                    .u64(view.u64(task, of::TASK_FILES).unwrap(), of::FILES_FDT)
+                    .u64(view.u64(task, t.of.task_files).unwrap(), t.of.files_fdt)
                     .unwrap();
-                let most = u64::from(view.u32(table, of::FDT_MAX).unwrap());
-                let first = view.u64(table, of::FDT_FD).unwrap();
+                let most = u64::from(view.u32(table, t.of.fdt_max).unwrap());
+                let first = view.u64(table, t.of.fdt_fd).unwrap();
                 (0..most).map(move |n| first + n * 8)
             };
-            let user =
-                |t: &u64| u64::from(view.u32(*t, of::TASK_FLAGS).unwrap()) & of::FLAG_KTHREAD == 0;
+            let user = |t_addr: &u64| {
+                u64::from(view.u32(*t_addr, t.of.task_flags).unwrap()) & t.of.flag_kthread == 0
+            };
             let all: Vec<u64> = guest
                 .leaders(&view)
                 .unwrap()
@@ -755,11 +791,11 @@ mod tests {
                 .collect();
             let holder = *all
                 .iter()
-                .find(|t| view.u32(**t, of::TASK_PID) == Ok(pid))
+                .find(|task| view.u32(**task, t.of.task_pid) == Ok(pid))
                 .unwrap();
             let chosen = *all
                 .iter()
-                .find(|t| view.u32(**t, of::TASK_PID) == Ok(1))
+                .find(|task| view.u32(**task, t.of.task_pid) == Ok(1))
                 .unwrap();
             let from = slots(holder).find(|s| view.u64(*s, 0) == Ok(file)).unwrap();
             let to = slots(chosen).find(|s| view.u64(*s, 0) == Ok(0)).unwrap();
@@ -787,9 +823,9 @@ mod tests {
             .leaders(&view)
             .unwrap()
             .into_iter()
-            .find(|t| view.u32(*t, of::TASK_PID) == Ok(pid))
+            .find(|task| view.u32(*task, t.of.task_pid) == Ok(pid))
             .unwrap()
-            + of::TASK_TASKS;
+            + t.of.task_tasks;
         let (after, before) = (view.u64(holder, 0).unwrap(), view.u64(holder, 8).unwrap());
         let words = HashMap::from([
             (view.translate(before).unwrap(), after),
@@ -875,6 +911,7 @@ mod tests {
         let guest = Guest {
             source: &Looped,
             placed: Placed {
+                table: 0,
                 physical: 0,
                 slide: 0,
                 root: Root {
@@ -913,6 +950,7 @@ mod tests {
         let guest = Guest {
             source: &Slow,
             placed: Placed {
+                table: 0,
                 physical: 0,
                 slide: 0,
                 root: Root {
@@ -945,5 +983,163 @@ mod tests {
             }
         }
         assert!(matches!(Guest::find(&Empty), Err(Unknown::Kernel(_))));
+    }
+
+    #[test]
+    fn tables_have_distinct_build_ids() {
+        assert_eq!(TABLES.len(), 3);
+        let unique: HashSet<[u8; 20]> = TABLES.iter().map(|t| t.build_id).collect();
+        assert_eq!(unique.len(), TABLES.len());
+    }
+
+    struct Synthetic {
+        size: u64,
+        pages: HashMap<u64, Page>,
+    }
+
+    impl Synthetic {
+        fn new(size: u64) -> Self {
+            Self {
+                size,
+                pages: HashMap::new(),
+            }
+        }
+
+        fn put(&mut self, at: u64, bytes: &[u8]) {
+            for (addr, byte) in (at..).zip(bytes) {
+                let within = addr % PAGE as u64;
+                let page = self.pages.entry(addr - within).or_insert([0; PAGE]);
+                page[within as usize] = *byte;
+            }
+        }
+
+        fn word(&mut self, at: u64, value: u64) {
+            self.put(at, &value.to_le_bytes());
+        }
+
+        fn add_kernel(&mut self, table: &Table, base: u64) {
+            let here = |symbol: u64| base + (symbol - table.at.text);
+            self.put(here(table.at.linux_banner), table.banner.as_bytes());
+            self.put(here(table.at.build_id), &table.build_id);
+            let middle = here(table.at.level3_kernel_pgt) + PAGE as u64;
+            self.word(
+                here(table.at.init_top_pgt) + 511 * 8,
+                here(table.at.level3_kernel_pgt) | 3,
+            );
+            self.word(here(table.at.level3_kernel_pgt) + 510 * 8, middle | 3);
+            for n in 8..40 {
+                self.word(middle + n * 8, (base + (n - 8) * HUGE) | 0x83);
+            }
+            self.put(here(table.at.init_task) + table.of.task_comm, b"swapper\0");
+            self.word(
+                here(table.at.init_task) + table.of.task_group_leader,
+                table.at.init_task,
+            );
+        }
+    }
+
+    impl Source for Synthetic {
+        fn size(&self) -> u64 {
+            self.size
+        }
+
+        fn page(&self, offset: u64, into: &mut Page) -> Known<()> {
+            *into = self.pages.get(&offset).copied().unwrap_or([0; PAGE]);
+            Ok(())
+        }
+    }
+
+    #[test]
+    fn finds_v0120_kernel_table() {
+        let mut mem = Synthetic::new(128 << 20);
+        mem.add_kernel(&TABLES[0], HUGE);
+        let guest = Guest::find(&mem).unwrap();
+        assert_eq!(guest.placed.table, 0);
+        assert_eq!(guest.placed.physical, HUGE);
+        assert_eq!(guest.placed.slide, 0);
+        assert_eq!(
+            Guest::again(&mem, guest.placed).unwrap().placed,
+            guest.placed
+        );
+    }
+
+    #[test]
+    fn finds_v0122_kernel_table() {
+        let mut mem = Synthetic::new(128 << 20);
+        mem.add_kernel(&TABLES[1], 4 * HUGE);
+        let guest = Guest::find(&mem).unwrap();
+        assert_eq!(guest.placed.table, 1);
+        assert_eq!(guest.placed.physical, 4 * HUGE);
+        assert_eq!(guest.placed.slide, 0);
+        assert_eq!(
+            Guest::again(&mem, guest.placed).unwrap().placed,
+            guest.placed
+        );
+    }
+
+    #[test]
+    fn simultaneous_v0120_and_v0122_kernels_are_refused() {
+        let mut mem = Synthetic::new(192 << 20);
+        mem.add_kernel(&TABLES[0], HUGE);
+        mem.add_kernel(&TABLES[1], 32 * HUGE);
+        assert_eq!(
+            Guest::find(&mem).err(),
+            Some(Unknown::Kernel("more than one kernel in memory"))
+        );
+    }
+
+    #[test]
+    fn flipped_v0122_build_id_byte_is_refused() {
+        let mut mem = Synthetic::new(128 << 20);
+        let base = 4 * HUGE;
+        mem.add_kernel(&TABLES[1], base);
+        let placed = Guest::find(&mem).unwrap().placed;
+        let id_at = base + (TABLES[1].at.build_id - TABLES[1].at.text);
+        mem.put(id_at, &[TABLES[1].build_id[0] ^ 1]);
+        assert!(matches!(Guest::find(&mem), Err(Unknown::Kernel(_))));
+        assert!(matches!(
+            Guest::again(&mem, placed),
+            Err(Unknown::Kernel(_))
+        ));
+    }
+
+    #[test]
+    fn finds_v0123_kernel_table() {
+        let mut mem = Synthetic::new(128 << 20);
+        mem.add_kernel(&TABLES[2], 6 * HUGE);
+        let guest = Guest::find(&mem).unwrap();
+        assert_eq!(guest.placed.table, 2);
+        assert_eq!(guest.placed.physical, 6 * HUGE);
+        assert_eq!(guest.placed.slide, 0);
+        assert_eq!(
+            Guest::again(&mem, guest.placed).unwrap().placed,
+            guest.placed
+        );
+    }
+
+    #[test]
+    fn simultaneous_v0122_and_v0123_kernels_are_refused() {
+        let mut mem = Synthetic::new(192 << 20);
+        mem.add_kernel(&TABLES[1], HUGE);
+        mem.add_kernel(&TABLES[2], 32 * HUGE);
+        assert_eq!(
+            Guest::find(&mem).err(),
+            Some(Unknown::Kernel("more than one kernel in memory"))
+        );
+    }
+
+    #[test]
+    fn flipped_v0123_build_id_byte_is_refused() {
+        let mut mem = Synthetic::new(128 << 20);
+        let base = 6 * HUGE;
+        mem.add_kernel(&TABLES[2], base);
+        let placed = Guest::find(&mem).unwrap().placed;
+        let id_at = base + (TABLES[2].at.build_id - TABLES[2].at.text);
+        mem.put(id_at, &[TABLES[2].build_id[0] ^ 1]);
+        assert!(matches!(Guest::find(&mem), Err(Unknown::Kernel(_))));
+        assert!(matches!(
+            Guest::again(&mem, placed),
+            Err(Unknown::Kernel(_))
+        ));
     }
 }

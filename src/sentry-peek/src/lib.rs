@@ -9,10 +9,9 @@
 //! It tells who holds the socket now, not who sent an earlier packet from the same port. For UDP it lists everyone on
 //! the port: any process can send from another's address, so no one of them is the sender for sure.
 //! The kernel gives the pid and the uid; name and path are the process's own choice.
-//! It knows one kernel, the one upstream pins; any other, and anything that does not fit together, is `unknown`.
+//! It knows the guest kernels listed in `table.rs` (virtax 0.1.20/0.1.21, 0.1.22, and 0.1.23); any other, and anything that does not fit together, is `unknown`.
 
 pub mod abi;
 pub mod memory;
-#[rustfmt::skip]
 pub mod table;
 pub mod walk;

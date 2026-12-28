@@ -606,9 +606,10 @@ mod tests {
 
     #[test]
     fn a_machine_whose_lookups_are_long_but_in_time_waits_too() {
-        // Three places where a kernel could be, one page read at each.
+        // One place where a kernel could be across three tables: 2 distinct banner pages read (120 ms,
+        // at most 3 reads / 180 ms if banner pages diverge; > LONG 50 ms, < FIRST 400 ms).
         let slow = Empty {
-            size: 32 << 20,
+            size: 26 << 20,
             slow: Duration::from_millis(60),
             read: Cell::new(0),
         };
