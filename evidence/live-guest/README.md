@@ -1,6 +1,6 @@
 # Runs with real guests
 
-[`final/`](final/README.md) is the submitted build on virtax 0.1.20, [`virtax-0.1.21/`](virtax-0.1.21/README.md) four of its scripts on the next release, and [`public-v0.1.0/`](public-v0.1.0/README.md) all nine in public on both, with what failed; in [`public-v0.1.1/`](public-v0.1.1/README.md) all nine passed. [`hotfix-new/`](hotfix-new/README.md) compares two old builds, `hotfix-old/` has the raw files of the older one. This file is about the other runs.
+[`final/`](final/README.md) is the submitted build on virtax 0.1.20, [`virtax-0.1.21/`](virtax-0.1.21/README.md) four of its scripts on the next release, and [`public-v0.1.0/`](public-v0.1.0/README.md) all nine in public on both, with what failed; in [`public-v0.1.1/`](public-v0.1.1/README.md) all nine passed on 0.1.20 and 0.1.21 (and all 308 non-`sentry-peek` checks on 0.1.22); in [`public-v0.1.2/`](public-v0.1.2/README.md) all nine passed on 0.1.20, 0.1.21, and 0.1.22, and eight of nine (292 of 293 + 25 of 25, including `peek` and `breach` on `083012a2...`, with 1 `hello_closed` teardown drop in `u3-hello` b)) on 0.1.25. [`hotfix-new/`](hotfix-new/README.md) compares two old builds, `hotfix-old/` has the raw files of the older one. This file is about the other runs.
 
 ## `u3-hello-51664232975`: a check that failed
 
